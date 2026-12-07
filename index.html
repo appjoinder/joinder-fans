@@ -122,6 +122,14 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .onbf label,.onbf .lab{font-weight:800;font-size:14px;color:var(--mute);margin:14px 0 6px}
 .onbf input:not([type=checkbox]){font:700 16px Nunito,sans-serif;color:#fff;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
 .onbf input:focus{outline:none;border-color:#fff}
+.opts{position:sticky;bottom:0;display:flex;flex-direction:column;gap:8px;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 14px);background:#191D3D;border-top:1px solid var(--line)}
+.opt{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:11px 14px;font-weight:800;text-align:left;color:#fff}
+.opt:hover,.opt:focus-visible{border-color:#fff;outline:none}
+.typing{display:flex;gap:5px;padding:10px 4px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--mute);animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{opacity:.25}}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF4D7A;margin-right:5px;vertical-align:1px}
 .phrow{display:flex;gap:14px;align-items:center}
 .av.pv{width:72px;height:90px}
 .filebtn{display:inline-block;cursor:pointer;padding:8px 14px}
@@ -170,7 +178,7 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
   <nav id="nav">
     <button data-t="explorar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="9" rx="2"/><rect x="3" y="14.5" width="7.5" height="6.5" rx="2"/><rect x="13.5" y="14.5" width="7.5" height="6.5" rx="2"/></svg>Explorar</button>
     <button data-t="matches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>Matches<span class="badge" id="mbadge" hidden></span></button>
-    <button data-t="mensajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H9l-5 4z" stroke-linejoin="round"/></svg>Mensajes</button>
+    <button data-t="mensajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H9l-5 4z" stroke-linejoin="round"/></svg>Mensajes<span class="badge" id="tbadge" hidden></span></button>
     <button data-t="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-4 4-5.5 7.5-5.5s6.3 1.5 7.5 5.5"/></svg>Perfil</button>
   </nav>
 </div>
@@ -261,6 +269,7 @@ const capLine=p=>p.soon?"Llega en la Temporada Verde":p.cap?`Sale en Azul · Cap
 function render(){
  document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.t===S.tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  const mb=document.getElementById("mbadge");mb.hidden=!S.matches.length;mb.textContent=S.matches.length;
+ const tb=document.getElementById("tbadge");if(tb){const u=talkUnread();tb.hidden=!u;tb.textContent=u}
  main.scrollTop=0;
  if(S.tab==="explorar"){
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18. Unos son de la serie, otros no.</p>
@@ -272,8 +281,10 @@ function render(){
   <div style="margin-top:18px"><button class="btn rb" data-go="story">Descubrir tu match en Joinder</button></div>`:`<div class="empty">Tus matches aparecen aquí.</div><div style="margin-top:14px"><button class="btn ghost" data-go="explorar">Ir a Explorar</button></div>`}`;
  }else if(S.tab==="mensajes"){
   const li=c=>{const p=by[c.id],last=c.m[c.m.length-1][1];return `<button class="li" data-chat="${c.k}"><span class="av" style="--c:${p.c}">${ph(p)}</span><span><b>${esc(p.n)}</b><small>${esc(last)}</small></span><span class="t">${esc(c.t)}</span></button>`};
+  const tk=Object.keys(SCRIPTS).filter(isM).map(id=>{const p=by[id],st=tst(id),last=st.log.length?st.log[st.log.length-1][1]:SCRIPTS[id].n.start.m[0];return `<button class="li" data-talk="${id}"><span class="av" style="--c:${p.c}">${ph(p)}</span><span><b>${esc(p.n)}</b><small>${esc(last)}</small></span><span class="t">${st.seen?"Match":'<span class="dot"></span>Nuevo'}</span></button>`}).join("");
   main.innerHTML=`<h1>Mensajes</h1><p class="sub">Para ti</p>
-  <div class="list">${CHATS.filter(c=>c.mine).map(li).join("")}</div>
+  <div class="list">${tk}${CHATS.filter(c=>c.mine).map(li).join("")}</div>
+  ${tk?"":`<p class="note" style="text-align:left;margin-top:10px">Haz match con Pepe, Joaquín o Beto y te van a escribir.</p>`}
   <p class="sub" style="margin-top:20px">Se filtraron del celular de Nando</p>
   <div class="list">${CHATS.filter(c=>!c.mine).map(li).join("")}</div>`;
  }else if(S.tab==="perfil"){
@@ -349,6 +360,68 @@ function onboard(){
   if(!ok){er.textContent="Joinder es solo para mayores de 18.";er.hidden=false;return}
   S.me={n,c:el.dataset.c,f,photo};saveMe();el.remove();render()});
 }
+const SCRIPTS={
+ pepe:{cta:"Ve a Pepe en Azul · desde el Cap. 1",n:{
+  start:{m:["¿Estás despierto?","Perdón. Es costumbre."],o:[["Sí, aquí ando","a1"],["¿Costumbre de qué?","a2"],["Son las 3 de la tarde, Pepe","a3"]]},
+  a1:{m:["Va.","¿Qué escuchas cuando no puedes dormir?"],o:[["Rock en español","b1"],["Reguetón","b2"],["Nada, me quedo viendo el techo","b3"]]},
+  a2:{m:["De escribirle a alguien cuando todos ya se durmieron.","No preguntes más. Bueno, sí. Pero otro día."],o:[["Va, otro día","fin"],["¿A quién le escribes?","b4"]]},
+  a3:{m:["Ya sé.","Para mí siempre son las 3 de la mañana."],o:[["Qué intenso, Pepe","b5"],["¿Todo bien?","b4"]]},
+  b1:{m:["Bien.","Ya me caíste mejor."],o:[["Jaja, ¿y tú qué escuchas?","b6"]]},
+  b2:{m:["Mmm.","Te lo perdono porque escribes bonito."],o:[["Gracias, creo","fin"]]},
+  b3:{m:["Somos dos.","Yo cuento las grietas. Llevo 14."],o:[["Mañana te ayudo a contar","fin"]]},
+  b4:{m:["Hay cosas que no se cuentan por chat.","Pero si quieres saber, empieza por el Cap. 1."],o:[["Va, lo veo","fin"]]},
+  b5:{m:["No soy de muchas palabras.","Pero las que digo, van en serio."],o:[["Se nota","fin"]]},
+  b6:{m:["Lo que suene en la radio de mi papá.","No preguntes por qué."],o:[["No pregunto","fin"]]},
+  fin:{m:["Me tengo que ir.","No le digas a nadie que te escribí."]}}},
+ joaquin:{cta:"Conoce a Joaquín en Azul · desde el Cap. 3",n:{
+  start:{m:["Te di like. Nomás para que sepas.","Bueno, tú también me diste. Así que ya estamos."],o:[["Jaja, ¿y ahora qué?","j1"],["¿Tú eres el nuevo del 502?","j2"],["¿Ese perro es tuyo?","j3"]]},
+  j1:{m:["Ahora te invito un café.","Soy bueno leyendo caras, y la tuya dice que sí."],o:[["¿Y si te digo que no?","j4"],["Va, ¿cuándo?","j5"]]},
+  j2:{m:["El mismo.","Llegué con camión de mudanzas, un perro escandaloso y cero amigos. Vamos bien."],o:[["Yo te hago la plática","j5"],["¿Por qué te cambiaste?","j6"]]},
+  j3:{m:["Lola. Se le avienta a todo el que le cae bien.","O sea que ya le caíste bien. Yo nomás la sigo."],o:[["Dile que también me cae bien","j5"],["¿Y tú le haces caso en todo?","j4"]]},
+  j4:{m:["Entonces te vuelvo a preguntar mañana.","Soy paciente. Bueno, en el fut no. Pero contigo sí."],o:[["Ok, pregúntame mañana","fin"]]},
+  j5:{m:["Hecho.","Saliendo de la escuela. Yo invito, tú escoges la mesa."],o:[["Trato","fin"]]},
+  j6:{m:["Digamos que necesitaba empezar de nuevo.","Algún día te cuento. Hoy mejor hablemos de café."],o:[["Va, de café","j5"]]},
+  fin:{m:["Te dejo, que tengo entrenamiento.","Saludos de Lola."]}}},
+ beto:{cta:"Ve a Beto en Azul · desde el Cap. 1",n:{
+  start:{m:["¡AY, hiciste match conmigo! Obvio.","Primero lo primero: ¿qué traes puesto?"],o:[["Pants y sudadera","e1"],["Mi mejor outfit","e2"],["¿Por qué importa?","e3"]]},
+  e1:{m:["Respeto el confort.","Pero el sábado hay fiesta en la Sede y ahí no se vale pants. Te presto algo."],o:[["¿Qué fiesta?","e4"],["Va, préstame algo","e5"]]},
+  e2:{m:["Así me gusta.","Mándame foto. No, espera, aquí no se puede. Igual te creo."],o:[["¿Y tú qué traes?","e6"],["¿Para dónde vamos?","e4"]]},
+  e3:{m:["¿Cómo que por qué importa?","El outfit es el 80% de la personalidad. El otro 20% es el karaoke."],o:[["¿Y qué cantas?","e7"],["Ok, me convenciste","e5"]]},
+  e4:{m:["La de siempre: música, pista y yo de DJ no oficial.","Lleva a quien quieras. Menos a alguien aburrido."],o:[["Ahí nos vemos","fin"]]},
+  e5:{m:["Perfecto. Tengo una chamarra rosa que te va a cambiar la vida.","De nada."],o:[["Gracias, Beto","fin"]]},
+  e6:{m:["Rosa. Siempre rosa.","Es mi color, mi estado de ánimo y mi personalidad."],o:[["Te queda","fin"]]},
+  e7:{m:["Pop de los 2000 a todo pulmón.","Y si me pasas el micro, no te lo regreso."],o:[["Me apunto","fin"]]},
+  fin:{m:["Te dejo, que le estoy instalando Joinder a un amigo que no sabe ni mandar stickers.","Tú tranquilo. Aquí te encuentro."]}}}
+};
+let TALK={};try{TALK=JSON.parse(localStorage.getItem("joinder_talk")||"{}")||{}}catch(e){}
+const saveTalk=()=>{try{localStorage.setItem("joinder_talk",JSON.stringify(TALK))}catch(e){}};
+const tst=id=>TALK[id]||(TALK[id]={node:"start",log:[],seen:false});
+const talkUnread=()=>Object.keys(SCRIPTS).filter(id=>isM(id)&&!tst(id).seen).length;
+let busy=null;
+function openTalk(id){
+ closeSheet();const st=tst(id);
+ if(!st.log.length){SCRIPTS[id].n.start.m.forEach(t=>st.log.push(["them",t]));st.node="start"}
+ st.seen=true;saveTalk();drawTalk(id);render();
+}
+function drawTalk(id,typing){
+ const p=by[id],st=tst(id),node=SCRIPTS[id].n[st.node];
+ let el=document.getElementById("sheet");
+ if(!el||el.dataset.talk!==id){closeSheet();el=document.createElement("div");el.className="sheet";el.id="sheet";el.dataset.talk=id;app.appendChild(el)}
+ const foot=typing?`<div class="opts"><div class="typing"><i></i><i></i><i></i></div></div>`:
+  node.o?`<div class="opts">${node.o.map((o,i)=>`<button class="opt" data-opt="${i}" data-tid="${id}">${esc(o[0])}</button>`).join("")}</div>`:
+  `<div class="opts"><div class="ep" style="margin:0"><span class="n">Azul</span><div><b>${esc(SCRIPTS[id].cta)}</b><p>Estreno: 10 de enero.</p></div></div><button class="opt" data-restart="${id}">Volver a empezar la plática</button></div>`;
+ el.innerHTML=`<div class="chathead"><button class="round" data-close aria-label="Regresar">‹</button><span class="av" style="--c:${p.c}">${ph(p)}</span><div><b style="font-size:17px;font-weight:900">${esc(p.n)}</b><div style="font-size:13px;color:var(--mute);font-weight:700">${typing?"escribiendo…":esc(p.d)}</div></div></div>
+ <div class="chat">${st.log.map(([k,t])=>`<div class="msg ${k}">${esc(t)}</div>`).join("")}</div>${foot}`;
+ el.scrollTop=el.scrollHeight;
+}
+function choose(id,i){
+ if(busy)return;const st=tst(id),o=SCRIPTS[id].n[st.node].o[i];if(!o)return;
+ st.log.push(["me",o[0]]);st.node=o[1];saveTalk();
+ const msgs=SCRIPTS[id].n[o[1]].m.slice();busy=id;drawTalk(id,true);
+ const step=()=>{if(!msgs.length){busy=null;saveTalk();if(document.getElementById("sheet")?.dataset.talk===id)drawTalk(id);return}
+  setTimeout(()=>{st.log.push(["them",msgs.shift()]);if(document.getElementById("sheet")?.dataset.talk===id)drawTalk(id,!!msgs.length);step()},msgs.length===SCRIPTS[id].n[o[1]].m.length?900:700)};
+ step();
+}
 function closeSheet(){document.getElementById("sheet")?.remove()}
 function showMatch(id){
  const p=by[id];
@@ -357,7 +430,7 @@ function showMatch(id){
   <div class="pair"><div style="--c:${meP().c}">${ph(meP())}</div><div style="--c:${p.c}">${ph(p)}</div></div>
   <h3 id="mt">¡Hiciste match con ${esc(p.n)}!</h3>
   ${p.extra?`<div class="ep" style="text-align:left"><span class="n">📍</span><div><b>Es de por aquí cerca</b><p>No sale en la serie. Pero en Joinder nunca se sabe.</p></div></div>`:`<div class="ep" style="text-align:left"><span class="n">${p.cap?"Cap.<br>"+esc(p.cap):p.soon?"Verde":"Azul"}</span><div><b>${esc(capLine(p))}</b><p>${esc(p.capTxt||"Búscalo en la Temporada Azul.")}</p>${p.soon?"":"<p>Estreno: 10 de enero.</p>"}</div></div>`}
-  <button class="btn rb" data-mclose="matches">Ver mis matches</button>
+  ${SCRIPTS[id]?`<button class="btn rb" data-gotalk="${id}">Te está escribiendo… ver mensaje</button><button class="btn ghost" data-mclose="matches">Ver mis matches</button>`:`<button class="btn rb" data-mclose="matches">Ver mis matches</button>`}
   <button class="btn ghost" data-mclose="explorar">Seguir explorando</button>
  </div>`;
  app.appendChild(el);el.querySelector(".btn").focus();
@@ -368,6 +441,10 @@ app.addEventListener("click",e=>{
  if(d.t){closeSheet();S.tab=d.t;render()}
  else if(d.open)openProfile(d.open);
  else if(d.chat)openChat(d.chat);
+ else if(d.talk)openTalk(d.talk);
+ else if(d.opt)choose(d.tid,+d.opt);
+ else if(d.restart){TALK[d.restart]={node:"start",log:[],seen:true};saveTalk();openTalk(d.restart)}
+ else if(d.gotalk){document.getElementById("modal")?.remove();S.tab="mensajes";render();openTalk(d.gotalk)}
  else if("close" in d)closeSheet();
  else if(d.match){if(!isM(d.match))S.matches.push(d.match);save();S.pick=d.match;openProfile(d.match);render();showMatch(d.match)}
  else if(d.unmatch){S.matches=S.matches.filter(x=>x!==d.unmatch);save();if(S.pick===d.unmatch)S.pick=null;openProfile(d.unmatch);render()}
