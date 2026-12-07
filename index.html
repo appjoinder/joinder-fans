@@ -171,6 +171,24 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .topw small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 .topw b{font-size:18px}
 .fans{margin:10px 0 0;font-weight:800;font-size:14px}
+.cd{display:flex;align-items:center;gap:10px;background:var(--bg2);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:800;font-size:14px}
+.cd b{font-size:20px;font-weight:900}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.feat button{text-align:left;background:var(--bg2);border:2px solid var(--line);border-radius:18px;padding:12px;color:inherit;font:inherit;cursor:pointer}
+.feat button .e{font-size:26px;line-height:1}
+.feat button b{display:block;margin-top:6px;font-size:15px;font-weight:900;line-height:1.15}
+.feat button small{display:block;color:var(--mute);font-size:12px;font-weight:700;margin-top:3px}
+.toast{position:absolute;left:12px;right:12px;bottom:78px;z-index:8;display:flex;gap:10px;align-items:center;background:#2A3066;border:2px solid var(--c);border-radius:18px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:tIn .35s ease both;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.toast .av{width:46px;height:46px;flex:none}
+.toast b{display:block;font-size:15px}.toast small{display:block;color:var(--mute);font-size:13px;font-weight:700}
+@keyframes tIn{from{transform:translateY(20px);opacity:0}}
+.qz{padding:18px 18px 28px}
+.qz .pg{height:6px;border-radius:6px;background:var(--bg3);overflow:hidden;margin:6px 0 18px}.qz .pg i{display:block;height:100%;background:var(--rb)}
+.qz h2{font-size:24px;line-height:1.15;margin:0 0 16px}
+.qz .opt{display:block;width:100%;text-align:left;margin-top:10px}
+.qres{text-align:center}
+.qres .photo{width:62%;margin:6px auto 12px;border-radius:20px;overflow:hidden;border:6px solid var(--c);aspect-ratio:4/5}
+.qres .photo img,.qres .photo svg{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 
 
@@ -288,6 +306,12 @@ function ph(p){ // retrato de Muse; si no hay, marcador con inicial
  </svg>`;
 }
 const isM=id=>S.matches.includes(id);
+// Cuenta regresiva al estreno de Azul (domingo 10 de enero de 2027)
+function cdHtml(){const t=new Date(),d0=new Date(t.getFullYear(),t.getMonth(),t.getDate()),d=Math.round((new Date(2027,0,10)-d0)/864e5);
+ if(d>1)return `<div class="cd"><span style="font-size:22px">🎬</span><span>Faltan <b>${d}</b> días · Azul se estrena el domingo 10 de enero</span></div>`;
+ if(d===1)return `<div class="cd"><span style="font-size:22px">🎬</span><span><b>¡Mañana!</b> Azul se estrena el domingo 10 de enero</span></div>`;
+ if(d===0)return `<div class="cd"><span style="font-size:22px">🎬</span><span><b>¡Hoy se estrena Azul!</b></span></div>`;
+ return `<div class="cd"><span style="font-size:22px">📺</span><span>Capítulos nuevos de Azul <b style="font-size:15px">miércoles y domingos</b></span></div>`}
 // Contador de la comunidad: anónimo, solo suma +1 al personaje.
 let CNT=null,SENT=[];try{SENT=JSON.parse(localStorage.getItem("joinder_sent")||"[]")||[]}catch(e){}
 const loadCnt=()=>fetch("/api/match").then(r=>r.ok?r.json():null).then(j=>{if(j&&j.all){CNT=j;if(S.tab==="explorar"&&!document.getElementById("sheet"))render()}}).catch(()=>{});
@@ -307,7 +331,9 @@ function render(){
  if(S.tab==="explorar"){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
-  ${topHtml()}<div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
+  ${cdHtml()}${topHtml()}
+  <div class="feat"><button data-go="quiz"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button><button data-talk="cafe"><span class="e">☕</span><b>Café gratis en la Sede</b><small>Te atiende Jano</small></button></div>
+  <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
   <div class="grid">${P.filter(keep).map(p=>`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
   <p class="note" style="margin-top:22px">Joinder es parte de la serie «Al final del arcoíris». Todos los perfiles son personajes de ficción, mayores de 18. No es una app de citas real: no te pide datos y lo tuyo se queda en tu celular. Solo contamos cuántos matches tiene cada personaje, sin saber quién los da.</p>`;
  }else if(S.tab==="matches"){
@@ -409,6 +435,80 @@ async function saveStory(btn){
   else{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
  }finally{btn.disabled=false;btn.textContent=old}
 }
+// ---------- Café de Jano: imagen del vaso
+const DRINKS={c1:["Americano","«lo de siempre»","#6B4226"],c2:["Latte con canela","con corazón en la espuma","#C8A27A"],c3:["Frappé rosa","con chispas y crema extra","#FF8FC7"]};
+async function cupPNG(){
+ await Promise.all(["900 80px Nunito","800 40px Nunito","600 60px Poppins"].map(f=>document.fonts.load(f).catch(()=>{})));
+ const me=meP(),dk=DRINKS[tst("cafe").drink]||DRINKS.c1,logo=await loadImg("icon-192.png"),jp=await loadImg("fotos/jano.jpg");
+ const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+ let g=x.createRadialGradient(W/2,0,0,W/2,0,H*.85);g.addColorStop(0,"#323970");g.addColorStop(.6,"#1E2347");g.addColorStop(1,"#141838");x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.textAlign="center";x.fillStyle="#fff";x.font="900 84px Nunito";x.fillText("Café gratis",W/2,210);
+ x.fillStyle="#B9BEDF";x.font="800 46px Nunito";x.fillText("en la Sede Arcoíris",W/2,276);
+ // vaso
+ const top=430,bot=1340,tw=560,bw=420,cx=W/2;
+ x.fillStyle="#F4EFE6";x.beginPath();x.moveTo(cx-tw/2,top);x.lineTo(cx+tw/2,top);x.lineTo(cx+bw/2,bot);x.quadraticCurveTo(cx,bot+26,cx-bw/2,bot);x.closePath();x.fill();
+ x.fillStyle="#FFFFFF";rr(x,cx-tw/2-30,top-70,tw+60,80,30);x.fill();x.fillStyle="#E6E0D6";rr(x,cx-tw/2+10,top-110,tw-20,50,22);x.fill();
+ // manga con el color del perfil
+ const s1=top+330,s2=top+640,w1=tw-(tw-bw)*(s1-top)/(bot-top),w2=tw-(tw-bw)*(s2-top)/(bot-top);
+ x.fillStyle=me.c;x.beginPath();x.moveTo(cx-w1/2-6,s1);x.lineTo(cx+w1/2+6,s1);x.lineTo(cx+w2/2+6,s2);x.lineTo(cx-w2/2-6,s2);x.closePath();x.fill();
+ if(logo){x.save();rr(x,cx-60,s1+60,120,120,28);x.clip();x.drawImage(logo,cx-60,s1+60,120,120);x.restore()}
+ x.fillStyle="#fff";x.font="600 54px Poppins";x.fillText("Joinder",cx,s1+250);
+ // nombre a mano
+ x.save();x.translate(cx,top+190);x.rotate(-4*Math.PI/180);x.fillStyle="#1E2347";let fs=120;x.font=`900 ${fs}px Nunito`;while(x.measureText(me.n).width>tw-90&&fs>50){fs-=6;x.font=`900 ${fs}px Nunito`}x.fillText(me.n,0,0);
+ x.strokeStyle="#FF3B5C";x.lineWidth=8;x.lineCap="round";const nw=Math.min(x.measureText(me.n).width,tw-90);x.beginPath();x.moveTo(-nw/2,26);x.quadraticCurveTo(0,44,nw/2,22);x.stroke();x.restore();
+ x.fillStyle="#2BCB6E";x.font="900 52px Nunito";x.fillText("✓",cx+tw/2-40,top+70);
+ // bebida
+ x.fillStyle="#fff";x.font="900 76px Nunito";x.fillText(dk[0],W/2,1480);
+ x.fillStyle="#B9BEDF";x.font="800 42px Nunito";x.fillText(dk[1],W/2,1540);
+ // Jano
+ if(jp){x.save();x.beginPath();x.arc(W/2-250,1690,58,0,7);x.clip();cover(x,jp,W/2-308,1632,116,116);x.restore();x.strokeStyle="#1F3A5F";x.lineWidth=8;x.beginPath();x.arc(W/2-250,1690,62,0,7);x.stroke()}
+ x.textAlign="left";x.fillStyle="#fff";x.font="900 40px Nunito";x.fillText("Preparado por Jano",W/2-170,1682);
+ x.fillStyle="#B9BEDF";x.font="800 32px Nunito";x.fillText("con tu nombre bien escrito",W/2-170,1726);
+ g=x.createLinearGradient(0,0,W,0);["#FF4D7A","#FF8A1F","#FFC81E","#2BCB6E","#1EA2FF","#8B5CFF"].forEach((c,i)=>g.addColorStop(i/5,c));x.fillStyle=g;x.fillRect(0,H-20,W,20);
+ return new Promise(r=>cv.toBlob(r,"image/png"));
+}
+async function shareBlob(btn,make,name){const old=btn.textContent;btn.disabled=true;btn.textContent="Preparando…";
+ try{const b=await make(),file=new File([b],name,{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}}
+  else{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+ }finally{btn.disabled=false;btn.textContent=old}}
+
+// ---------- Quiz «¿Quién es tu match?»
+const QZ=[
+ ["Tu sábado ideal es…",[["Fiesta en la Sede con karaoke",["beto","pako"]],["Café y chisme con alguien",["rodrigo","laj"]],["Videojuegos en casa, sin prisa",["adrian","dorian"]],["Escribir hasta tarde",["nando","pepe"]],["Fut y después tacos",["joaquin","wendy"]]]],
+ ["¿Qué mandas a las 3 de la mañana?",[["«¿Estás despierto?»",["pepe"]],["Un audio de cinco minutos",["pako","joaquin"]],["Un meme sin contexto",["beto","rodrigo"]],["Nada, me dormí a las 11",["adrian","kevin"]],["Un dibujo que hice",["dorian","nando"]]]],
+ ["Tu red flag más honesta:",[["Contesto con «ok»",["pepe","adrian"]],["Cuento todo lo que me cuentan",["rodrigo","laj"]],["Desaparezco y vuelvo como si nada",["pako","kevin"]],["Llego tarde, pero divino",["beto","wendy"]],["Pienso demasiado las cosas",["nando","dorian"]]]],
+ ["Primera cita perfecta:",[["Café saliendo de la escuela, yo invito",["joaquin"]],["Caminar sin rumbo",["pepe","adrian"]],["Videollamada desde el otro lado del mundo",["pako","kevin"]],["Tacos sudados en Chapultepec",["wendy","laj"]],["Ir a ver cómics y que me dibujen",["dorian","nando"]]]],
+ ["La canción que te define:",[["Rock en español",["pepe"]],["Pop de los 2000 a todo pulmón",["beto","wendy"]],["Música triste",["adrian","nando"]],["Backstreet Boys",["kevin"]],["Reguetón viejito",["joaquin","rodrigo"]]]],
+ ["Lo que más buscas:",[["Alguien que me lea completo",["nando","dorian"]],["Alguien que me siga el chisme",["rodrigo","laj"]],["Alguien que no se aburra de las videollamadas",["pako","kevin"]],["Alguien paciente",["joaquin","adrian"]],["Plática a deshoras",["pepe","beto"]]]]];
+const QWHY={nando:"Te lee completo, aunque no digas nada.",pepe:"Pocas palabras, pero todas en serio.",joaquin:"Te invita el café y te espera a la salida.",beto:"Te arma la fiesta y el outfit.",rodrigo:"Nunca te vas a aburrir. Nunca.",adrian:"Va a tu ritmo, sin prisa.",pako:"Siempre hay alguien despierto del otro lado del mundo.",kevin:"Existe. Seguro. Bueno, casi seguro.",dorian:"Te va a dibujar, aunque no se lo pidas.",laj:"Vas a salir en su próxima nota.",wendy:"Tacos, chismes y cero aburrimiento."};
+let QS=null;
+function openQuiz(){closeSheet();QS={i:0,sc:{}};drawQuiz()}
+function drawQuiz(){
+ let el=document.getElementById("sheet");if(!el||!el.dataset.quiz){closeSheet();el=document.createElement("div");el.className="sheet";el.id="sheet";el.dataset.quiz="1";app.appendChild(el)}
+ const head=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div>`;
+ if(QS.i<QZ.length){const [q,ops]=QZ[QS.i];
+  el.innerHTML=`${head}<div class="qz"><small style="color:var(--mute);font-weight:800">Pregunta ${QS.i+1} de ${QZ.length}</small><div class="pg"><i style="width:${QS.i/QZ.length*100}%"></i></div><h2>${esc(q)}</h2>${ops.map((o,k)=>`<button class="opt" data-qa="${k}">${esc(o[0])}</button>`).join("")}</div>`;
+ }else{
+  const best=Math.max(...Object.values(QS.sc)),top=Object.keys(QS.sc).filter(k=>QS.sc[k]===best),id=QS.res||(QS.res=top[Math.floor(Math.random()*top.length)]),p=by[id];
+  el.style.setProperty("--c",p.c);
+  el.innerHTML=`${head}<div class="qz qres"><small style="color:var(--mute);font-weight:800">Según el quiz, tu match en Joinder es…</small><div class="photo">${ph(p)}</div><h2 style="font-size:34px;margin:0">${esc(p.n)}</h2><p style="font-weight:800;margin:8px 0 4px">${esc(QWHY[id]||p.bio)}</p><p class="note" style="margin-bottom:16px">${esc(capLine(p))}</p>
+  ${isM(id)?"":`<button class="btn rb" data-match="${id}">Hacer match con ${esc(p.n)}</button>`}<button class="btn ${isM(id)?"rb":"ghost"}" data-go="qsave">Guardar tarjeta</button><button class="btn ghost" data-go="quiz">Hacer el quiz otra vez</button></div>`;
+ }
+ el.scrollTop=0;
+}
+function quizAns(k){const ops=QZ[QS.i][1][k];if(!ops)return;ops[1].forEach((id,j)=>QS.sc[id]=(QS.sc[id]||0)+(j?1:2));QS.i++;drawQuiz()}
+
+// ---------- «Te dio like»: de vez en cuando, mientras exploras
+let LK={n:0,t:null};
+function likeLater(){clearTimeout(LK.t);if(LK.n>=3)return;LK.t=setTimeout(likeNow,LK.n?45000:20000)}
+function likeNow(){
+ if(S.tab!=="explorar"||document.getElementById("sheet")||document.getElementById("modal")||document.getElementById("onb")){likeLater();return}
+ const pool=P.filter(p=>!isM(p.id)&&!p.anon&&!p.soon);if(!pool.length)return;const p=pool[Math.floor(Math.random()*pool.length)];
+ document.getElementById("toast")?.remove();const el=document.createElement("button");el.className="toast";el.id="toast";el.style.setProperty("--c",p.c);el.dataset.open=p.id;
+ el.innerHTML=`<span class="av" style="--c:${p.c}">${ph(p)}</span><span><b>${esc(p.n)} te dio like 💘</b><small>«${esc(p.bio)}»</small></span>`;
+ app.appendChild(el);LK.n++;setTimeout(()=>el.remove(),7000);likeLater();
+}
 function onboard(){
  document.getElementById("onb")?.remove();
  const m=S.me||{n:"",c:COLS[0],f:""};
@@ -498,6 +598,15 @@ const SCRIPTS={
   k5:{m:["¿Sospechoso yo? Para nada.","Soy el novio más real de todo Canadá. Pregúntale a cualquiera. Bueno, mejor no preguntes."],o:[["Jaja, va","fin"]]},
   k6:{m:["Escucho a los Backstreet Boys y extraño a Ana.","A veces las dos cosas al mismo tiempo. Es intenso."],o:[["Qué romántico","k4"]]},
   fin:{m:["Me voy, que aquí ya es de noche.","¿O de día? Con la diferencia de horario ya ni sé. Bye 🍁"]}}},
+ cafe:{who:"jano",cafe:1,cta:"Café gratis en la Sede Arcoíris",tag:"☕",note:"Jano es de «Mi sapo azul», que llega en primavera-verano de 2027.",n:{
+  start:{m:["¡Qué gusto verte por la Sede Arcoíris! Soy Jano.","Hoy el café va por la casa. ¿Qué te sirvo?"],o:[["Lo de siempre","c1"],["Sorpréndeme","c2"],["Lo que esté tomando Beto","c3"]]},
+  c1:{m:["¿Lo de siempre? Si es tu primera vez aquí.","Pero va: desde hoy «lo de siempre» es un americano. Ya tienes historia en la Sede."],o:[["Me gusta cómo suena","p"]]},
+  c2:{m:["Uy, me encanta que me digan eso.","Latte con canela y un corazón en la espuma. No lo presumas, que todos van a querer."],o:[["¡Va!","p"]]},
+  c3:{m:["¿Lo de Beto? Frappé rosa con chispas de colores y crema extra.","Nadie sabe cómo se lo termina. Tú tampoco vas a saber."],o:[["Me arriesgo","p"]]},
+  p:{m:["¿A nombre de quién?"],o:[["{yo}","n1"]]},
+  n1:{m:["«{yo}». Escrito perfecto, como siempre. Es mi especialidad.","Si pasa Leo, no le digas que no te cobré."],o:[["Gracias, Jano","s1"],["¿Quién es Leo?","s2"]]},
+  s1:{m:["De nada. Ve por él a la barra, ya está listo.","Y vuelve cuando quieras: la Sede siempre está abierta."]},
+  s2:{m:["Mi novio. Y el que lleva las cuentas de este café, por desgracia.","Tu café ya está en la barra. Vuelve cuando quieras."]}}},
  laj:{cta:"Conoce a La J en «Devuélveme el corazón»",tag:"✦",note:"Su serie llega cuando salga el Amarillo de AFA.",n:{
   start:{m:["¡Hola, hola! Aquí la J, en exclusiva.","Hicimos match y eso ya es noticia. ¿Me das tu primera declaración?"],o:[["Sin comentarios","l1"],["¡Qué emoción!","l2"],["¿Esto va a salir en HOMOS?","l3"]]},
   l1:{m:["«Sin comentarios». Uy, eso dicen los que esconden algo.","Me encanta. Ya tengo titular."],o:[["¿Cuál titular?","l4"]]},
@@ -520,19 +629,19 @@ function openTalk(id){
  st.seen=true;saveTalk();drawTalk(id);render();
 }
 function drawTalk(id,typing){
- const p=by[id],st=tst(id),node=SCRIPTS[id].n[st.node];
+ const sc=SCRIPTS[id],p=by[sc.who||id],st=tst(id),node=sc.n[st.node],Y=t=>String(t).split("{yo}").join(meP().n);
  let el=document.getElementById("sheet");
  if(!el||el.dataset.talk!==id){closeSheet();el=document.createElement("div");el.className="sheet";el.id="sheet";el.dataset.talk=id;app.appendChild(el)}
  const foot=typing?`<div class="opts"><div class="typing"><i></i><i></i><i></i></div></div>`:
-  node.o?`<div class="opts">${node.o.map((o,i)=>`<button class="opt" data-opt="${i}" data-tid="${id}">${esc(o[0])}</button>`).join("")}</div>`:
-  `<div class="opts"><div class="ep" style="margin:0"><span class="n">${SCRIPTS[id].tag||"Azul"}</span><div><b>${esc(SCRIPTS[id].cta)}</b><p>${esc(SCRIPTS[id].note||"Estreno: 10 de enero.")}</p></div></div><button class="opt" data-restart="${id}">Volver a empezar la plática</button></div>`;
+  node.o?`<div class="opts">${node.o.map((o,i)=>`<button class="opt" data-opt="${i}" data-tid="${id}">${esc(Y(o[0]))}</button>`).join("")}</div>`:
+  `<div class="opts"><div class="ep" style="margin:0"><span class="n">${SCRIPTS[id].tag||"Azul"}</span><div><b>${esc(SCRIPTS[id].cta)}</b><p>${esc(SCRIPTS[id].note||"Estreno: 10 de enero.")}</p></div></div>${sc.cafe?`<button class="btn rb" data-go="cup" style="margin-top:10px">Guardar mi café</button>`:""}<button class="opt" data-restart="${id}">${sc.cafe?"Pedir otro café":"Volver a empezar la plática"}</button></div>`;
  el.innerHTML=`<div class="chathead"><button class="round" data-close aria-label="Regresar">‹</button><span class="av" style="--c:${p.c}">${ph(p)}</span><div><b style="font-size:17px;font-weight:900">${esc(p.n)}</b><div style="font-size:13px;color:var(--mute);font-weight:700">${typing?"escribiendo…":esc(p.d)}</div></div></div>
- <div class="chat">${st.log.map(([k,t])=>`<div class="msg ${k}">${esc(t)}</div>`).join("")}</div>${foot}`;
+ <div class="chat">${st.log.map(([k,t])=>`<div class="msg ${k}">${esc(Y(t))}</div>`).join("")}</div>${foot}`;
  el.scrollTop=el.scrollHeight;
 }
 function choose(id,i){
  if(busy)return;const st=tst(id),o=SCRIPTS[id].n[st.node].o[i];if(!o)return;
- st.log.push(["me",o[0]]);st.node=o[1];saveTalk();
+ st.log.push(["me",o[0]]);st.node=o[1];if(SCRIPTS[id].cafe&&/^c\d$/.test(o[1]))st.drink=o[1];saveTalk();
  const msgs=SCRIPTS[id].n[o[1]].m.slice();busy=id;drawTalk(id,true);
  const step=()=>{if(!msgs.length){busy=null;saveTalk();if(document.getElementById("sheet")?.dataset.talk===id)drawTalk(id);return}
   setTimeout(()=>{st.log.push(["them",msgs.shift()]);if(document.getElementById("sheet")?.dataset.talk===id)drawTalk(id,!!msgs.length);step()},msgs.length===SCRIPTS[id].n[o[1]].m.length?900:700)};
@@ -556,7 +665,7 @@ app.addEventListener("click",e=>{
  const d=t.dataset;
  if(d.f){S.f=d.f;render()}
  else if(d.t){closeSheet();S.tab=d.t;render()}
- else if(d.open)openProfile(d.open);
+ else if(d.open){document.getElementById("toast")?.remove();openProfile(d.open)}
  else if(d.chat)openChat(d.chat);
  else if(d.talk)openTalk(d.talk);
  else if(d.opt)choose(d.tid,+d.opt);
@@ -569,11 +678,15 @@ app.addEventListener("click",e=>{
  else if(d.go==="story"){S.tab="perfil";S.pick=pickOne();render()}
  else if(d.go==="edit"){onboard()}
  else if(d.go==="save"){saveStory(t)}
+ else if(d.go==="quiz"){openQuiz()}
+ else if(d.qa){quizAns(+d.qa)}
+ else if(d.go==="qsave"){S.pick=QS&&QS.res;shareBlob(t,()=>storyPNG(by[S.pick]),`joinder-${S.pick}.png`)}
+ else if(d.go==="cup"){shareBlob(t,cupPNG,"joinder-cafe.png")}
  else if(d.go==="again"){S.pick=pickOne();render()}
  else if(d.go){S.tab=d.go;render()}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=document.getElementById("modal");if(m){m.remove();closeSheet();render()}else closeSheet()}});
-render();loadCnt();
+render();loadCnt();likeLater();
 if(!S.me)onboard();
 {const sp=document.getElementById("splash");if(sp){const quick=matchMedia("(prefers-reduced-motion: reduce)").matches;let gone=false;const out=()=>{if(gone)return;gone=true;sp.classList.add("out");setTimeout(()=>sp.remove(),550)};sp.addEventListener("click",out);setTimeout(out,quick?900:3000)}}
 }
