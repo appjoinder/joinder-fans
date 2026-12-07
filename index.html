@@ -195,7 +195,7 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
  <svg class="sp-mark" viewBox="60 60 392 360">
   <defs>
    <linearGradient id="spR" gradientUnits="userSpaceOnUse" x1="215" y1="100" x2="395" y2="395"><stop offset="0" stop-color="#FF4D7A"/><stop offset=".22" stop-color="#FF8A1F"/><stop offset=".4" stop-color="#FFC81E"/><stop offset=".58" stop-color="#2BCB6E"/><stop offset=".76" stop-color="#1EA2FF"/><stop offset="1" stop-color="#8B5CFF"/></linearGradient>
-   <linearGradient id="spL" gradientUnits="userSpaceOnUse" x1="95" y1="110" x2="215" y2="250"><stop offset="0" stop-color="#FF4D7A"/><stop offset=".35" stop-color="#FF8A1F"/><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+   <linearGradient id="spL" gradientUnits="userSpaceOnUse" x1="95" y1="110" x2="215" y2="395"><stop offset="0" stop-color="#FF4D7A"/><stop offset=".25" stop-color="#FF8A1F"/><stop offset=".45" stop-color="#FFC81E"/><stop offset=".7" stop-color="#2BCB6E"/><stop offset="1" stop-color="#1EA2FF"/></linearGradient>
   </defs>
   <g class="sp-heart" fill="none" stroke-width="25" stroke-linejoin="round">
    <g class="sp-l"><path d="M198 386L281.9 281.2A107.5 107.5 0 1 0 114.1 281.2Z" stroke="#FF4D7A"/><path class="sp-rb" d="M198 386L281.9 281.2A107.5 107.5 0 1 0 114.1 281.2Z" stroke="url(#spL)"/></g>
@@ -208,7 +208,7 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs><g id="logo"><rect width="512" height="512" rx="114" fill="#1E2347"/><defs>
 <linearGradient id="rbRi" gradientUnits="userSpaceOnUse" x1="215" y1="100" x2="395" y2="395"><stop offset="0" stop-color="#FF4D7A"/><stop offset=".22" stop-color="#FF8A1F"/><stop offset=".4" stop-color="#FFC81E"/><stop offset=".58" stop-color="#2BCB6E"/><stop offset=".76" stop-color="#1EA2FF"/><stop offset="1" stop-color="#8B5CFF"/></linearGradient>
-<linearGradient id="rbLi" gradientUnits="userSpaceOnUse" x1="95" y1="110" x2="215" y2="250"><stop offset="0" stop-color="#FF4D7A"/><stop offset=".35" stop-color="#FF8A1F"/><stop offset=".75" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="rbLi" gradientUnits="userSpaceOnUse" x1="95" y1="110" x2="215" y2="395"><stop offset="0" stop-color="#FF4D7A"/><stop offset=".25" stop-color="#FF8A1F"/><stop offset=".45" stop-color="#FFC81E"/><stop offset=".7" stop-color="#2BCB6E"/><stop offset="1" stop-color="#1EA2FF"/></linearGradient>
 <clipPath id="xi"><circle cx="256" cy="313.6" r="36"/></clipPath><clipPath id="ti"><circle cx="256" cy="123.5" r="36"/></clipPath></defs>
 <g fill="none" stroke-width="25" stroke-linejoin="round">
 <path d="M198 386L281.9 281.2A107.5 107.5 0 1 0 114.1 281.2Z" stroke="url(#rbLi)"/>
@@ -308,7 +308,8 @@ function render(){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
   ${topHtml()}<div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
-  <div class="grid">${P.filter(keep).map(p=>`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>`;
+  <div class="grid">${P.filter(keep).map(p=>`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
+  <p class="note" style="margin-top:22px">Joinder es parte de la serie «Al final del arcoíris». Todos los perfiles son personajes de ficción, mayores de 18. No es una app de citas real: no te pide datos y lo tuyo se queda en tu celular. Solo contamos cuántos matches tiene cada personaje, sin saber quién los da.</p>`;
  }else if(S.tab==="matches"){
   const L=S.matches.map(id=>by[id]);
   main.innerHTML=`<h1>Matches</h1><p class="sub">${L.length?`Llevas ${L.length} ${L.length===1?"match":"matches"}.`:"Todavía nada. Ve a Explorar y dale Match a alguien."}</p>
@@ -336,8 +337,9 @@ function render(){
    <div class="foot">${esc(capLine(p))}<br>Al final del arcoíris · Temporada Azul</div>
    <div class="bar"></div>
   </div>
-  <button class="btn rb" data-go="again">Otra vez</button>
-  <p class="note">Toma captura de pantalla de la tarjeta y súbela a tus historias.${S.matches.length?" Sale de entre tus matches.":" Dale Match a alguien y saldrá de entre ellos."}</p>`;
+  <button class="btn rb" data-go="save">Guardar tarjeta</button>
+  <button class="btn ghost" data-go="again" style="margin-top:10px">Otra vez</button>
+  <p class="note">Guárdala y súbela a tus historias.${S.matches.length?" Sale de entre tus matches.":" Dale Match a alguien y saldrá de entre ellos."}</p>`;
  }
 }
 function pickOne(){const pool=S.matches.length?S.matches:P.map(p=>p.id);const opts=pool.filter(id=>id!==S.pick);const L=opts.length?opts:pool;return L[Math.floor(Math.random()*L.length)]}
@@ -366,13 +368,54 @@ function openChat(k){
  <div class="chatbar">${c.mine?"Aquí no se pueden mandar mensajes (todavía).":"Este chat se filtró del celular de Nando · Temporada Azul."}</div>`;
  app.appendChild(el);
 }
+// Tarjeta para historias: se dibuja en el celular, no se sube a ningún lado.
+const okPhoto=x=>typeof x==="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x);
+const loadImg=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+function rr(x,c,y,w,h,r){x.beginPath();x.moveTo(c+r,y);x.arcTo(c+w,y,c+w,y+h,r);x.arcTo(c+w,y+h,c,y+h,r);x.arcTo(c,y+h,c,y,r);x.arcTo(c,y,c+w,y,r);x.closePath()}
+function cover(x,img,c,y,w,h){const s=Math.max(w/img.width,h/img.height),iw=img.width*s,ih=img.height*s;x.drawImage(img,c+(w-iw)/2,y+(h-ih)/2,iw,ih)}
+function face(x,img,p,c,y,w,h,r){x.save();rr(x,c,y,w,h,r);x.clip();if(img)cover(x,img,c,y,w,h);else{x.fillStyle=p.c;x.fillRect(c,y,w,h);x.fillStyle="rgba(255,255,255,.85)";x.font=`900 ${w*.32}px Nunito`;x.textAlign="center";x.textBaseline="middle";x.fillText(p.anon?"?":(p.n||"?")[0].toUpperCase(),c+w/2,y+h*.46)}x.restore()}
+function wrap(x,t,cx,y,maxW,lh,maxL){const w=t.split(" ");let line="",n=0;for(let i=0;i<w.length;i++){const tst=line?line+" "+w[i]:w[i];if(x.measureText(tst).width>maxW&&line){if(n===maxL-1){while(x.measureText(line+"…").width>maxW)line=line.slice(0,-1);x.fillText(line+"…",cx,y+n*lh);return n+1}x.fillText(line,cx,y+n*lh);n++;line=w[i]}else line=tst}if(line){x.fillText(line,cx,y+n*lh);n++}return n}
+async function storyPNG(p){
+ await Promise.all(["900 80px Nunito","800 40px Nunito","700 40px Nunito","600 60px Poppins"].map(f=>document.fonts.load(f).catch(()=>{})));
+ const me=meP(),[logo,pi,mi]=await Promise.all([loadImg("icon-192.png"),loadImg(okPhoto(p.photo)?p.photo:(by[p.id]&&!p.noFoto?`fotos/${p.id}.jpg`:null)),loadImg(okPhoto(me.photo)?me.photo:null)]);
+ const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+ let g=x.createRadialGradient(W/2,0,0,W/2,0,H*.85);g.addColorStop(0,"#323970");g.addColorStop(.6,"#1E2347");g.addColorStop(1,"#141838");x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.textAlign="center";x.textBaseline="alphabetic";x.fillStyle="#fff";
+ // logo
+ x.font="600 64px Poppins";const tw=x.measureText("Joinder").width,lx=W/2-(tw+92)/2;
+ if(logo){x.save();rr(x,lx,96,76,76,18);x.clip();x.drawImage(logo,lx,96,76,76);x.restore()}
+ x.textAlign="left";x.fillText("Joinder",lx+92,158);
+ const rw=x.measureText("r").width,rx=lx+92+tw-rw;let ag=x.createLinearGradient(rx,0,rx+rw*1.6,0);["#FF4D6D","#FFB020","#3DDC84","#2EA8F1","#A64DFF"].forEach((c,i)=>ag.addColorStop(i/4,c));
+ x.strokeStyle=ag;x.lineWidth=9;x.lineCap="round";x.beginPath();x.moveTo(rx+2,112);x.bezierCurveTo(rx+20,90,rx+52,88,rx+60,128);x.stroke();
+ x.textAlign="center";x.font="900 84px Nunito";x.fillText("Tu match en Joinder es…",W/2,320);
+ // foto
+ const fw=760,fh=950,fx=(W-fw)/2,fy=390;
+ x.fillStyle="rgba(255,255,255,.5)";rr(x,fx-30,fy-30,fw+60,fh+60,86);x.fill();x.fillStyle="#1E2347";rr(x,fx-20,fy-20,fw+40,fh+40,78);x.fill();
+ x.fillStyle=p.c;rr(x,fx-10,fy-10,fw+20,fh+20,72);x.fill();face(x,pi,p,fx+12,fy+12,fw-24,fh-24,52);
+ // tu foto
+ x.save();x.translate(fx+40,fy+fh-10);x.rotate(-6*Math.PI/180);const mw=280,mh=350;x.fillStyle="#1E2347";rr(x,-mw/2-12,-mh/2-12,mw+24,mh+24,48);x.fill();x.fillStyle=me.c;rr(x,-mw/2,-mh/2,mw,mh,40);x.fill();face(x,mi,me,-mw/2+12,-mh/2+12,mw-24,mh-24,30);x.restore();
+ // texto
+ x.fillStyle="#fff";x.font="900 128px Nunito";x.fillText(p.n,W/2,fy+fh+190);
+ x.fillStyle="#B9BEDF";x.font="800 44px Nunito";x.fillText(`${p.age||18} · ${p.d}`,W/2,fy+fh+258);
+ x.fillStyle="#fff";x.font="700 46px Nunito";wrap(x,`«${p.bio}»`,W/2,fy+fh+340,880,60,2);
+ x.fillStyle="#B9BEDF";x.font="800 36px Nunito";x.fillText(capLine(p),W/2,H-118);x.fillText("Al final del arcoíris · Temporada Azul",W/2,H-70);
+ g=x.createLinearGradient(0,0,W,0);["#FF4D7A","#FF8A1F","#FFC81E","#2BCB6E","#1EA2FF","#8B5CFF"].forEach((c,i)=>g.addColorStop(i/5,c));x.fillStyle=g;x.fillRect(0,H-20,W,20);
+ return new Promise(r=>cv.toBlob(r,"image/png"));
+}
+async function saveStory(btn){
+ const p=by[S.pick];if(!p)return;const old=btn.textContent;btn.disabled=true;btn.textContent="Preparando…";
+ try{const b=await storyPNG(p);const name=`joinder-${p.id}.png`,file=new File([b],name,{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}}
+  else{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+ }finally{btn.disabled=false;btn.textContent=old}
+}
 function onboard(){
  document.getElementById("onb")?.remove();
  const m=S.me||{n:"",c:COLS[0],f:""};
  const el=document.createElement("div");el.className="sheet onb";el.id="onb";
  el.innerHTML=`<form id="onbf" class="onbf" novalidate>
   <svg width="84" height="84" viewBox="0 0 512 512" aria-hidden="true"><use href="#logo"/></svg>
-  <h2>Joinde<span class="rr">r</span></h2><p class="sub" style="text-align:center">La app del multiverso de «Al final del arcoíris».</p>
+  <h2>Joinde<span class="rr">r</span></h2><p class="sub" style="text-align:center">La app del multiverso de «Al final del arcoíris».<br><small>Es ficción: los perfiles son personajes de la serie.</small></p>
   <label for="onb-n">Tu apodo</label><input id="onb-n" maxlength="20" placeholder="Ej. ElDelCafé" value="${esc(m.n)}" autocomplete="off">
   <span class="lab">Tu foto (opcional)</span>
   <div class="phrow"><span class="av pv" id="onb-pv"></span><div><label class="chip filebtn">Elegir foto<input type="file" accept="image/*" id="onb-ph"></label> <button type="button" class="chip" id="onb-rm">Quitar</button><p class="note" style="text-align:left;margin:6px 0 0">Tu foto se queda solo en este celular. No se sube a ningún lado.</p></div></div>
@@ -525,6 +568,7 @@ app.addEventListener("click",e=>{
  else if(d.mclose){document.getElementById("modal")?.remove();closeSheet();S.tab=d.mclose;render()}
  else if(d.go==="story"){S.tab="perfil";S.pick=pickOne();render()}
  else if(d.go==="edit"){onboard()}
+ else if(d.go==="save"){saveStory(t)}
  else if(d.go==="again"){S.pick=pickOne();render()}
  else if(d.go){S.tab=d.go;render()}
 });
