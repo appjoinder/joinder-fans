@@ -200,6 +200,18 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .fl button{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:10px 4px;color:inherit;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
 .fl button span{display:block;font-size:30px;line-height:1.2}
 .fl button[aria-pressed=true]{border-color:#2BCB6E;background:#24503E}
+.app.stars{background:radial-gradient(1.5px 1.5px at 12% 18%,#fff8,transparent),radial-gradient(1.5px 1.5px at 68% 9%,#fff9,transparent),radial-gradient(2px 2px at 85% 40%,#fff7,transparent),radial-gradient(1.5px 1.5px at 30% 62%,#fff6,transparent),radial-gradient(2px 2px at 52% 84%,#fff7,transparent),radial-gradient(1.5px 1.5px at 8% 90%,#fff8,transparent),radial-gradient(1.5px 1.5px at 92% 75%,#fff6,transparent),linear-gradient(#1A2B6B,#1E2347 70%)}
+.app.stars main,.app.stars header{background:transparent}
+.cform{display:flex;gap:8px;margin:12px 0 6px}
+.cform input{flex:1;min-width:0;font:inherit;font-size:18px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#1E2347;border:2px solid var(--line);border-radius:14px;padding:12px}
+.cform button{flex:none;width:auto;padding:0 18px;min-height:0}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.bd{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;font-size:12px;font-weight:800;line-height:1.2;color:var(--mute)}
+.bd span{display:block;font-size:26px;line-height:1.2;filter:grayscale(1);opacity:.4}
+.bd.on{border-color:#2BCB6E;color:#fff}.bd.on span{filter:none;opacity:1}
+.rw{display:flex;gap:10px;align-items:center;background:var(--bg2);border-radius:14px;padding:10px 12px;margin-top:8px}
+.rw b{flex:1;font-size:14px}
+.rw .chip{border:0;color:#fff;font:inherit;font-weight:900;cursor:pointer;background:var(--bg3);padding:8px 12px}
 </style>
 
 
@@ -289,9 +301,18 @@ const P=[
  {id:"rodo",n:"Rodo",age:"+18",c:"#C19A6B",d:"en HOMOS, dirigiendo",bio:"Director editorial. Descubro talentos y tengo buen ojo para los suéteres.",busco:"Alguien que no me corrija la ortografía",gustos:["Revistas", "Suéter en los hombros", "Café americano"],cap:null,uni:"Devuélveme el corazón",capTxt:"Su serie llega cuando salga el Amarillo de AFA."},
 ];
 const by=Object.fromEntries(P.map(p=>[p.id,p]));
+// ---------- Códigos por capítulo (se guardan solo en este celular)
+let UNL=[];try{UNL=JSON.parse(localStorage.getItem("joinder_codes")||"[]")||[]}catch(e){}
+const unl=c=>UNL.includes(c);
+const LOLA={id:"lola",noFoto:1,n:"Lola",age:"3 (de perro)",c:"#C68B59",d:"jalando a Joaquín",bio:"Me le aviento a quien me cae bien. Si te ladro, es cariño.",busco:"Alguien que me rasque atrás de la oreja",gustos:["Pelotas","Ladrarle a todo el fraccionamiento","Joaquín"],cap:"2",capTxt:"La perrita de Joaquín. Llega con el camión de mudanzas en el Cap. 2."};
+function lolaSync(){if(unl("FANTASMA"))LOLA.bio="Este fin fui fantasma. Nadie se dio cuenta. (Todos se dieron cuenta.)";if(unl("LOLA")&&!by.lola){P.push(LOLA);by.lola=LOLA}}
+lolaSync();
 const CHATS=[
  {k:"bienvenida",id:"beto",t:"Ahora",mine:1,m:[["them","¡Ya estás en Joinder! Yo le abrí la app a Nando en el Cap. 3, y ahora a ti."],["them","Escoge buen outfit para tu foto. Y dale match a alguien, ándale."]]},
+ {k:"festival",code:"CORONA",id:"beto",t:"Cap. 1",m:[["when","Cap. 1 · Azul"],["them","¿Viste al que recogió la corona en el festival?"],["me","¿Quién es?"],["them","Pepe. Vive en tu calle, Nandis. ¿Neta nunca lo habías visto?"],["me","…"],["them","Ay, ya te vi la cara. Esto va a estar bueno."]]},
+ {k:"camioneta",code:"CAMIONETA",id:"pepe",t:"Cap. 2",m:[["when","Cap. 2 · Azul"],["them","No le digas a nadie."]]},
  {k:"pepe",id:"pepe",t:"Cap. 3",m:[["when","Cap. 3 · Azul"],["them","¿Estás despierto?"]]},
+ {k:"ciervos",code:"CIERVOS",id:"pepe",t:"Cap. 9",m:[["when","Cap. 9 · Azul"],["them","¿Parque de los Ciervos a las 5?"],["me","¿Y si alguien nos ve?"],["them","Nadie va a ver a los ciervos. Bueno, los ciervos."],["me","Ok. Ahí te veo."],["them","Llévate sudadera. Y no le digas a Beto."]]},
  {k:"joaquin",id:"joaquin",t:"Cap. 3",m:[["when","Cap. 3 · Azul"],["them","Te di like. Nomás para que sepas."],["them","¿Vas al fut el sábado?"],["when","Cap. 4 · Azul"],["them","¿Un café saliendo de la escuela?"]]},
  {k:"beto",id:"beto",t:"Cap. 3",m:[["when","Cap. 3 · Azul"],["them","Ya te la abrí. De nada."],["me","Beto, ¿qué es esto?"],["them","Tu futuro. Ahora escoge buen outfit para tu foto."]]}
 ];
@@ -318,7 +339,7 @@ function ph(p){ // retrato de Muse; si no hay, marcador con inicial
 }
 const isM=id=>S.matches.includes(id);
 // Cuenta regresiva al estreno de Azul (domingo 10 de enero de 2027)
-function cdHtml(){const t=new Date(),d0=new Date(t.getFullYear(),t.getMonth(),t.getDate()),d=Math.round((new Date(2027,0,10)-d0)/864e5);
+function cdHtml(){if(isVday())return `<div class="cd" style="background:linear-gradient(90deg,#7A1F3D,#C0272D)"><span style="font-size:22px">💘</span><span><b style="font-size:16px">¡Feliz San Valentín desde Joinder!</b><br>Hoy tu tarjeta sale especial. Ve a Mi perfil.</span></div>`;const t=new Date(),d0=new Date(t.getFullYear(),t.getMonth(),t.getDate()),d=Math.round((new Date(2027,0,10)-d0)/864e5);
  if(d>1)return `<div class="cd"><span style="font-size:22px">🎬</span><span>Faltan <b>${d}</b> días · Azul se estrena el domingo 10 de enero</span></div>`;
  if(d===1)return `<div class="cd"><span style="font-size:22px">🎬</span><span><b>¡Mañana!</b> Azul se estrena el domingo 10 de enero</span></div>`;
  if(d===0)return `<div class="cd"><span style="font-size:22px">🎬</span><span><b>¡Hoy se estrena Azul!</b></span></div>`;
@@ -343,7 +364,7 @@ function render(){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
   ${cdHtml()}${topHtml()}
-  <div class="feat"><button data-go="quiz"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button><button data-talk="cafe"><span class="e">☕</span><b>Café gratis en la Sede</b><small>Te atiende Jano</small></button><button class="wide" data-go="villa"><span class="e">🌷</span><span><b>Planta una flor en la Villa Arcoíris</b><small>El jardín donde empezó todo</small></span></button></div>
+  <div class="feat"><button data-go="quiz"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button><button data-talk="cafe"><span class="e">☕</span><b>Café gratis en la Sede</b><small>Te atiende Jano</small></button><button class="wide" data-go="codes"><span class="e">🔑</span><span><b>¿Ya viste el capítulo? Mete el código</b><small>${EPS.filter(e=>unl(e[0])).length} de 15 insignias de Azul</small></span></button><button class="wide" data-go="villa"><span class="e">🌷</span><span><b>Planta una flor en la Villa Arcoíris</b><small>El jardín donde empezó todo</small></span></button></div>
   <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
   <div class="grid">${P.filter(keep).map(p=>`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
   <p class="note" style="margin-top:22px">Joinder es parte de la serie «Al final del arcoíris». Todos los perfiles son personajes de ficción, mayores de 18. No es una app de citas real: no te pide datos y lo tuyo se queda en tu celular. Solo contamos cuántos matches tiene cada personaje, sin saber quién los da.</p>`;
@@ -354,12 +375,12 @@ function render(){
   <div style="margin-top:18px"><button class="btn rb" data-go="story">Descubrir tu match en Joinder</button></div>`:`<div class="empty">Tus matches aparecen aquí.</div><div style="margin-top:14px"><button class="btn ghost" data-go="explorar">Ir a Explorar</button></div>`}`;
  }else if(S.tab==="mensajes"){
   const li=c=>{const p=by[c.id],last=c.m[c.m.length-1][1];return `<button class="li" data-chat="${c.k}"><span class="av" style="--c:${p.c}">${ph(p)}</span><span><b>${esc(p.n)}</b><small>${esc(last)}</small></span><span class="t">${esc(c.t)}</span></button>`};
-  const tk=Object.keys(SCRIPTS).filter(isM).map(id=>{const p=by[id],st=tst(id),last=st.log.length?st.log[st.log.length-1][1]:SCRIPTS[id].n.start.m[0];return `<button class="li" data-talk="${id}"><span class="av" style="--c:${p.c}">${ph(p)}</span><span><b>${esc(p.n)}</b><small>${esc(last)}</small></span><span class="t">${st.seen?"Match":'<span class="dot"></span>Nuevo'}</span></button>`}).join("");
+  const tk=Object.keys(SCRIPTS).filter(talkShown).map(id=>{const p=by[SCRIPTS[id].who||id],st=tst(id),last=st.log.length?st.log[st.log.length-1][1]:SCRIPTS[id].n.start.m[0];return `<button class="li" data-talk="${id}"><span class="av" style="--c:${p.c}">${ph(p)}</span><span><b>${esc(p.n)}</b><small>${esc(last)}</small></span><span class="t">${st.seen?"Match":'<span class="dot"></span>Nuevo'}</span></button>`}).join("");
   main.innerHTML=`<h1>Mensajes</h1><p class="sub">Para ti</p>
   <div class="list">${tk}${CHATS.filter(c=>c.mine).map(li).join("")}</div>
   ${tk?"":`<p class="note" style="text-align:left;margin-top:10px">Haz match con Pepe, Joaquín, Beto, Rodrigo, Pako, Kevin o La J y te van a escribir.</p>`}
   <p class="sub" style="margin-top:20px">Se filtraron del celular de Nando</p>
-  <div class="list">${CHATS.filter(c=>!c.mine).map(li).join("")}</div>`;
+  <div class="list">${CHATS.filter(c=>!c.mine&&(!c.code||unl(c.code))).map(li).join("")}</div>`;
  }else if(S.tab==="perfil"){
   if(!S.pick)S.pick=pickOne();
   const p=by[S.pick];
@@ -375,6 +396,7 @@ function render(){
    <div class="bar"></div>
   </div>
   <button class="btn rb" data-go="save">Guardar tarjeta</button>
+  <button class="btn ghost" data-go="codes" style="margin-top:10px">🔑 Códigos e insignias</button>
   <button class="btn ghost" data-go="again" style="margin-top:10px">Otra vez</button>
   <p class="note">Guárdala y súbela a tus historias.${S.matches.length?" Sale de entre tus matches.":" Dale Match a alguien y saldrá de entre ellos."}</p>`;
  }
@@ -412,7 +434,7 @@ function rr(x,c,y,w,h,r){x.beginPath();x.moveTo(c+r,y);x.arcTo(c+w,y,c+w,y+h,r);
 function cover(x,img,c,y,w,h){const s=Math.max(w/img.width,h/img.height),iw=img.width*s,ih=img.height*s;x.drawImage(img,c+(w-iw)/2,y+(h-ih)/2,iw,ih)}
 function face(x,img,p,c,y,w,h,r){x.save();rr(x,c,y,w,h,r);x.clip();if(img)cover(x,img,c,y,w,h);else{x.fillStyle=p.c;x.fillRect(c,y,w,h);x.fillStyle="rgba(255,255,255,.85)";x.font=`900 ${w*.32}px Nunito`;x.textAlign="center";x.textBaseline="middle";x.fillText(p.anon?"?":(p.n||"?")[0].toUpperCase(),c+w/2,y+h*.46)}x.restore()}
 function wrap(x,t,cx,y,maxW,lh,maxL){const w=t.split(" ");let line="",n=0;for(let i=0;i<w.length;i++){const tst=line?line+" "+w[i]:w[i];if(x.measureText(tst).width>maxW&&line){if(n===maxL-1){while(x.measureText(line+"…").width>maxW)line=line.slice(0,-1);x.fillText(line+"…",cx,y+n*lh);return n+1}x.fillText(line,cx,y+n*lh);n++;line=w[i]}else line=tst}if(line){x.fillText(line,cx,y+n*lh);n++}return n}
-async function storyPNG(p){
+async function storyPNG(p,opt={}){
  await Promise.all(["900 80px Nunito","800 40px Nunito","700 40px Nunito","600 60px Poppins"].map(f=>document.fonts.load(f).catch(()=>{})));
  const me=meP(),[logo,pi,mi]=await Promise.all([loadImg("icon-192.png"),loadImg(okPhoto(p.photo)?p.photo:(by[p.id]&&!p.noFoto?`fotos/${p.id}.jpg`:null)),loadImg(okPhoto(me.photo)?me.photo:null)]);
  const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
@@ -424,7 +446,8 @@ async function storyPNG(p){
  x.textAlign="left";x.fillText("Joinder",lx+92,158);
  const rw=x.measureText("r").width,rx=lx+92+tw-rw;let ag=x.createLinearGradient(rx,0,rx+rw*1.6,0);["#FF4D6D","#FFB020","#3DDC84","#2EA8F1","#A64DFF"].forEach((c,i)=>ag.addColorStop(i/4,c));
  x.strokeStyle=ag;x.lineWidth=9;x.lineCap="round";x.beginPath();x.moveTo(rx+2,112);x.bezierCurveTo(rx+20,90,rx+52,88,rx+60,128);x.stroke();
- x.textAlign="center";x.font="900 84px Nunito";x.fillText("Tu match en Joinder es…",W/2,320);
+ if(opt.stars){x.fillStyle="#fff";for(let i=0;i<70;i++){const sx=(i*137.5)%W,sy=(i*89.3)%1400;x.globalAlpha=.25+(i%5)*.12;x.beginPath();x.arc(sx,sy,2+(i%3),0,7);x.fill()}x.globalAlpha=1}
+ x.textAlign="center";x.fillStyle="#fff";x.font="900 84px Nunito";const T=opt.title||"Tu match en Joinder es…";let tf=84;while(x.measureText(T).width>1000&&tf>50){tf-=4;x.font=`900 ${tf}px Nunito`}x.fillText(T,W/2,320);
  // foto
  const fw=760,fh=950,fx=(W-fw)/2,fy=390;
  x.fillStyle="rgba(255,255,255,.5)";rr(x,fx-30,fy-30,fw+60,fh+60,86);x.fill();x.fillStyle="#1E2347";rr(x,fx-20,fy-20,fw+40,fh+40,78);x.fill();
@@ -440,7 +463,7 @@ async function storyPNG(p){
  return new Promise(r=>cv.toBlob(r,"image/png"));
 }
 async function saveStory(btn){
- const p=by[S.pick];if(!p)return;const old=btn.textContent;btn.disabled=true;btn.textContent="Preparando…";
+ const p=by[S.pick];if(!p)return;if(isVday())return shareBlob(btn,()=>storyPNG(p,{title:"Mi San Valentín en Joinder es…",stars:true}),`joinder-${p.id}.png`);const old=btn.textContent;btn.disabled=true;btn.textContent="Preparando…";
  try{const b=await storyPNG(p);const name=`joinder-${p.id}.png`,file=new File([b],name,{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}}
   else{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
@@ -521,7 +544,7 @@ function likeNow(){
  app.appendChild(el);LK.n++;setTimeout(()=>el.remove(),7000);likeLater();
 }
 // ---------- Villa Arcoíris: jardín de todos (cuenta anónima)
-const FLO={girasol:["🌻","Girasol"],tulipan:["🌷","Tulipán"],rosa:["🌹","Rosa"],margarita:["🌼","Margarita"],cempasuchil:["🏵️","Cempasúchil"],jacinto:["🪻","Jacinto"]};
+const FLO={girasol:["🌻","Girasol"],tulipan:["🌷","Tulipán"],rosa:["🌹","Rosa"],margarita:["🌼","Margarita"],cempasuchil:["🏵️","Cempasúchil"],jacinto:["🪻","Jacinto"],blanca:["💮","Flor blanca","AUDITORIO"],pacto:["🌈","Flor del pacto","PACTO"]};
 let VL={sel:"girasol",cnt:null};let MYF=[];try{MYF=JSON.parse(localStorage.getItem("joinder_villa")||"[]")||[]}catch(e){}
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const plantedToday=()=>MYF.some(x=>x.d===today());
@@ -540,12 +563,63 @@ function drawVilla(done){
  ${gardenHtml()}
  <p style="text-align:center;font-weight:800;margin:0 0 16px">${tot!==null?`Ya hay <b style="font-size:20px">${tot.toLocaleString("es-MX")}</b> ${tot===1?"flor":"flores"} de fans en la Villa.`:"Cada flor la plantó un fan de la serie."}${MYF.length?`<br><small style="color:var(--mute)">Tú llevas ${MYF.length} ${MYF.length===1?"flor":"flores"}.</small>`:""}</p>
  ${pt?`<div class="ep" style="margin:0"><span class="n">${FLO[MYF[MYF.length-1].f][0]}</span><div><b>${done?"¡Tu flor ya está en la Villa!":"Hoy ya plantaste tu flor."}</b><p>Vuelve mañana y planta otra. El jardín crece con todos.</p></div></div>`:
- `<p style="font-weight:900;margin:0 0 10px">Escoge tu flor:</p><div class="fl">${Object.entries(FLO).map(([k,v])=>`<button data-flor="${k}" aria-pressed="${VL.sel===k}"><span>${v[0]}</span>${v[1]}</button>`).join("")}</div>
+ `<p style="font-weight:900;margin:0 0 10px">Escoge tu flor:</p><div class="fl">${Object.entries(FLO).filter(([k,v])=>!v[2]||unl(v[2])).map(([k,v])=>`<button data-flor="${k}" aria-pressed="${VL.sel===k}"><span>${v[0]}</span>${v[1]}</button>`).join("")}</div>
  <button class="btn rb" data-go="plantar" style="margin-top:16px">Plantar mi ${FLO[VL.sel][1].toLowerCase()}</button>`}
  <p class="note" style="margin-top:14px">Solo contamos cuántas flores hay. No sabemos quién las planta.</p></div>`;
 }
 function plant(){if(plantedToday())return;const f=VL.sel;MYF.push({f,d:today()});try{localStorage.setItem("joinder_villa",JSON.stringify(MYF))}catch(e){}
  fetch("/api/villa?f="+f,{method:"POST",keepalive:true}).then(r=>{if(r.ok&&VL.cnt){VL.cnt[f]=(VL.cnt[f]||0)+1;drawVilla(true)}}).catch(()=>{});drawVilla(true)}
+// ---------- Códigos e insignias
+const EPS=[["CORONA",1,"2027-01-10","¿Quién eres tú?","👑","Chat filtrado: «Festival de primavera»"],["CAMIONETA",2,"2027-01-13","A quién le importa","🚙","Chat filtrado: el DM de Pepe"],["LOLA",3,"2027-01-17","Tú de qué vas","🐶","Perfil secreto de Lola"],["GRITA",4,"2027-01-20","Grita","📣","Joaquín te invita un café"],["BOLETO",5,"2027-01-24","Hasta que llegaste tú","🎟️","Tu boleto de «Miércoles de cine»"],["FANTASMA",6,"2027-01-27","Una confusión","👻","Lola fantasma y chat de Rodrigo"],["ESTRELLAS",7,"2027-01-31","Amor a colores","✨","Fondo «Azul con estrellas»"],["FAROL",8,"2027-02-03","Mío","🏮","Tarjeta «Bajo el farol»"],["CIERVOS",9,"2027-02-07","Escondidos","🦌","Chat filtrado: novios a escondidas"],["PALETA",10,"2027-02-10","Se te olvidó","🍭","Adrián y el secreto"],["TODAVIA",11,"2027-02-14","No me hables del ayer","☕","Jano te cuenta lo que vio"],["AUDITORIO",12,"2027-02-17","Invisible","🤍","Flor blanca en la Villa"],["CANASTA",13,"2027-02-21","Como si fuera la primera vez","🧺","Pepe: «Perdóname, la regué»"],["PACTO",14,"2027-02-24","Tatuado en mi piel","🌈","Flor del pacto en la Villa"],["SOYAZUL",15,"2027-02-28","Soy Azul","💙","Danny te escribe"]];
+const azulIds=()=>P.filter(p=>!p.uni&&!p.extra&&p.id!=="lola").map(p=>p.id);
+const EXTRA=[["Todo Azul","💯",()=>azulIds().every(isM),"Match con todos los de Azul"],["Encontraste a P.","✒️",()=>isM("poeta"),"Match con P."],["Viajero del multiverso","🪐",()=>["Mi sapo azul","Los chicos del cole","Devuélveme el corazón"].every(u=>P.some(p=>p.uni===u&&isM(p.id))),"Match con alguien de cada serie"],["Jardinero de la Villa","🌱",()=>MYF.length>=7,"7 flores en la Villa"],["Temporada Azul completa","🏆",()=>EPS.every(e=>unl(e[0])),"Los 15 códigos"]];
+const TEST=()=>unl("JOINDERPRUEBA");
+const aired=d=>TEST()||new Date()>=new Date(d+"T00:00:00-06:00");
+function tryCode(raw){
+ const c=String(raw||"").toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Z]/g,"");
+ if(c==="JOINDERPRUEBA"){if(!unl(c))UNL.push(c);saveCodes();return["ok","Modo de prueba activado: todos los códigos funcionan ya."]}
+ const e=EPS.find(x=>x[0]===c);if(!e)return["err","Ese código no existe. Revisa el final del capítulo."];
+ if(!aired(e[2]))return["err",`Ese código se abre cuando salga el Cap. ${e[1]}.`];
+ if(unl(c))return["ok",`Ya tenías el código del Cap. ${e[1]}.`];
+ UNL.push(c);saveCodes();lolaSync();return["new",`¡Cap. ${e[1]} desbloqueado! ${e[5]}.`]}
+function saveCodes(){try{localStorage.setItem("joinder_codes",JSON.stringify(UNL))}catch(e){}}
+function applyTheme(){let on=false;try{on=localStorage.getItem("joinder_theme")==="stars"}catch(e){}app.classList.toggle("stars",on&&unl("ESTRELLAS"))}
+let CMSG=null;
+function openCodes(){closeSheet();drawCodes()}
+function drawCodes(){
+ let el=document.getElementById("sheet");if(!el||!el.dataset.codes){closeSheet();el=document.createElement("div");el.className="sheet";el.id="sheet";el.dataset.codes="1";app.appendChild(el)}
+ const rw=[];
+ if(unl("BOLETO"))rw.push(`<div class="rw"><span style="font-size:24px">🎟️</span><b>Tu boleto de «Miércoles de cine»</b><button class="chip" data-go="ticket">Guardar</button></div>`);
+ if(unl("FAROL"))rw.push(`<div class="rw"><span style="font-size:24px">🏮</span><b>Tarjeta «Bajo el farol»</b><button class="chip" data-go="farol">Guardar</button></div>`);
+ if(unl("ESTRELLAS")){let on=app.classList.contains("stars");rw.push(`<div class="rw"><span style="font-size:24px">✨</span><b>Fondo «Azul con estrellas»</b><button class="chip" data-go="theme">${on?"Quitar":"Usar"}</button></div>`)}
+ if(EPS.every(e=>unl(e[0])))rw.push(`<div class="rw"><span style="font-size:24px">🏆</span><b>Tarjeta «Temporada Azul completa»</b><button class="chip" data-go="fullcard">Guardar</button></div>`);
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz">
+ <h2 style="margin-bottom:6px">🔑 Códigos e insignias</h2><p style="margin:0;color:var(--mute);font-weight:700;line-height:1.4">Al final de cada capítulo de Azul sale un código. Escríbelo aquí y se abre algo en Joinder.</p>
+ <form class="cform" id="cf"><input id="ci" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="CÓDIGO" aria-label="Código del capítulo"><button class="btn rb" type="submit">Abrir</button></form>
+ <p id="cm" role="status" style="min-height:1.2em;margin:4px 0 10px;font-weight:800;color:${CMSG&&CMSG[0]==="err"?"#FF8FA8":"#7BE3A6"}">${CMSG?esc(CMSG[1]):""}</p>
+ ${rw.length?`<p style="font-weight:900;margin:6px 0 0">Tus premios</p>${rw.join("")}`:""}
+ <p style="font-weight:900;margin:18px 0 0">Temporada Azul · ${EPS.filter(e=>unl(e[0])).length} de 15</p>
+ <div class="badges">${EPS.map(e=>`<div class="bd${unl(e[0])?" on":""}"><span>${e[4]}</span>Cap. ${e[1]}<br>${unl(e[0])?esc(e[3]):aired(e[2])?"Ya salió":esc(e[2].slice(8)+"/"+e[2].slice(5,7))}</div>`).join("")}</div>
+ <p style="font-weight:900;margin:18px 0 0">Insignias especiales</p>
+ <div class="badges">${EXTRA.map(x=>`<div class="bd${x[2]()?" on":""}"><span>${x[1]}</span>${esc(x[0])}<br><small style="font-weight:700">${esc(x[3])}</small></div>`).join("")}</div>
+ <p class="note" style="margin-top:14px">Tus códigos solo se guardan en este celular.</p></div>`;
+ el.querySelector("#cf").addEventListener("submit",ev=>{ev.preventDefault();CMSG=tryCode(el.querySelector("#ci").value);drawCodes();render()});
+}
+async function ticketPNG(){
+ await Promise.all(["900 80px Nunito","800 40px Nunito","600 60px Poppins"].map(f=>document.fonts.load(f).catch(()=>{})));
+ const me=meP(),W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+ let g=x.createRadialGradient(W/2,0,0,W/2,0,H*.85);g.addColorStop(0,"#323970");g.addColorStop(.6,"#1E2347");g.addColorStop(1,"#141838");x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.save();x.translate(W/2,900);x.rotate(-5*Math.PI/180);const tw=820,th=1000;
+ x.fillStyle="#85CED1";rr(x,-tw/2,-th/2,tw,th,40);x.fill();x.fillStyle="#1E2347";[-th/2+170].forEach(y=>{x.beginPath();x.arc(-tw/2,y,40,0,7);x.arc(tw/2,y,40,0,7);x.fill()});
+ x.setLineDash([18,16]);x.strokeStyle="#1E2347";x.lineWidth=6;x.beginPath();x.moveTo(-tw/2+50,-th/2+170);x.lineTo(tw/2-50,-th/2+170);x.stroke();x.setLineDash([]);
+ x.fillStyle="#1E2347";x.textAlign="center";x.font="900 60px Nunito";x.fillText("ADMITE UNO",0,-th/2+110);x.font="900 104px Nunito";x.fillText("Miércoles",0,-th/2+300);x.fillText("de cine",0,-th/2+410);
+ x.font="800 46px Nunito";x.fillText("Función: Cap. 5 · Azul",0,-th/2+530);x.fillText("Sala 4 · Fila P · Asiento 06",0,-th/2+595);
+ x.font="900 40px Nunito";x.fillText("A NOMBRE DE",0,-th/2+720);let fs=96;x.font=`900 ${fs}px Nunito`;while(x.measureText(me.n).width>tw-120&&fs>50){fs-=6;x.font=`900 ${fs}px Nunito`}x.fillText(me.n,0,-th/2+820);
+ x.font="800 34px Nunito";x.fillText("Incluye un pellizco. No reembolsable.",0,-th/2+920);x.restore();
+ x.textAlign="center";x.fillStyle="#fff";x.font="600 64px Poppins";x.fillText("Joinder",W/2,200);x.fillStyle="#B9BEDF";x.font="800 38px Nunito";x.fillText("Al final del arcoíris · Temporada Azul",W/2,H-80);
+ g=x.createLinearGradient(0,0,W,0);["#FF4D7A","#FF8A1F","#FFC81E","#2BCB6E","#1EA2FF","#8B5CFF"].forEach((c,i)=>g.addColorStop(i/5,c));x.fillStyle=g;x.fillRect(0,H-20,W,20);
+ return new Promise(r=>cv.toBlob(r,"image/png"))}
+const isVday=()=>{const d=new Date();return d.getMonth()===1&&d.getDate()===14};
 function onboard(){
  document.getElementById("onb")?.remove();
  const m=S.me||{n:"",c:COLS[0],f:""};
@@ -635,8 +709,35 @@ const SCRIPTS={
   k5:{m:["¿Sospechoso yo? Para nada.","Soy el novio más real de todo Canadá. Pregúntale a cualquiera. Bueno, mejor no preguntes."],o:[["Jaja, va","fin"]]},
   k6:{m:["Escucho a los Backstreet Boys y extraño a Ana.","A veces las dos cosas al mismo tiempo. Es intenso."],o:[["Qué romántico","k4"]]},
   fin:{m:["Me voy, que aquí ya es de noche.","¿O de día? Con la diferencia de horario ya ni sé. Bye 🍁"]}}},
+ joaquin2:{who:"joaquin",code:"GRITA",cta:"Joaquín te invita un café · Cap. 4",tag:"4",n:{
+  start:{m:["Oye, ¿sales a las 2?","Te invito un café. Ya sé que no me conoces bien, pero soy bueno leyendo caras."],o:[["¿Y qué dice mi cara?","g1"],["¿Y Lola?","g2"],["Va","g3"]]},
+  g1:{m:["Que sí quieres. Pero que te da pena decir que sí."],o:[["Puede ser","g3"]]},
+  g2:{m:["Lola se queda en la casa. Si la llevo, se te avienta y no platicamos."],o:[["Jaja, va","g3"]]},
+  g3:{m:["Perfecto. Te espero en la salida.","Y si alguien nos ve, que nos vea."]}}},
+ rodrigo2:{who:"rodrigo",code:"FANTASMA",cta:"El camping · Cap. 6",tag:"6",n:{
+  start:{m:["Antes de que digas algo: el disfraz de fantasma fue idea mía.","Y sí, salió mal. Pero se veía increíble."],o:[["¿Por qué fantasmas?","f1"],["Se veía terrible","f2"]]},
+  f1:{m:["Porque en un camping todos tienen miedo. Era lo más lógico.","Lo que no calculé fue a Lola."],o:[["Lola ganó","fin"]]},
+  f2:{m:["Grosero. Pero tienes razón.","La próxima vamos de vampiros."],o:[["Ahí te encargo","fin"]]},
+  fin:{m:["Te dejo. Tengo que lavar una sábana llena de pelos de perro."]}}},
+ adrian2:{who:"adrian",code:"PALETA",cta:"Ve a Adrián en Azul · Cap. 10",tag:"10",n:{
+  start:{m:["Oye. Ya sabes, ¿no?","Lo de Rodrigo. Lo del secreto."],o:[["Sí, ya sé","a1"],["¿Cuál secreto?","a2"]]},
+  a1:{m:["Ese era el secreto. Y lo guardé.","Años. Aunque me costara pelearme con él."],o:[["Eso es ser buen amigo","a3"]]},
+  a2:{m:["Mejor. Así me gusta.","Lo que se jura, se guarda."],o:[["Respeto","a3"]]},
+  a3:{m:["No sé si buen amigo. Pero cumplo lo que prometo.","Ya, me voy a jugar. No me hagas hablar de sentimientos."]}}},
+ pepe2:{who:"pepe",code:"CANASTA",cta:"Ve a Pepe en Azul · Cap. 13",tag:"13",n:{
+  start:{m:["Oye.","Perdóname. La regué."],o:[["Ya sé","k1"],["Te tardaste","k2"]]},
+  k1:{m:["Ya sé que ya sabes.","Pero tenía que decirlo yo. Sin mentir."],o:[["Gracias por decirlo","fin"]]},
+  k2:{m:["Sí. Soy lento para esto.","Pero cuando llego, llego en serio."],o:[["Te creo","fin"]]},
+  fin:{m:["¿Vamos por algo?","Esta vez yo llevo la canasta."]}}},
+ danny2:{who:"danny",code:"SOYAZUL",cta:"Danny llega en la Temporada Verde",tag:"Verde",note:"Este fue el azul… lo que sigue es verde.",n:{
+  start:{m:["Hola.","Todavía no me conoces. Pero ya casi."],o:[["¿Quién eres?","d1"],["¿Cuándo?","d2"]]},
+  d1:{m:["Alguien que llega con el verde.","Guárdame el lugar."]},
+  d2:{m:["Cuando termine el azul.","O sea… ya casi."]}}},
  cafe:{who:"jano",cafe:1,cta:"Café gratis en la Sede Arcoíris",tag:"☕",note:"Jano es de «Mi sapo azul», que llega en primavera-verano de 2027.",n:{
-  start:{m:["¡Qué gusto verte por la Sede Arcoíris! Soy Jano.","Hoy el café va por la casa. ¿Qué te sirvo?"],o:[["Lo de siempre","c1"],["Sorpréndeme","c2"],["Lo que esté tomando Beto","c3"]]},
+  start:{m:["¡Qué gusto verte por la Sede Arcoíris! Soy Jano.","Hoy el café va por la casa. ¿Qué te sirvo?"],o:[["Lo de siempre","c1"],["Sorpréndeme","c2"],["Lo que esté tomando Beto","c3"]],oc:[["TODAVIA","¿Qué viste el otro día en la barra?","v1"]]},
+  v1:{m:["Ah, ¿lo de Nando y Joaquín?","Yo no vi nada. Estaba limpiando la cafetera… muy despacio."],o:[["¿Y qué pasó?","v2"]]},
+  v2:{m:["Casi. Casi.","Y luego uno dijo «todavía no». Y yo casi tiro la leche."],o:[["¡Jano!","v3"]]},
+  v3:{m:["Lo que pasa en la barra, se queda en la barra.","¿Te sirvo algo mientras?"],o:[["Lo de siempre","c1"],["Sorpréndeme","c2"]]},
   c1:{m:["¿Lo de siempre? Si es tu primera vez aquí.","Pero va: desde hoy «lo de siempre» es un americano. Ya tienes historia en la Sede."],o:[["Me gusta cómo suena","p"]]},
   c2:{m:["Uy, me encanta que me digan eso.","Latte con canela y un corazón en la espuma. No lo presumas, que todos van a querer."],o:[["¡Va!","p"]]},
   c3:{m:["¿Lo de Beto? Frappé rosa con chispas de colores y crema extra.","Nadie sabe cómo se lo termina. Tú tampoco vas a saber."],o:[["Me arriesgo","p"]]},
@@ -658,7 +759,9 @@ const SCRIPTS={
 let TALK={};try{TALK=JSON.parse(localStorage.getItem("joinder_talk")||"{}")||{}}catch(e){}
 const saveTalk=()=>{try{localStorage.setItem("joinder_talk",JSON.stringify(TALK))}catch(e){}};
 const tst=id=>TALK[id]||(TALK[id]={node:"start",log:[],seen:false});
-const talkUnread=()=>Object.keys(SCRIPTS).filter(id=>isM(id)&&!tst(id).seen).length;
+const optsOf=nd=>{const x=(nd.o||[]).concat((nd.oc||[]).filter(c=>unl(c[0])).map(c=>[c[1],c[2]]));return x.length?x:null};
+const talkShown=id=>{const sc=SCRIPTS[id];return sc.cafe?false:sc.code?unl(sc.code):isM(id)};
+const talkUnread=()=>Object.keys(SCRIPTS).filter(id=>talkShown(id)&&!tst(id).seen).length;
 let busy=null;
 function openTalk(id){
  closeSheet();const st=tst(id);
@@ -666,7 +769,7 @@ function openTalk(id){
  st.seen=true;saveTalk();drawTalk(id);render();
 }
 function drawTalk(id,typing){
- const sc=SCRIPTS[id],p=by[sc.who||id],st=tst(id),node=sc.n[st.node],Y=t=>String(t).split("{yo}").join(meP().n);
+ const sc=SCRIPTS[id],p=by[sc.who||id],st=tst(id),node={...sc.n[st.node],o:optsOf(sc.n[st.node])},Y=t=>String(t).split("{yo}").join(meP().n);
  let el=document.getElementById("sheet");
  if(!el||el.dataset.talk!==id){closeSheet();el=document.createElement("div");el.className="sheet";el.id="sheet";el.dataset.talk=id;app.appendChild(el)}
  const foot=typing?`<div class="opts"><div class="typing"><i></i><i></i><i></i></div></div>`:
@@ -677,7 +780,7 @@ function drawTalk(id,typing){
  el.scrollTop=el.scrollHeight;
 }
 function choose(id,i){
- if(busy)return;const st=tst(id),o=SCRIPTS[id].n[st.node].o[i];if(!o)return;
+ if(busy)return;const st=tst(id),o=(optsOf(SCRIPTS[id].n[st.node])||[])[i];if(!o)return;
  st.log.push(["me",o[0]]);st.node=o[1];if(SCRIPTS[id].cafe&&/^c\d$/.test(o[1]))st.drink=o[1];saveTalk();
  const msgs=SCRIPTS[id].n[o[1]].m.slice();busy=id;drawTalk(id,true);
  const step=()=>{if(!msgs.length){busy=null;saveTalk();if(document.getElementById("sheet")?.dataset.talk===id)drawTalk(id);return}
@@ -716,6 +819,11 @@ app.addEventListener("click",e=>{
  else if(d.go==="edit"){onboard()}
  else if(d.go==="save"){saveStory(t)}
  else if(d.go==="quiz"){openQuiz()}
+ else if(d.go==="codes"){CMSG=null;openCodes()}
+ else if(d.go==="ticket"){shareBlob(t,ticketPNG,"joinder-boleto.png")}
+ else if(d.go==="farol"){const id=S.pick||S.matches[0]||"pepe";shareBlob(t,()=>storyPNG(by[id],{title:"Bajo el farol, mi match es…",stars:true}),"joinder-farol.png")}
+ else if(d.go==="fullcard"){const id=S.pick||S.matches[0]||"nando";shareBlob(t,()=>storyPNG(by[id],{title:"Temporada Azul completa 🏆",stars:true}),"joinder-azul-completa.png")}
+ else if(d.go==="theme"){const on=!app.classList.contains("stars");try{localStorage.setItem("joinder_theme",on?"stars":"")}catch(e){}applyTheme();drawCodes()}
  else if(d.go==="villa"){openVilla()}
  else if(d.flor){VL.sel=d.flor;drawVilla()}
  else if(d.go==="plantar"){plant()}
@@ -726,7 +834,7 @@ app.addEventListener("click",e=>{
  else if(d.go){S.tab=d.go;render()}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=document.getElementById("modal");if(m){m.remove();closeSheet();render()}else closeSheet()}});
-render();loadCnt();likeLater();
+applyTheme();render();loadCnt();likeLater();
 if(!S.me)onboard();
 {const sp=document.getElementById("splash");if(sp){const quick=matchMedia("(prefers-reduced-motion: reduce)").matches;let gone=false;const out=()=>{if(gone)return;gone=true;sp.classList.add("out");setTimeout(()=>sp.remove(),550)};sp.addEventListener("click",out);setTimeout(out,quick?900:3000)}}
 }

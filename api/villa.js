@@ -1,5 +1,5 @@
 // Villa Arcoíris: jardín de la comunidad. Solo cuenta flores, no guarda nada de quién planta.
-const FLORES = new Set(["girasol", "tulipan", "rosa", "margarita", "cempasuchil", "jacinto"]);
+const FLORES = new Set(["girasol", "tulipan", "rosa", "margarita", "cempasuchil", "jacinto", "blanca", "pacto"]);
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const KEY = process.env.VERCEL_ENV === "production" ? "joinder:villa" : "joinder:prueba:villa";
