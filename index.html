@@ -172,6 +172,7 @@ const P=[
  {id:"pako",n:"Pako",age:20,c:"#F2A93B",d:"en algún lugar del mundo",bio:"Vivo lejos, pero contesto rápido. Y sí, coqueteo en tres idiomas.",busco:"Alguien que no se aburra de las videollamadas",gustos:["Viajar","Audios de 5 minutos","Fiestas en casa"],cap:"2",capTxt:"Llama desde el Cap. 2 y llega en persona a la fiesta del Cap. 8."},
  {id:"dorian",n:"Dorian",c:"#C9CEDA",d:"en 5°",bio:"Dibujo cosas. A veces a ti.",busco:"Alguien que pose sin quejarse",gustos:["Dibujo","Cómics","Lo-fi"],cap:"9",capTxt:"Aparece en el Cap. 9 y se presenta en el Cap. 15."},
  {id:"kevin",n:"Kevin",age:19,c:"#1FB5A8",d:"en Canadá",bio:"Novio de Ana. Vivo en Canadá, por eso nadie me ha visto.",busco:"Que alguien me crea que existo",gustos:["Hockey","Miel de maple","Backstreet Boys"],cap:"3",capTxt:"Ana habla de él desde el Cap. 3. ¿De verdad existe? Ve la serie.",noFoto:1},
+ {id:"danny",n:"Danny",age:18,c:"#3FA34D",d:"muy cerca del Verde",bio:"Todavía no me conoces. Pero ya casi.",busco:"Que me esperes tantito",gustos:["Sorpresas","El color verde"],cap:null,soon:1,capTxt:"Todavía no sale en Azul. Llega en la Temporada Verde.",noFoto:1},
  {id:"emiliano",n:"Emiliano",c:"#8C9BB5",d:"a 1.2 km",bio:"Estudiando para el examen de admisión. Distráeme poquito.",busco:"Compañero de estudio (y de tacos)",gustos:["Tacos al pastor","Podcasts"],cap:null,extra:1},
  {id:"santiago",n:"Santiago",c:"#C99A66",d:"a 2.4 km",bio:"Tengo un perro que es más interesante que yo.",busco:"Alguien a quien le caiga bien mi perro",gustos:["Perros","Bici","Cumbia"],cap:null,extra:1},
  {id:"mateo",n:"Mateo",c:"#D9775A",d:"a 3 km",bio:"Hago el mejor café de la colonia (según mi abuela).",busco:"Quien me diga si de verdad es el mejor",gustos:["Café","Vinilos"],cap:null,extra:1},
@@ -212,7 +213,7 @@ function ph(p){ // retrato de Muse; si no hay, marcador con inicial
 }
 const isM=id=>S.matches.includes(id);
 const heart=on=>`<svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 21s-8-4.7-8-11A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3c0 6.3-8 11-8 11z" fill="${on?"#FF3B5C":"none"}" stroke="#FF3B5C" stroke-width="2.4"/></svg>`;
-const capLine=p=>p.cap?`Sale en Azul · Cap. ${p.cap}`:p.extra?"No sale en la serie":"Sale en la Temporada Azul";
+const capLine=p=>p.soon?"Llega en la Temporada Verde":p.cap?`Sale en Azul · Cap. ${p.cap}`:p.extra?"No sale en la serie":"Sale en la Temporada Azul";
 
 function render(){
  document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.t===S.tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
@@ -306,7 +307,7 @@ function showMatch(id){
  el.innerHTML=`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="pair"><div style="--c:${meP().c}">${ph(meP())}</div><div style="--c:${p.c}">${ph(p)}</div></div>
   <h3 id="mt">¡Hiciste match con ${esc(p.n)}!</h3>
-  ${p.extra?`<div class="ep" style="text-align:left"><span class="n">📍</span><div><b>Es de por aquí cerca</b><p>No sale en la serie. Pero en Joinder nunca se sabe.</p></div></div>`:`<div class="ep" style="text-align:left"><span class="n">${p.cap?"Cap.<br>"+esc(p.cap):"Azul"}</span><div><b>${esc(capLine(p))}</b><p>${esc(p.capTxt||"Búscalo en la Temporada Azul.")}</p><p>Estreno: 10 de enero.</p></div></div>`}
+  ${p.extra?`<div class="ep" style="text-align:left"><span class="n">📍</span><div><b>Es de por aquí cerca</b><p>No sale en la serie. Pero en Joinder nunca se sabe.</p></div></div>`:`<div class="ep" style="text-align:left"><span class="n">${p.cap?"Cap.<br>"+esc(p.cap):p.soon?"Verde":"Azul"}</span><div><b>${esc(capLine(p))}</b><p>${esc(p.capTxt||"Búscalo en la Temporada Azul.")}</p>${p.soon?"":"<p>Estreno: 10 de enero.</p>"}</div></div>`}
   <button class="btn rb" data-mclose="matches">Ver mis matches</button>
   <button class="btn ghost" data-mclose="explorar">Seguir explorando</button>
  </div>`;
