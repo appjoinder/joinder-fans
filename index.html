@@ -189,6 +189,17 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .qres{text-align:center}
 .qres .photo{width:62%;margin:6px auto 12px;border-radius:20px;overflow:hidden;border:6px solid var(--c);aspect-ratio:4/5}
 .qres .photo img,.qres .photo svg{width:100%;height:100%;object-fit:cover;display:block}
+.feat .wide{grid-column:1/-1;display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#1F4D3A,#272D5A)}
+.feat .wide b{margin-top:0}
+.garden{position:relative;height:260px;border-radius:22px;overflow:hidden;margin:14px 0;background:linear-gradient(#2B3A78 0,#3B4D8F 38%,#2F6B47 38%,#245A3A 100%)}
+.garden span{position:absolute;transform:translate(-50%,-100%);line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.garden span.mine{animation:grow .8s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes grow{from{transform:translate(-50%,-100%) scale(0)}}
+.garden .sun{position:absolute;right:22px;top:18px;width:46px;height:46px;border-radius:50%;background:#FFC81E;box-shadow:0 0 30px #FFC81E}
+.fl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fl button{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:10px 4px;color:inherit;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.fl button span{display:block;font-size:30px;line-height:1.2}
+.fl button[aria-pressed=true]{border-color:#2BCB6E;background:#24503E}
 </style>
 
 
@@ -332,7 +343,7 @@ function render(){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
   ${cdHtml()}${topHtml()}
-  <div class="feat"><button data-go="quiz"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button><button data-talk="cafe"><span class="e">☕</span><b>Café gratis en la Sede</b><small>Te atiende Jano</small></button></div>
+  <div class="feat"><button data-go="quiz"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button><button data-talk="cafe"><span class="e">☕</span><b>Café gratis en la Sede</b><small>Te atiende Jano</small></button><button class="wide" data-go="villa"><span class="e">🌷</span><span><b>Planta una flor en la Villa Arcoíris</b><small>El jardín donde empezó todo</small></span></button></div>
   <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
   <div class="grid">${P.filter(keep).map(p=>`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
   <p class="note" style="margin-top:22px">Joinder es parte de la serie «Al final del arcoíris». Todos los perfiles son personajes de ficción, mayores de 18. No es una app de citas real: no te pide datos y lo tuyo se queda en tu celular. Solo contamos cuántos matches tiene cada personaje, sin saber quién los da.</p>`;
@@ -509,6 +520,32 @@ function likeNow(){
  el.innerHTML=`<span class="av" style="--c:${p.c}">${ph(p)}</span><span><b>${esc(p.n)} te dio like 💘</b><small>«${esc(p.bio)}»</small></span>`;
  app.appendChild(el);LK.n++;setTimeout(()=>el.remove(),7000);likeLater();
 }
+// ---------- Villa Arcoíris: jardín de todos (cuenta anónima)
+const FLO={girasol:["🌻","Girasol"],tulipan:["🌷","Tulipán"],rosa:["🌹","Rosa"],margarita:["🌼","Margarita"],cempasuchil:["🏵️","Cempasúchil"],jacinto:["🪻","Jacinto"]};
+let VL={sel:"girasol",cnt:null};let MYF=[];try{MYF=JSON.parse(localStorage.getItem("joinder_villa")||"[]")||[]}catch(e){}
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const plantedToday=()=>MYF.some(x=>x.d===today());
+function openVilla(){closeSheet();drawVilla();fetch("/api/villa").then(r=>r.ok?r.json():null).then(j=>{if(j&&!j.off){VL.cnt=j;if(document.getElementById("sheet")?.dataset.villa)drawVilla()}}).catch(()=>{})}
+function gardenHtml(){
+ const list=[];const c=VL.cnt||{};Object.keys(FLO).forEach(k=>{for(let i=0;i<Math.min(c[k]||0,40);i++)list.push(k)});
+ MYF.forEach(x=>list.push(x.f));
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const all=list.slice(-90),mine=MYF.length;
+ return `<div class="garden"><div class="sun"></div>${all.map((k,i)=>{const y=44+rnd()*54,x=4+rnd()*92,sz=18+y*.22,isMine=i>=all.length-mine;return `<span class="${isMine&&i===all.length-1?"mine":""}" style="left:${x}%;top:${y}%;font-size:${sz}px;z-index:${Math.round(y)}">${FLO[k][0]}</span>`}).join("")}</div>`}
+function drawVilla(done){
+ let el=document.getElementById("sheet");if(!el||!el.dataset.villa){closeSheet();el=document.createElement("div");el.className="sheet";el.id="sheet";el.dataset.villa="1";app.appendChild(el)}
+ const tot=VL.cnt?Object.values(VL.cnt).reduce((a,b)=>a+b,0):null,pt=plantedToday();
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz">
+ <h2 style="margin-bottom:6px">🌷 Villa Arcoíris</h2><p style="margin:0;color:var(--mute);font-weight:700;line-height:1.4">El jardín del fraccionamiento donde los chavos se juntan a sembrar. Aquí se hicieron amigos. Aquí empezó todo.</p>
+ ${gardenHtml()}
+ <p style="text-align:center;font-weight:800;margin:0 0 16px">${tot!==null?`Ya hay <b style="font-size:20px">${tot.toLocaleString("es-MX")}</b> ${tot===1?"flor":"flores"} de fans en la Villa.`:"Cada flor la plantó un fan de la serie."}${MYF.length?`<br><small style="color:var(--mute)">Tú llevas ${MYF.length} ${MYF.length===1?"flor":"flores"}.</small>`:""}</p>
+ ${pt?`<div class="ep" style="margin:0"><span class="n">${FLO[MYF[MYF.length-1].f][0]}</span><div><b>${done?"¡Tu flor ya está en la Villa!":"Hoy ya plantaste tu flor."}</b><p>Vuelve mañana y planta otra. El jardín crece con todos.</p></div></div>`:
+ `<p style="font-weight:900;margin:0 0 10px">Escoge tu flor:</p><div class="fl">${Object.entries(FLO).map(([k,v])=>`<button data-flor="${k}" aria-pressed="${VL.sel===k}"><span>${v[0]}</span>${v[1]}</button>`).join("")}</div>
+ <button class="btn rb" data-go="plantar" style="margin-top:16px">Plantar mi ${FLO[VL.sel][1].toLowerCase()}</button>`}
+ <p class="note" style="margin-top:14px">Solo contamos cuántas flores hay. No sabemos quién las planta.</p></div>`;
+}
+function plant(){if(plantedToday())return;const f=VL.sel;MYF.push({f,d:today()});try{localStorage.setItem("joinder_villa",JSON.stringify(MYF))}catch(e){}
+ fetch("/api/villa?f="+f,{method:"POST",keepalive:true}).then(r=>{if(r.ok&&VL.cnt){VL.cnt[f]=(VL.cnt[f]||0)+1;drawVilla(true)}}).catch(()=>{});drawVilla(true)}
 function onboard(){
  document.getElementById("onb")?.remove();
  const m=S.me||{n:"",c:COLS[0],f:""};
@@ -679,6 +716,9 @@ app.addEventListener("click",e=>{
  else if(d.go==="edit"){onboard()}
  else if(d.go==="save"){saveStory(t)}
  else if(d.go==="quiz"){openQuiz()}
+ else if(d.go==="villa"){openVilla()}
+ else if(d.flor){VL.sel=d.flor;drawVilla()}
+ else if(d.go==="plantar"){plant()}
  else if(d.qa){quizAns(+d.qa)}
  else if(d.go==="qsave"){S.pick=QS&&QS.res;shareBlob(t,()=>storyPNG(by[S.pick]),`joinder-${S.pick}.png`)}
  else if(d.go==="cup"){shareBlob(t,cupPNG,"joinder-cafe.png")}
