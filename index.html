@@ -165,6 +165,11 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 @keyframes spD{from{opacity:0;transform:translateX(-14px)}}
 }
 @media(prefers-reduced-motion:no-preference){.mcard{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.85);opacity:0}}}
+.topw{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:10px 12px;border-radius:18px;border:2px solid var(--c);background:rgba(255,255,255,.06);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.topw .av{width:52px;height:52px;flex:none}
+.topw small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.topw b{font-size:18px}
+.fans{margin:10px 0 0;font-weight:800;font-size:14px}
 </style>
 
 
@@ -282,6 +287,14 @@ function ph(p){ // retrato de Muse; si no hay, marcador con inicial
  </svg>`;
 }
 const isM=id=>S.matches.includes(id);
+// Contador de la comunidad: anónimo, solo suma +1 al personaje.
+let CNT=null,SENT=[];try{SENT=JSON.parse(localStorage.getItem("joinder_sent")||"[]")||[]}catch(e){}
+const loadCnt=()=>fetch("/api/match").then(r=>r.ok?r.json():null).then(j=>{if(j&&j.all){CNT=j;if(S.tab==="explorar"&&!document.getElementById("sheet"))render()}}).catch(()=>{});
+const sendCnt=id=>{if(SENT.includes(id))return;SENT.push(id);try{localStorage.setItem("joinder_sent",JSON.stringify(SENT))}catch(e){}
+ fetch("/api/match?id="+encodeURIComponent(id),{method:"POST",keepalive:true}).then(r=>{if(r.ok&&CNT){CNT.all[id]=(CNT.all[id]||0)+1;CNT.week[id]=(CNT.week[id]||0)+1}}).catch(()=>{})};
+const fans=n=>n===1?"1 fan le dio match":n.toLocaleString("es-MX")+" fans le dieron match";
+function topHtml(){if(!CNT)return"";const e=Object.entries(CNT.week).filter(([id,n])=>by[id]&&n>0).sort((a,b)=>b[1]-a[1]);if(!e.length)return"";const p=by[e[0][0]];
+ return `<button class="topw" style="--c:${p.c}" data-open="${p.id}"><span class="av" style="--c:${p.c}">${ph(p)}</span><span><small>🏆 Top de la semana</small><b>${esc(p.n)}</b><br><span style="font-size:13px;font-weight:700">${fans(e[0][1])} esta semana</span></span></button>`}
 const heart=on=>`<svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 21s-8-4.7-8-11A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3c0 6.3-8 11-8 11z" fill="${on?"#FF3B5C":"none"}" stroke="#FF3B5C" stroke-width="2.4"/></svg>`;
 const capLine=p=>p.uni?`${p.fem?"Conócela":"Conócelo"} en «${p.uni}»`:p.soon?"Llega en la Temporada Verde":p.cap?`Sale en Azul · Cap. ${p.cap}`:p.extra?"No sale en la serie":"Sale en la Temporada Azul";
 
@@ -293,7 +306,7 @@ function render(){
  if(S.tab==="explorar"){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
-  <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
+  ${topHtml()}<div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
   <div class="grid">${P.filter(keep).map(p=>`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>`;
  }else if(S.tab==="matches"){
   const L=S.matches.map(id=>by[id]);
@@ -305,7 +318,7 @@ function render(){
   const tk=Object.keys(SCRIPTS).filter(isM).map(id=>{const p=by[id],st=tst(id),last=st.log.length?st.log[st.log.length-1][1]:SCRIPTS[id].n.start.m[0];return `<button class="li" data-talk="${id}"><span class="av" style="--c:${p.c}">${ph(p)}</span><span><b>${esc(p.n)}</b><small>${esc(last)}</small></span><span class="t">${st.seen?"Match":'<span class="dot"></span>Nuevo'}</span></button>`}).join("");
   main.innerHTML=`<h1>Mensajes</h1><p class="sub">Para ti</p>
   <div class="list">${tk}${CHATS.filter(c=>c.mine).map(li).join("")}</div>
-  ${tk?"":`<p class="note" style="text-align:left;margin-top:10px">Haz match con Pepe, Joaquín o Beto y te van a escribir.</p>`}
+  ${tk?"":`<p class="note" style="text-align:left;margin-top:10px">Haz match con Pepe, Joaquín, Beto, Rodrigo, Pako, Kevin o La J y te van a escribir.</p>`}
   <p class="sub" style="margin-top:20px">Se filtraron del celular de Nando</p>
   <div class="list">${CHATS.filter(c=>!c.mine).map(li).join("")}</div>`;
  }else if(S.tab==="perfil"){
@@ -339,6 +352,7 @@ function openProfile(id){
   <p class="bio">${esc(p.bio)}</p>
   <dl style="margin:0"><div class="row"><dt>Busco</dt><dd>${esc(p.busco)}</dd></div>
   <div class="row"><dt>Gustos</dt><dd class="chips">${p.gustos.map(g=>`<span class="chip">${esc(g)}</span>`).join("")}</dd></div></dl>
+  ${CNT&&CNT.all[id]?`<p class="fans">💘 ${fans(CNT.all[id])}</p>`:""}
   <div style="margin-top:16px">${isM(id)?`<button class="btn ghost" data-unmatch="${id}">Ya hicieron match · quitar</button>`:`<button class="btn rb" data-match="${id}">${heart(0).replace('fill="none" stroke="#FF3B5C"','fill="#141633" stroke="#141633"')} Match</button>`}</div>
  </div>`;
  app.appendChild(el);el.querySelector("[data-close]").focus();
@@ -412,7 +426,44 @@ const SCRIPTS={
   e5:{m:["Perfecto. Tengo una chamarra rosa que te va a cambiar la vida.","De nada."],o:[["Gracias, Beto","fin"]]},
   e6:{m:["Rosa. Siempre rosa.","Es mi color, mi estado de ánimo y mi personalidad."],o:[["Te queda","fin"]]},
   e7:{m:["Pop de los 2000 a todo pulmón.","Y si me pasas el micro, no te lo regreso."],o:[["Me apunto","fin"]]},
-  fin:{m:["Te dejo, que le estoy instalando Joinder a un amigo que no sabe ni mandar stickers.","Tú tranquilo. Aquí te encuentro."]}}}
+  fin:{m:["Te dejo, que le estoy instalando Joinder a un amigo que no sabe ni mandar stickers.","Tú tranquilo. Aquí te encuentro."]}}},
+ rodrigo:{cta:"Ve a Rodrigo en Azul · desde el Cap. 1",n:{
+  start:{m:["Ok, hicimos match. Primera regla: lo que se dice en este chat, se queda en este chat.","Segunda regla: ¿ya te enteraste de lo de la Sede?"],o:[["¿Qué pasó en la Sede?","r1"],["No me gusta el chisme","r2"],["Cuéntame todo","r1"]]},
+  r1:{m:["No te puedo decir.","Bueno, sí puedo, pero no aquí. Las paredes tienen wifi."],o:[["¿Entonces para qué me dices?","r3"],["Va, cuéntame en persona","r4"]]},
+  r2:{m:["Ajá. Eso dicen todos hasta que les toca.","Pero va, te respeto. Otra pregunta: ¿qué reality ves?"],o:[["Ninguno","r5"],["Todos","r6"]]},
+  r3:{m:["Para que te quedes con la duda.","Así sé quién me vuelve a escribir."],o:[["Funcionó","fin"]]},
+  r4:{m:["Café negro, mesa de enfrente, mañana.","Si llegas tarde, el chisme se enfría."],o:[["Ahí estaré","fin"]]},
+  r5:{m:["¿Ninguno? ¿Y de qué platicas en las comidas familiares?","Tranquilo, yo te pongo al día."],o:[["Gracias, creo","fin"]]},
+  r6:{m:["Ok, eres de los míos.","Ya me caes bien. Peligrosamente bien."],o:[["Igual tú","fin"]]},
+  fin:{m:["Te dejo, que alguien acaba de subir una historia muy sospechosa.","Luego te cuento. O no. Depende de cómo te portes."]}}},
+ pako:{cta:"Ve a Pako en Azul · llama desde el Cap. 2",n:{
+  start:{m:["Hey! Hi! Salut!","Ya sabes, coqueteo en tres idiomas. ¿Desde dónde me escribes?"],o:[["Desde México","p1"],["Adivina","p2"],["¿Y tú dónde andas?","p3"]]},
+  p1:{m:["Ay, México. Lo extraño más de lo que admito.","Dime «qué onda», nomás para sentirme en casa."],o:[["Qué onda, Pako","p5"],["¿Y por qué no regresas?","p6"]]},
+  p2:{m:["Mmm… ¿desde tu cama, viendo el techo?","Soy bueno adivinando. He vivido en muchos lados."],o:[["Casi","p5"],["¿En cuántos lados has vivido?","p3"]]},
+  p3:{m:["Hoy aquí, mañana quién sabe.","Mi maleta tiene más sellos que mi pasaporte."],o:[["¿Y no te cansas?","p6"],["Qué envidia","p5"]]},
+  p5:{m:["Ya me alegraste el día. Y aquí ya es de noche.","Lo bueno de estar lejos: siempre hay alguien despierto del otro lado."],o:[["Aquí ando despierto","fin"]]},
+  p6:{m:["A veces.","Pero dicen que pronto regreso. Y cuando regreso, hay fiesta."],o:[["¿Me invitas?","p7"]]},
+  p7:{m:["Obvio. Si Beto organiza, tú vas.","Nomás no le digas que te dije. Es sorpresa."],o:[["Trato","fin"]]},
+  fin:{m:["Me tengo que ir, se me va el tren. Literal.","Bye! Ciao! À bientôt!"]}}},
+ kevin:{cta:"¿Kevin existe? Descúbrelo en Azul · desde el Cap. 3",n:{
+  start:{m:["Hola desde Canadá 🍁","Antes de que preguntes: sí existo. Ana no me inventó."],o:[["Nadie dijo que no","k1"],["Mándame una foto con Ana","k2"],["¿Cómo está Canadá?","k3"]]},
+  k1:{m:["Ah, perfecto. Es que todos me preguntan.","Bueno, todos no. Nadie me ha visto, así que nadie pregunta. Ya me acostumbré."],o:[["Yo te creo","k4"]]},
+  k2:{m:["Ahorita no se puede. Hay… tormenta de nieve.","Y se me congeló la cámara. Y Ana está ocupada. Las tres cosas."],o:[["Mmm, sospechoso","k5"],["Qué mala suerte","k4"]]},
+  k3:{m:["Frío. Mucho frío.","Aquí todo es hockey, miel de maple y gente que pide perdón por todo. Sorry."],o:[["¿Y qué haces en tus ratos libres?","k6"]]},
+  k4:{m:["Gracias. Eres la primera persona que me cree.","Bueno, la segunda. Ana también me cree. Creo."],o:[["Saludos a Ana","fin"]]},
+  k5:{m:["¿Sospechoso yo? Para nada.","Soy el novio más real de todo Canadá. Pregúntale a cualquiera. Bueno, mejor no preguntes."],o:[["Jaja, va","fin"]]},
+  k6:{m:["Escucho a los Backstreet Boys y extraño a Ana.","A veces las dos cosas al mismo tiempo. Es intenso."],o:[["Qué romántico","k4"]]},
+  fin:{m:["Me voy, que aquí ya es de noche.","¿O de día? Con la diferencia de horario ya ni sé. Bye 🍁"]}}},
+ laj:{cta:"Conoce a La J en «Devuélveme el corazón»",tag:"✦",note:"Su serie llega cuando salga el Amarillo de AFA.",n:{
+  start:{m:["¡Hola, hola! Aquí la J, en exclusiva.","Hicimos match y eso ya es noticia. ¿Me das tu primera declaración?"],o:[["Sin comentarios","l1"],["¡Qué emoción!","l2"],["¿Esto va a salir en HOMOS?","l3"]]},
+  l1:{m:["«Sin comentarios». Uy, eso dicen los que esconden algo.","Me encanta. Ya tengo titular."],o:[["¿Cuál titular?","l4"]]},
+  l2:{m:["¡Anotado! «Fan de Joinder, feliz con su match».","Rodo me va a decir que está muy corto. Rodo siempre dice que está muy corto."],o:[["¿Quién es Rodo?","l5"],["Ponle más drama","l4"]]},
+  l3:{m:["Depende. ¿Tienes un chisme bueno?","Los buenos salen en portada. Los malos también, pero en letra chiquita."],o:[["No tengo chismes","l6"],["Tengo uno, pero no te lo digo","l4"]]},
+  l4:{m:["«Misterio en Joinder: el match que no suelta la sopa».","Portada. Seguro."],o:[["Jaja, qué exagerada","l6"]]},
+  l5:{m:["Mi jefe en HOMOS. Buen ojo para los talentos y para los suéteres.","No le digas que te dije lo de los suéteres."],o:[["Secreto de reportera","fin"]]},
+  l6:{m:["Exagerada no: periodista.","Wendy dice que es lo mismo. Wendy me conoce demasiado."],o:[["¿Quién es Wendy?","l7"]]},
+  l7:{m:["Mi mejor amiga. Tacos sudados en Chapultepec y los chismes más calientitos.","Si vas, dile que vas de mi parte. Te da uno extra."],o:[["Me apunto","fin"]]},
+  fin:{m:["Me voy, que me esperan en la redacción.","¡Esta J continuará! XOXO"]}}}
 };
 let TALK={};try{TALK=JSON.parse(localStorage.getItem("joinder_talk")||"{}")||{}}catch(e){}
 const saveTalk=()=>{try{localStorage.setItem("joinder_talk",JSON.stringify(TALK))}catch(e){}};
@@ -430,7 +481,7 @@ function drawTalk(id,typing){
  if(!el||el.dataset.talk!==id){closeSheet();el=document.createElement("div");el.className="sheet";el.id="sheet";el.dataset.talk=id;app.appendChild(el)}
  const foot=typing?`<div class="opts"><div class="typing"><i></i><i></i><i></i></div></div>`:
   node.o?`<div class="opts">${node.o.map((o,i)=>`<button class="opt" data-opt="${i}" data-tid="${id}">${esc(o[0])}</button>`).join("")}</div>`:
-  `<div class="opts"><div class="ep" style="margin:0"><span class="n">Azul</span><div><b>${esc(SCRIPTS[id].cta)}</b><p>Estreno: 10 de enero.</p></div></div><button class="opt" data-restart="${id}">Volver a empezar la plática</button></div>`;
+  `<div class="opts"><div class="ep" style="margin:0"><span class="n">${SCRIPTS[id].tag||"Azul"}</span><div><b>${esc(SCRIPTS[id].cta)}</b><p>${esc(SCRIPTS[id].note||"Estreno: 10 de enero.")}</p></div></div><button class="opt" data-restart="${id}">Volver a empezar la plática</button></div>`;
  el.innerHTML=`<div class="chathead"><button class="round" data-close aria-label="Regresar">‹</button><span class="av" style="--c:${p.c}">${ph(p)}</span><div><b style="font-size:17px;font-weight:900">${esc(p.n)}</b><div style="font-size:13px;color:var(--mute);font-weight:700">${typing?"escribiendo…":esc(p.d)}</div></div></div>
  <div class="chat">${st.log.map(([k,t])=>`<div class="msg ${k}">${esc(t)}</div>`).join("")}</div>${foot}`;
  el.scrollTop=el.scrollHeight;
@@ -468,7 +519,7 @@ app.addEventListener("click",e=>{
  else if(d.restart){TALK[d.restart]={node:"start",log:[],seen:true};saveTalk();openTalk(d.restart)}
  else if(d.gotalk){document.getElementById("modal")?.remove();S.tab="mensajes";render();openTalk(d.gotalk)}
  else if("close" in d)closeSheet();
- else if(d.match){if(!isM(d.match))S.matches.push(d.match);save();S.pick=d.match;openProfile(d.match);render();showMatch(d.match)}
+ else if(d.match){if(!isM(d.match))S.matches.push(d.match);sendCnt(d.match);save();S.pick=d.match;openProfile(d.match);render();showMatch(d.match)}
  else if(d.unmatch){S.matches=S.matches.filter(x=>x!==d.unmatch);save();if(S.pick===d.unmatch)S.pick=null;openProfile(d.unmatch);render()}
  else if(d.mclose){document.getElementById("modal")?.remove();closeSheet();S.tab=d.mclose;render()}
  else if(d.go==="story"){S.tab="perfil";S.pick=pickOne();render()}
@@ -477,7 +528,7 @@ app.addEventListener("click",e=>{
  else if(d.go){S.tab=d.go;render()}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=document.getElementById("modal");if(m){m.remove();closeSheet();render()}else closeSheet()}});
-render();
+render();loadCnt();
 if(!S.me)onboard();
 {const sp=document.getElementById("splash");if(sp){const quick=matchMedia("(prefers-reduced-motion: reduce)").matches;let gone=false;const out=()=>{if(gone)return;gone=true;sp.classList.add("out");setTimeout(()=>sp.remove(),550)};sp.addEventListener("click",out);setTimeout(out,quick?900:3000)}}
 }
