@@ -130,6 +130,8 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes tp{50%{opacity:.25}}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF4D7A;margin-right:5px;vertical-align:1px}
+.tile .uni{display:block;font-style:normal;font-size:11px;font-weight:900;color:#fff;background:rgba(10,12,32,.55);border-radius:99px;padding:2px 8px;width:max-content;max-width:100%;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{flex-wrap:wrap}
 .phrow{display:flex;gap:14px;align-items:center}
 .av.pv{width:72px;height:90px}
 .filebtn{display:inline-block;cursor:pointer;padding:8px 14px}
@@ -213,7 +215,7 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 <script>
 {
 const P=[
- {id:"nando",n:"Nando",age:18,c:"#1F4FD1",d:"en el 406",bio:"Cuento historias. Esta app me la instaló Beto, que conste.",busco:"Alguien que me lea completo",gustos:["Escribir","Música","Desvelarme"],cap:"1",capTxt:"Es el que cuenta la historia de Azul, desde el Cap. 1.",noFoto:1},
+ {id:"nando",n:"Nando",age:18,c:"#2456C8",d:"en el 406",bio:"Cuento historias. Esta app me la instaló Beto, que conste.",busco:"Alguien que me lea completo",gustos:["Escribir","Música","Desvelarme"],cap:"1",capTxt:"Es el que cuenta la historia de Azul, desde el Cap. 1."},
  {id:"joaquin",n:"Joaquín",c:"#1E4D3B",d:"a 2 salones",bio:"5° de prepa. Fut los sábados. Si me das like, te doy el mío.",busco:"Alguien que aguante mis mensajes de voz",gustos:["Fut","Reguetón viejito","Series de policías"],cap:"3",capTxt:"Llega en el Cap. 3 y le da like a Nando en Joinder."},
  {id:"pepe",n:"Pepe",c:"#C0272D",d:"en tu calle",bio:"No soy de muchas palabras. Pero las que digo, van en serio.",busco:"Plática a deshoras",gustos:["Rock en español","Caminar sin rumbo"],cap:"1",capTxt:"Sale desde el Cap. 1. En el Cap. 3 te escribe por Joinder: «¿Estás despierto?»"},
  {id:"rodrigo",n:"Rodrigo",c:"#7A1F3D",d:"en la mesa de enfrente",bio:"Si buscas drama, aquí no es. (Sí es.)",busco:"Que me sigan el chisme",gustos:["Pop","Realities","Café negro"],cap:"1",capTxt:"Sale desde el Cap. 1. En el Cap. 11, lo que pasa con él lleva a Nando de vuelta a Joinder."},
@@ -221,18 +223,34 @@ const P=[
  {id:"beto",n:"Beto",c:"#FF2E93",d:"en la Sede",bio:"El que te arma la fiesta. Y el outfit.",busco:"Pareja de baile para la próxima fiesta",gustos:["Pop","Moda","Karaoke"],cap:"1",capTxt:"Sale desde el Cap. 1. En el Cap. 3 le abre Joinder a Nando."},
  {id:"pako",n:"Pako",age:20,c:"#F2A93B",d:"en algún lugar del mundo",bio:"Vivo lejos, pero contesto rápido. Y sí, coqueteo en tres idiomas.",busco:"Alguien que no se aburra de las videollamadas",gustos:["Viajar","Audios de 5 minutos","Fiestas en casa"],cap:"2",capTxt:"Llama desde el Cap. 2 y llega en persona a la fiesta del Cap. 8."},
  {id:"dorian",n:"Dorian",c:"#C9CEDA",d:"en 5°",bio:"Dibujo cosas. A veces a ti.",busco:"Alguien que pose sin quejarse",gustos:["Dibujo","Cómics","Lo-fi"],cap:"9",capTxt:"Aparece en el Cap. 9 y se presenta en el Cap. 15."},
- {id:"kevin",n:"Kevin",age:19,c:"#1FB5A8",d:"en Canadá",bio:"Novio de Ana. Vivo en Canadá, por eso nadie me ha visto.",busco:"Que alguien me crea que existo",gustos:["Hockey","Miel de maple","Backstreet Boys"],cap:"3",capTxt:"Ana habla de él desde el Cap. 3. ¿De verdad existe? Ve la serie.",noFoto:1},
- {id:"danny",n:"Danny",age:18,c:"#3FA34D",d:"muy cerca del Verde",bio:"Todavía no me conoces. Pero ya casi.",busco:"Que me esperes tantito",gustos:["Sorpresas","El color verde"],cap:null,soon:1,capTxt:"Todavía no sale en Azul. Llega en la Temporada Verde.",noFoto:1},
+ {id:"kevin",n:"Kevin",age:19,c:"#1FB5A8",d:"en Canadá",bio:"Novio de Ana. Vivo en Canadá, por eso nadie me ha visto.",busco:"Que alguien me crea que existo",gustos:["Hockey","Miel de maple","Backstreet Boys"],cap:"3",capTxt:"Ana habla de él desde el Cap. 3. ¿De verdad existe? Ve la serie."},
+ {id:"danny",n:"Danny",age:18,c:"#3FA34D",d:"muy cerca del Verde",bio:"Todavía no me conoces. Pero ya casi.",busco:"Que me esperes tantito",gustos:["Sorpresas","El color verde"],cap:null,soon:1,capTxt:"Todavía no sale en Azul. Llega en la Temporada Verde."},
  {id:"emiliano",n:"Emiliano",c:"#8C9BB5",d:"a 1.2 km",bio:"Estudiando para el examen de admisión. Distráeme poquito.",busco:"Compañero de estudio (y de tacos)",gustos:["Tacos al pastor","Podcasts"],cap:null,extra:1},
  {id:"santiago",n:"Santiago",c:"#C99A66",d:"a 2.4 km",bio:"Tengo un perro que es más interesante que yo.",busco:"Alguien a quien le caiga bien mi perro",gustos:["Perros","Bici","Cumbia"],cap:null,extra:1},
  {id:"mateo",n:"Mateo",c:"#D9775A",d:"a 3 km",bio:"Hago el mejor café de la colonia (según mi abuela).",busco:"Quien me diga si de verdad es el mejor",gustos:["Café","Vinilos"],cap:null,extra:1},
  {id:"poeta",n:"P.",age:18,c:"#6B7194",d:"en una pared de la prepa",bio:"Te escribo en la pared. Algún día sabrás quién soy.",busco:"Que leas lo que te escribo",gustos:["Poesía","Plumones","Secretos"],cap:"4",capTxt:"Sus versos firmados «P.» aparecen desde el Cap. 4. ¿Quién será?",noFoto:1,anon:1},
  {id:"timido",n:"Tímido",age:18,c:"#7D7F99",d:"más cerca de lo que crees",bio:"Te mando foto si me caes bien.",busco:"Que me hables tú primero",gustos:["Series","Memes"],cap:null,extra:1,noFoto:1,anon:1},
- {id:"rafa",n:"Don Rafa",age:52,c:"#B5651D",d:"a 4 km",bio:"Cocino rico y bailo danzón. Los domingos, Lagunilla.",busco:"Alguien más joven que me enseñe a usar TikTok",gustos:["Danzón","Cocinar","Bazares"],cap:null,extra:1,noFoto:1},
- {id:"tono",n:"Toño",age:34,c:"#6D4C41",d:"a 1.8 km",bio:"Contador de día, oso de corazón. Si te gustan las garnachas, ya me caíste bien.",busco:"Plática larga y tacos de suadero",gustos:["Garnachas","Box","Rancheras"],cap:null,extra:1,noFoto:1},
- {id:"memo",n:"Memo",age:41,c:"#8E6C8A",d:"a 2 km",bio:"Divorciado, papá de dos y por fin fuera del clóset. Vamos despacio.",busco:"Alguien con paciencia y buen humor",gustos:["Cine","Caminar","Hacer pan"],cap:null,extra:1,noFoto:1},
- {id:"luis",n:"Luis",age:27,c:"#2E86AB",d:"a 3 km",bio:"Silla de ruedas, cero drama. Pregúntame por mis tatuajes, no por la silla.",busco:"Que me sigas el paso (literal y no)",gustos:["Tatuajes","Básquet adaptado","Rap"],cap:null,extra:1,noFoto:1},
- {id:"ivan",n:"Iván",age:22,c:"#D4A017",d:"a 900 m",bio:"Me laten más grandes que yo: con canas y buena plática.",busco:"Alguien que ya sepa lo que quiere",gustos:["Vinos baratos","Jazz","Museos gratis"],cap:null,extra:1,noFoto:1},
+ {id:"rafa",n:"Don Rafa",age:52,c:"#D9A441",d:"a 4 km",bio:"Cocino rico y bailo danzón. Los domingos, Lagunilla.",busco:"Alguien más joven que me enseñe a usar TikTok",gustos:["Danzón","Cocinar","Bazares"],cap:null,extra:1},
+ {id:"tono",n:"Toño",age:34,c:"#2E4057",d:"a 1.8 km",bio:"Contador de día, oso de corazón. Si te gustan las garnachas, ya me caíste bien.",busco:"Plática larga y tacos de suadero",gustos:["Garnachas","Box","Rancheras"],cap:null,extra:1},
+ {id:"memo",n:"Memo",age:41,c:"#5F7161",d:"a 2 km",bio:"Divorciado, papá de dos y por fin fuera del clóset. Vamos despacio.",busco:"Alguien con paciencia y buen humor",gustos:["Cine","Caminar","Hacer pan"],cap:null,extra:1},
+ {id:"luis",n:"Luis",age:27,c:"#C0392B",d:"a 3 km",bio:"Silla de ruedas, cero drama. Pregúntame por mis tatuajes, no por la silla.",busco:"Que me sigas el paso (literal y no)",gustos:["Tatuajes","Básquet adaptado","Rap"],cap:null,extra:1},
+ {id:"ivan",n:"Iván",age:22,c:"#6E2B3A",d:"a 900 m",bio:"Me laten más grandes que yo: con canas y buena plática.",busco:"Alguien que ya sepa lo que quiere",gustos:["Vinos baratos","Jazz","Museos gratis"],cap:null,extra:1},
+ {id:"mane",n:"Mané",age:18,c:"#E75480",d:"buscando a su sapo azul",bio:"Busco a mi sapo azul. Si eres tú, croa dos veces.",busco:"Mi príncipe (o mi sapo, lo que llegue primero)",gustos:["Ranas", "Cuentos", "Atardeceres"],cap:null,uni:"Mi sapo azul",capTxt:"Su serie llega en primavera-verano de 2027."},
+ {id:"sebastian",n:"Sebastián",age:19,c:"#2B5EA7",d:"en otro cuento",bio:"Dicen que parezco príncipe azul. Yo digo que es la sudadera.",busco:"Alguien que no me confunda con un sapo",gustos:["Basket", "Mi cadena de la suerte", "Parques al atardecer"],cap:null,uni:"Mi sapo azul",capTxt:"Su serie llega en primavera-verano de 2027."},
+ {id:"elias",n:"Elías",age:19,c:"#F0B429",d:"atrás de Mané, echándole porras",bio:"Mejor amigo profesional. Me sonrojo fácil, no lo uses en mi contra.",busco:"Que alguien me pregunte a mí cómo estoy",gustos:["Memes", "Botanas en la mochila", "Ser buen amigo"],cap:null,uni:"Mi sapo azul",capTxt:"Su serie llega en primavera-verano de 2027."},
+ {id:"jano",n:"Jano",age:25,c:"#1F3A5F",d:"detrás de la barra de la Sede",bio:"Barista. Te hago tu café con tu nombre bien escrito.",busco:"Ya tengo a Leo, pero acepto amigos que tomen café",gustos:["Café de especialidad", "Gym", "Leo"],cap:null,uni:"Mi sapo azul",capTxt:"Su serie llega en primavera-verano de 2027."},
+ {id:"leo",n:"Leo",age:35,c:"#8A5A2B",d:"cuidando a todos",bio:"Hermano mayor de tiempo completo. Si te portas bien, te invito unos tacos.",busco:"Que mi hermano encuentre a su sapo, para descansar",gustos:["Carne asada", "Ejercicio al aire libre", "Mandar (sin querer)"],cap:null,uni:"Mi sapo azul",capTxt:"Su serie llega en primavera-verano de 2027."},
+ {id:"santi",n:"Santi",age:20,c:"#7FB2D9",d:"contando su vida",bio:"Narro mi vida como si fuera serie. Spoiler: me va bien.",busco:"Alguien que me deje hablar (mucho)",gustos:["Chisme", "Café helado", "Contar historias"],cap:null,uni:"Los chicos del cole",capTxt:"Su serie llega en primavera-verano de 2027."},
+ {id:"max",n:"Max",age:20,c:"#FF6F61",d:"en el gym de siempre",bio:"Rizos, aretes y cero drama. Bueno, poquito.",busco:"Pareja para el día de pierna",gustos:["Gym", "Aretes", "Reguetón"],cap:null,uni:"Los chicos del cole",capTxt:"Su serie llega en primavera-verano de 2027."},
+ {id:"neto",n:"Neto",age:21,c:"#A93226",d:"en el ring",bio:"Boxeo. Pego fuerte, pero quiero suavecito.",busco:"Alguien que me espere con tacos después de la pelea",gustos:["Box", "Tatuajes", "Tacos de canasta"],cap:null,uni:"Los chicos del cole",capTxt:"Su serie llega en primavera-verano de 2027."},
+ {id:"ray",n:"Ray",age:20,c:"#175263",d:"saliendo del entreno",bio:"Me río de todo. Hasta de mí. Sobre todo de mí.",busco:"Alguien que se ría conmigo",gustos:["Fut rápido", "Cadenas", "Selfies con mala luz"],cap:null,uni:"Los chicos del cole",capTxt:"Su serie llega en primavera-verano de 2027."},
+ {id:"fede",n:"Fede",age:20,c:"#6C3483",d:"en la calle de siempre",bio:"Tatuajes por todos lados y corazón de pollo.",busco:"Alguien que pregunte qué significa cada tatuaje",gustos:["Tatuajes", "Skate", "Cumbia rebajada"],cap:null,uni:"Los chicos del cole",capTxt:"Su serie llega en primavera-verano de 2027."},
+ {id:"lalo",n:"Lalo",age:"+18",c:"#5D4037",d:"en su oficina, a deshoras",bio:"El jefe del grupo. Cuido a mis chavos y nadie me cuida a mí.",busco:"Alguien que me cuide tantito",gustos:["Carne asada", "Café con canela", "Trabajar de más"],cap:null,uni:"Los chicos del cole",capTxt:"Su serie llega en primavera-verano de 2027."},
+ {id:"laj",fem:1,n:"La J",age:"+18",c:"#159A8C",d:"en la redacción de HOMOS",bio:"Si me das match, sales en mi próxima nota. ¡Esta J continuará! XOXO",busco:"La exclusiva del año (y tal vez el amor)",gustos:["Chisme", "Micrófonos", "Bellas Artes"],cap:null,uni:"Devuélveme el corazón",capTxt:"Su serie llega cuando salga el Amarillo de AFA."},
+ {id:"hotie",fem:1,n:"La Hotie",age:"+18",c:"#3E9B4F",d:"en su taller de la colonia",bio:"Diseño vestidos de princesa. Brackets y sombra verde, ¿algún problema?",busco:"Alguien que aguante probarse vestidos conmigo",gustos:["Coser", "Glitter", "Cuentos de princesas"],cap:null,uni:"Devuélveme el corazón",capTxt:"Su serie llega cuando salga el Amarillo de AFA."},
+ {id:"anselmo",n:"Anselmo",age:"+18",c:"#6B7F3E",d:"con su carrito, en el pueblo",bio:"¡Congeladaaaaas! De fresa, limón y coco.",busco:"Quien me espere cantando, como yo espero",gustos:["Congeladas", "Cantar", "Atardeceres de pueblo"],cap:null,uni:"Devuélveme el corazón",capTxt:"Su serie llega cuando salga el Amarillo de AFA."},
+ {id:"eusebio",n:"Eusebio",age:"+18",c:"#5D6D7E",d:"en su puesto de periódicos",bio:"Periódicos, chicles y amor a primera vista.",busco:"Que la J me haga una nota",gustos:["Periódicos", "Chicles", "Crucigramas"],cap:null,uni:"Devuélveme el corazón",capTxt:"Su serie llega cuando salga el Amarillo de AFA."},
+ {id:"rodo",n:"Rodo",age:"+18",c:"#C19A6B",d:"en HOMOS, dirigiendo",bio:"Director editorial. Descubro talentos y tengo buen ojo para los suéteres.",busco:"Alguien que no me corrija la ortografía",gustos:["Revistas", "Suéter en los hombros", "Café americano"],cap:null,uni:"Devuélveme el corazón",capTxt:"Su serie llega cuando salga el Amarillo de AFA."},
 ];
 const by=Object.fromEntries(P.map(p=>[p.id,p]));
 const CHATS=[
@@ -241,7 +259,7 @@ const CHATS=[
  {k:"joaquin",id:"joaquin",t:"Cap. 3",m:[["when","Cap. 3 · Azul"],["them","Te di like. Nomás para que sepas."],["them","¿Vas al fut el sábado?"],["when","Cap. 4 · Azul"],["them","¿Un café saliendo de la escuela?"]]},
  {k:"beto",id:"beto",t:"Cap. 3",m:[["when","Cap. 3 · Azul"],["them","Ya te la abrí. De nada."],["me","Beto, ¿qué es esto?"],["them","Tu futuro. Ahora escoge buen outfit para tu foto."]]}
 ];
-let S={tab:"explorar",matches:[],pick:null,me:null};
+let S={tab:"explorar",matches:[],pick:null,me:null,f:"todos"};
 try{const m=JSON.parse(localStorage.getItem("joinder_me")||"null");if(m&&m.n)S.me=m}catch(e){}
 const saveMe=()=>{try{localStorage.setItem("joinder_me",JSON.stringify(S.me))}catch(e){}};
 const COLS=["#FF2E93","#FF8A1F","#FFC81E","#2BCB6E","#1EA2FF","#8B5CFF","#85CED1","#E9EAF5"];
@@ -264,7 +282,7 @@ function ph(p){ // retrato de Muse; si no hay, marcador con inicial
 }
 const isM=id=>S.matches.includes(id);
 const heart=on=>`<svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 21s-8-4.7-8-11A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3c0 6.3-8 11-8 11z" fill="${on?"#FF3B5C":"none"}" stroke="#FF3B5C" stroke-width="2.4"/></svg>`;
-const capLine=p=>p.soon?"Llega en la Temporada Verde":p.cap?`Sale en Azul · Cap. ${p.cap}`:p.extra?"No sale en la serie":"Sale en la Temporada Azul";
+const capLine=p=>p.uni?`${p.fem?"Conócela":"Conócelo"} en «${p.uni}»`:p.soon?"Llega en la Temporada Verde":p.cap?`Sale en Azul · Cap. ${p.cap}`:p.extra?"No sale en la serie":"Sale en la Temporada Azul";
 
 function render(){
  document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.t===S.tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
@@ -272,8 +290,10 @@ function render(){
  const tb=document.getElementById("tbadge");if(tb){const u=talkUnread();tb.hidden=!u;tb.textContent=u}
  main.scrollTop=0;
  if(S.tab==="explorar"){
-  main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18. Unos son de la serie, otros no.</p>
-  <div class="grid">${P.map(p=>`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap"><b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>`;
+  const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
+  main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
+  <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
+  <div class="grid">${P.filter(keep).map(p=>`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>`;
  }else if(S.tab==="matches"){
   const L=S.matches.map(id=>by[id]);
   main.innerHTML=`<h1>Matches</h1><p class="sub">${L.length?`Llevas ${L.length} ${L.length===1?"match":"matches"}.`:"Todavía nada. Ve a Explorar y dale Match a alguien."}</p>
@@ -429,7 +449,7 @@ function showMatch(id){
  el.innerHTML=`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="pair"><div style="--c:${meP().c}">${ph(meP())}</div><div style="--c:${p.c}">${ph(p)}</div></div>
   <h3 id="mt">¡Hiciste match con ${esc(p.n)}!</h3>
-  ${p.extra?`<div class="ep" style="text-align:left"><span class="n">📍</span><div><b>Es de por aquí cerca</b><p>No sale en la serie. Pero en Joinder nunca se sabe.</p></div></div>`:`<div class="ep" style="text-align:left"><span class="n">${p.cap?"Cap.<br>"+esc(p.cap):p.soon?"Verde":"Azul"}</span><div><b>${esc(capLine(p))}</b><p>${esc(p.capTxt||"Búscalo en la Temporada Azul.")}</p>${p.soon?"":"<p>Estreno: 10 de enero.</p>"}</div></div>`}
+  ${p.extra?`<div class="ep" style="text-align:left"><span class="n">📍</span><div><b>Es de por aquí cerca</b><p>No sale en la serie. Pero en Joinder nunca se sabe.</p></div></div>`:`<div class="ep" style="text-align:left"><span class="n">${p.uni?"✦":p.cap?"Cap.<br>"+esc(p.cap):p.soon?"Verde":"Azul"}</span><div><b>${esc(capLine(p))}</b><p>${esc(p.capTxt||"Búscalo en la Temporada Azul.")}</p>${p.soon||p.uni?"":"<p>Estreno: 10 de enero.</p>"}</div></div>`}
   ${SCRIPTS[id]?`<button class="btn rb" data-gotalk="${id}">Te está escribiendo… ver mensaje</button><button class="btn ghost" data-mclose="matches">Ver mis matches</button>`:`<button class="btn rb" data-mclose="matches">Ver mis matches</button>`}
   <button class="btn ghost" data-mclose="explorar">Seguir explorando</button>
  </div>`;
@@ -438,7 +458,8 @@ function showMatch(id){
 app.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t)return;
  const d=t.dataset;
- if(d.t){closeSheet();S.tab=d.t;render()}
+ if(d.f){S.f=d.f;render()}
+ else if(d.t){closeSheet();S.tab=d.t;render()}
  else if(d.open)openProfile(d.open);
  else if(d.chat)openChat(d.chat);
  else if(d.talk)openTalk(d.talk);
