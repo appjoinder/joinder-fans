@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joinder · Al final del arcoíris</title>
+<meta name="description" content="Joinder, la app de la serie «Al final del arcoíris». Explora los perfiles, haz match y descubre tu match.">
+<meta name="theme-color" content="#1E2347">
+<link rel="icon" href="favicon.png">
+<meta property="og:title" content="Joinder · Al final del arcoíris">
+<meta property="og:description" content="Haz match con los personajes de la serie y descubre tu match.">
+<meta property="og:image" content="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a fan toy that behaves like a real app
+   IDEA the actual Joinder phone app from the series, in Spanish
+   PICTURE the app itself: grid of colour-framed profile placeholders
+   COLOUR navy #1E2347 ground, white ink, rainbow only on logo, Match button and frames' accents
+   TYPE Nunito 900 display + Nunito text (rounded, heavy, like the wordmark)
+   LAYOUT one phone-width column centred; header, scrolling screen, bottom tab bar */
+:root{color-scheme:dark;--bg:#1E2347;--bg2:#272D5A;--bg3:#323970;--ink:#fff;--mute:#B9BEDF;--line:rgba(255,255,255,.12);
+--rb:linear-gradient(90deg,#FF4D7A,#FF8A1F,#FFC81E,#2BCB6E,#1EA2FF,#8B5CFF)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#151933;color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{position:relative;height:100%;max-width:460px;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px}
+header .wm{font-family:Poppins,Nunito,sans-serif;font-weight:600;font-size:24px;letter-spacing:-.02em}
+header .tag{margin-left:auto;font-size:13px;color:var(--mute);font-weight:700}
+main{flex:1;overflow-y:auto;padding:4px 16px 24px}
+h1{font-family:Poppins,Nunito,sans-serif;font-weight:700!important;font-size:32px;line-height:1.05;letter-spacing:-.02em;margin:6px 0 2px;font-weight:900}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{position:relative;aspect-ratio:4/5;border-radius:18px;border:4px solid var(--c);padding:0;overflow:hidden;text-align:left;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.tile:focus-visible,.btn:focus-visible,nav button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;background:linear-gradient(transparent,rgba(10,12,32,.85))}
+.tile b{display:block;font-size:17px;font-weight:900}
+.tile small{font-size:13px;color:#E3E6FA;font-weight:700}
+.tile .heart{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ph{position:absolute;inset:0;width:100%;height:100%}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#191D3D;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{padding:9px 0 10px;display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--mute);position:relative}
+nav button svg{width:24px;height:24px}
+nav button[aria-current=page]{color:#fff}
+nav button[aria-current=page]::after{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:3px;background:var(--rb)}
+nav .badge[hidden]{display:none}
+nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#FF3B5C;color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+.sheet{position:absolute;inset:0;background:var(--bg);z-index:5;display:flex;flex-direction:column;overflow-y:auto}
+.sheet .top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 0;pointer-events:none}
+.round{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:rgba(15,18,45,.7);display:grid;place-items:center;font-size:22px;font-weight:900}
+.photo{position:relative;margin:-54px 0 0;aspect-ratio:1080/1350;border-bottom:6px solid var(--c)}
+.pbody{padding:16px 18px 28px}
+.pname{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pname h2{font-family:Poppins,Nunito,sans-serif;margin:0;font-size:36px;line-height:1.05;letter-spacing:-.02em;font-weight:900}
+.pname span{font-size:22px;font-weight:800;color:var(--mute)}
+.dist{color:var(--mute);font-weight:700;margin:4px 0 14px}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);vertical-align:-1px;margin-right:6px;box-shadow:0 0 0 2px rgba(255,255,255,.3)}
+.bio{font-size:19px;font-weight:700;margin:0 0 16px;line-height:1.35}
+.row{background:var(--bg2);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.row dt{font-size:13px;color:var(--mute);font-weight:800}
+.row dd{margin:2px 0 0;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--bg3)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:99px;font-weight:900;font-size:18px;background:var(--bg3)}
+.btn.rb{background:var(--rb);color:#141633}
+.btn.ghost{background:none;border:2px solid var(--line)}
+.btn+.btn{margin-top:10px}
+.ep{display:flex;gap:12px;align-items:center;background:var(--bg2);border-radius:14px;padding:12px 14px;margin:14px 0}
+.ep .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--rb);color:#141633;font-weight:900;display:grid;place-items:center;font-size:15px;line-height:1}
+.ep p{margin:0;font-size:14px;color:var(--mute)}.ep b{color:#fff;font-size:16px}
+.modal{position:absolute;inset:0;z-index:9;background:rgba(10,12,32,.86);display:grid;place-items:center;padding:20px}
+.mcard{width:100%;max-width:360px;background:var(--bg);border-radius:26px;padding:24px 20px 20px;text-align:center;border:3px solid transparent;background-image:linear-gradient(var(--bg),var(--bg)),var(--rb);background-origin:border-box;background-clip:padding-box,border-box}
+.pair{display:flex;justify-content:center;margin:4px 0 14px}
+.pair>div{width:96px;aspect-ratio:4/5;border-radius:16px;overflow:hidden;position:relative;border:4px solid var(--c);transform:rotate(-6deg)}
+.pair>div+div{margin-left:-14px;transform:rotate(6deg)}
+.mcard h3{font-family:Poppins,Nunito,sans-serif;font-size:28px;line-height:1.08;letter-spacing:-.02em;margin:0 0 6px;font-weight:900}
+.list{display:grid;gap:10px}
+.li{display:flex;gap:12px;align-items:center;background:var(--bg2);border-radius:16px;padding:10px;text-align:left;width:100%}
+.av{flex:none;width:56px;height:70px;border-radius:12px;overflow:hidden;position:relative;border:3px solid var(--c)}
+.li b{font-size:17px;font-weight:900;display:block}.li small{color:var(--mute);font-weight:700;font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .t{margin-left:auto;align-self:flex-start;font-size:12px;color:var(--mute);font-weight:800;white-space:nowrap}
+.empty{text-align:center;color:var(--mute);padding:28px 10px;background:var(--bg2);border-radius:18px}
+.chat{display:flex;flex-direction:column;gap:8px;padding:12px 16px 20px;flex:1}
+.msg{max-width:78%;padding:9px 13px;border-radius:18px;font-weight:700;line-height:1.3}
+.msg.them{background:var(--bg3);align-self:flex-start;border-bottom-left-radius:6px}
+.msg.me{background:#fff;color:#1E2347;align-self:flex-end;border-bottom-right-radius:6px}
+.when{align-self:center;font-size:12px;color:var(--mute);font-weight:800;margin:6px 0}
+.chatbar{position:sticky;bottom:0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 12px);background:#191D3D;font-size:14px;color:var(--mute);text-align:center;font-weight:700}
+.chathead{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.chathead .round{background:var(--bg2)}
+.chathead .av{width:40px;height:50px}
+.story{width:100%;max-width:330px;margin:0 auto 16px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;background:radial-gradient(120% 70% at 50% 0%,#323970,#1E2347 60%,#141838);display:flex;flex-direction:column;align-items:center;padding:7% 8% 6%;text-align:center;box-shadow:0 0 0 1px var(--line)}
+.story .lg{font-family:Poppins,Nunito,sans-serif;display:flex;align-items:center;gap:7px;font-weight:900;font-size:18px}
+.story .q{margin:6% 0 4%;font-size:clamp(20px,6.4vw,25px);font-weight:900;line-height:1.1;letter-spacing:-.02em}
+.story .fr{width:74%;aspect-ratio:4/5;border-radius:20px;overflow:hidden;position:relative;border:6px solid var(--c);box-shadow:0 0 0 3px #1E2347,0 0 0 6px rgba(255,255,255,.5)}
+.story .nm{font-size:clamp(28px,9vw,36px);font-weight:900;letter-spacing:-.02em;line-height:1;margin-top:6%}
+.story .d{font-weight:800;color:var(--mute);font-size:14px;margin-top:4px}
+.story .bb{font-weight:700;font-size:14px;margin-top:4%;line-height:1.3}
+.story .foot{margin-top:auto;font-size:12px;font-weight:800;color:var(--mute);line-height:1.35}
+.story .bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--rb)}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:10px 4px 0;font-weight:700}
+.me{display:flex;gap:14px;align-items:center;margin:4px 0 18px}
+.me .av{width:72px;height:90px;--c:#fff}
+.tabs{display:flex;gap:8px;margin:0 0 14px}
+.tabs button{padding:8px 14px;border-radius:99px;background:var(--bg2);font-weight:800;font-size:14px}
+.tabs button[aria-pressed=true]{background:#fff;color:#1E2347}
+@media(prefers-reduced-motion:no-preference){.mcard{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.85);opacity:0}}}
+</style>
+
+
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true"><use href="#logo"/></svg>
+    <span class="wm">Joinder</span>
+    <span class="tag">Al final del arcoíris</span>
+  </header>
+  <main id="main"></main>
+  <nav id="nav">
+    <button data-t="explorar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7.5" height="9" rx="2"/><rect x="13.5" y="3" width="7.5" height="9" rx="2"/><rect x="3" y="14.5" width="7.5" height="6.5" rx="2"/><rect x="13.5" y="14.5" width="7.5" height="6.5" rx="2"/></svg>Explorar</button>
+    <button data-t="matches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>Matches<span class="badge" id="mbadge" hidden></span></button>
+    <button data-t="mensajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H9l-5 4z" stroke-linejoin="round"/></svg>Mensajes</button>
+    <button data-t="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-4 4-5.5 7.5-5.5s6.3 1.5 7.5 5.5"/></svg>Perfil</button>
+  </nav>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><g id="logo"><rect width="512" height="512" rx="114" fill="#1E2347"/><defs>
+<linearGradient id="rbRi" gradientUnits="userSpaceOnUse" x1="215" y1="100" x2="395" y2="395"><stop offset="0" stop-color="#FF4D7A"/><stop offset=".22" stop-color="#FF8A1F"/><stop offset=".4" stop-color="#FFC81E"/><stop offset=".58" stop-color="#2BCB6E"/><stop offset=".76" stop-color="#1EA2FF"/><stop offset="1" stop-color="#8B5CFF"/></linearGradient>
+<linearGradient id="rbLi" gradientUnits="userSpaceOnUse" x1="95" y1="110" x2="215" y2="250"><stop offset="0" stop-color="#FF4D7A"/><stop offset=".35" stop-color="#FF8A1F"/><stop offset=".75" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<clipPath id="xi"><circle cx="256" cy="313.6" r="36"/></clipPath><clipPath id="ti"><circle cx="256" cy="123.5" r="36"/></clipPath></defs>
+<g fill="none" stroke-width="25" stroke-linejoin="round">
+<path d="M198 386L281.9 281.2A107.5 107.5 0 1 0 114.1 281.2Z" stroke="url(#rbLi)"/>
+<path d="M314 386L397.9 281.2A107.5 107.5 0 1 0 230.1 281.2Z" stroke="url(#rbRi)"/>
+<g clip-path="url(#ti)"><path d="M314 386L397.9 281.2A107.5 107.5 0 1 0 230.1 281.2Z" stroke="#1E2347" stroke-width="40"/><path d="M314 386L397.9 281.2A107.5 107.5 0 1 0 230.1 281.2Z" stroke="url(#rbRi)"/></g>
+<g clip-path="url(#xi)"><path d="M198 386L281.9 281.2A107.5 107.5 0 1 0 114.1 281.2Z" stroke="#1E2347" stroke-width="40"/><path d="M198 386L281.9 281.2A107.5 107.5 0 1 0 114.1 281.2Z" stroke="url(#rbLi)"/></g>
+</g></g></defs>
+</svg>
+
+<script>
+{
+const P=[
+ {id:"joaquin",n:"Joaquín",c:"#1E4D3B",d:"a 2 salones",bio:"5° de prepa. Fut los sábados. Si me das like, te doy el mío.",busco:"Alguien que aguante mis mensajes de voz",gustos:["Fut","Reguetón viejito","Series de policías"],cap:"3",capTxt:"Llega en el Cap. 3 y le da like a Nando en Joinder."},
+ {id:"pepe",n:"Pepe",c:"#C0272D",d:"en tu calle",bio:"No soy de muchas palabras. Pero las que digo, van en serio.",busco:"Plática a deshoras",gustos:["Rock en español","Caminar sin rumbo"],cap:"1",capTxt:"Sale desde el Cap. 1. En el Cap. 3 te escribe por Joinder: «¿Estás despierto?»"},
+ {id:"rodrigo",n:"Rodrigo",c:"#7A1F3D",d:"en la mesa de enfrente",bio:"Si buscas drama, aquí no es. (Sí es.)",busco:"Que me sigan el chisme",gustos:["Pop","Realities","Café negro"],cap:"1",capTxt:"Sale desde el Cap. 1. En el Cap. 11, lo que pasa con él lleva a Nando de vuelta a Joinder."},
+ {id:"adrian",n:"Adrián",c:"#8FA98F",d:"en la cancha",bio:"Voy a mi ritmo. Si eso no te espanta, platícame.",busco:"Alguien que no me hable antes del café",gustos:["Videojuegos","Música triste","Tardes sin prisa"],cap:"1",capTxt:"Sale en todos los capítulos de Azul."},
+ {id:"beto",n:"Beto",c:"#FF2E93",d:"en la Sede",bio:"El que te arma la fiesta. Y el outfit.",busco:"Pareja de baile para la próxima fiesta",gustos:["Pop","Moda","Karaoke"],cap:"1",capTxt:"Sale desde el Cap. 1. En el Cap. 3 le abre Joinder a Nando."},
+ {id:"pako",n:"Pako",age:20,c:"#F2A93B",d:"en algún lugar del mundo",bio:"Vivo lejos, pero contesto rápido. Y sí, coqueteo en tres idiomas.",busco:"Alguien que no se aburra de las videollamadas",gustos:["Viajar","Audios de 5 minutos","Fiestas en casa"],cap:"2",capTxt:"Llama desde el Cap. 2 y llega en persona a la fiesta del Cap. 8.",noFoto:1},
+ {id:"dorian",n:"Dorian",c:"#C9CEDA",d:"en 5°",bio:"Dibujo cosas. A veces a ti.",busco:"Alguien que pose sin quejarse",gustos:["Dibujo","Cómics","Lo-fi"],cap:"9",capTxt:"Aparece en el Cap. 9 y se presenta en el Cap. 15."},
+ {id:"emiliano",n:"Emiliano",c:"#8C9BB5",d:"a 1.2 km",bio:"Estudiando para el examen de admisión. Distráeme poquito.",busco:"Compañero de estudio (y de tacos)",gustos:["Tacos al pastor","Podcasts"],cap:null,extra:1},
+ {id:"santiago",n:"Santiago",c:"#C99A66",d:"a 2.4 km",bio:"Tengo un perro que es más interesante que yo.",busco:"Alguien a quien le caiga bien mi perro",gustos:["Perros","Bici","Cumbia"],cap:null,extra:1},
+ {id:"mateo",n:"Mateo",c:"#D9775A",d:"a 3 km",bio:"Hago el mejor café de la colonia (según mi abuela).",busco:"Quien me diga si de verdad es el mejor",gustos:["Café","Vinilos"],cap:null,extra:1},
+ {id:"poeta",n:"P.",age:18,c:"#6B7194",d:"en una pared de la prepa",bio:"Te escribo en la pared. Algún día sabrás quién soy.",busco:"Que leas lo que te escribo",gustos:["Poesía","Plumones","Secretos"],cap:"4",capTxt:"Sus versos firmados «P.» aparecen desde el Cap. 4. ¿Quién será?",noFoto:1,anon:1},
+ {id:"timido",n:"Tímido",age:18,c:"#7D7F99",d:"más cerca de lo que crees",bio:"Te mando foto si me caes bien.",busco:"Que me hables tú primero",gustos:["Series","Memes"],cap:null,extra:1,noFoto:1,anon:1},
+];
+const by=Object.fromEntries(P.map(p=>[p.id,p]));
+const CHATS=[
+ {id:"pepe",t:"Cap. 3",m:[["when","Cap. 3 · Azul"],["them","¿Estás despierto?"]]},
+ {id:"joaquin",t:"Cap. 3",m:[["when","Cap. 3 · Azul"],["them","Te di like. Nomás para que sepas."],["them","¿Vas al fut el sábado?"],["when","Cap. 4 · Azul"],["them","¿Un café saliendo de la escuela?"]]},
+ {id:"beto",t:"Cap. 3",m:[["when","Cap. 3 · Azul"],["them","Ya te la abrí. De nada."],["me","Beto, ¿qué es esto?"],["them","Tu futuro. Ahora escoge buen outfit para tu foto."]]}
+];
+let S={tab:"explorar",matches:[],pick:null};
+try{const s=JSON.parse(localStorage.getItem("joinder1")||"null");if(s&&Array.isArray(s.matches))S.matches=s.matches.filter(id=>by[id])}catch(e){}
+const save=()=>{try{localStorage.setItem("joinder1",JSON.stringify({matches:S.matches}))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=document.getElementById("app"),main=document.getElementById("main");
+
+function ph(p){ // retrato de Muse; si no hay, marcador con inicial
+ if(by[p.id]&&!by[p.id].noFoto) return `<img class="ph" src="fotos/${p.id}.jpg" alt="" loading="lazy" style="object-fit:cover">`;
+ return `<svg class="ph" viewBox="0 0 108 135" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <rect width="108" height="135" fill="${p.c}"/>
+ <rect width="108" height="135" fill="#1E2347" opacity="${p.anon?.5:.28}"/>
+ <circle cx="54" cy="52" r="21" fill="#fff" opacity=".22"/>
+ <path d="M14 135c3-27 20-40 40-40s37 13 40 40z" fill="#fff" opacity=".22"/>
+ <text x="54" y="61" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="26" fill="#fff">${p.anon?"?":esc(p.n[0])}</text>
+ </svg>`;
+}
+const isM=id=>S.matches.includes(id);
+const heart=on=>`<svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 21s-8-4.7-8-11A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3c0 6.3-8 11-8 11z" fill="${on?"#FF3B5C":"none"}" stroke="#FF3B5C" stroke-width="2.4"/></svg>`;
+const capLine=p=>p.cap?`Sale en Azul · Cap. ${p.cap}`:"Sale en la Temporada Azul";
+
+function render(){
+ document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.t===S.tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ const mb=document.getElementById("mbadge");mb.hidden=!S.matches.length;mb.textContent=S.matches.length;
+ main.scrollTop=0;
+ if(S.tab==="explorar"){
+  main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18, todos de la serie (casi).</p>
+  <div class="grid">${P.map(p=>`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap"><b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>`;
+ }else if(S.tab==="matches"){
+  const L=S.matches.map(id=>by[id]);
+  main.innerHTML=`<h1>Matches</h1><p class="sub">${L.length?`Llevas ${L.length} ${L.length===1?"match":"matches"}.`:"Todavía nada. Ve a Explorar y dale Match a alguien."}</p>
+  ${L.length?`<div class="list">${L.map(p=>`<button class="li" data-open="${p.id}"><span class="av" style="--c:${p.c}">${ph(p)}</span><span><b>${esc(p.n)}</b><small>${esc(capLine(p))}</small></span></button>`).join("")}</div>
+  <div style="margin-top:18px"><button class="btn rb" data-go="story">Descubrir tu match en Joinder</button></div>`:`<div class="empty">Tus matches aparecen aquí.</div><div style="margin-top:14px"><button class="btn ghost" data-go="explorar">Ir a Explorar</button></div>`}`;
+ }else if(S.tab==="mensajes"){
+  main.innerHTML=`<h1>Mensajes</h1><p class="sub">Los chats que salen en la serie.</p>
+  <div class="list">${CHATS.map(c=>{const p=by[c.id],last=c.m[c.m.length-1][1];return `<button class="li" data-chat="${c.id}"><span class="av" style="--c:${p.c}">${ph(p)}</span><span><b>${esc(p.n)}</b><small>${esc(last)}</small></span><span class="t">${esc(c.t)}</span></button>`}).join("")}</div>`;
+ }else if(S.tab==="perfil"){
+  if(!S.pick)S.pick=pickOne();
+  const p=by[S.pick];
+  main.innerHTML=`<div class="me"><span class="av" style="--c:#1F4FD1">${ph({id:"nando",n:"N",c:"#1F4FD1"})}</span><div><h1 style="font-size:28px;margin:0">Nando <span style="color:var(--mute);font-size:20px">18</span></h1><p class="sub" style="margin:2px 0 0">406 de la prepa · aquí mero</p><p style="margin:6px 0 0;font-weight:700">«Esta app me la instaló Beto. Que conste.»</p></div></div><p class="note" style="text-align:left;margin:-6px 0 16px">Estás viendo Joinder desde el celular de Nando. Esta página no guarda tus datos: ni nombre, ni correo, ni ubicación.</p>
+  <div class="story" style="--c:${p.c}">
+   <div class="lg"><svg width="26" height="26" viewBox="0 0 512 512"><use href="#logo"/></svg>Joinder</div>
+   <div class="q">Tu match en Joinder es…</div>
+   <div class="fr">${ph(p)}</div>
+   <div class="nm">${esc(p.n)}</div>
+   <div class="d">${p.age||18} · ${esc(p.d)}</div>
+   <div class="bb">«${esc(p.bio)}»</div>
+   <div class="foot">${esc(capLine(p))}<br>Al final del arcoíris · Temporada Azul</div>
+   <div class="bar"></div>
+  </div>
+  <button class="btn rb" data-go="again">Otra vez</button>
+  <p class="note">Toma captura de pantalla de la tarjeta y súbela a tus historias.${S.matches.length?" Sale de entre tus matches.":" Dale Match a alguien y saldrá de entre ellos."}</p>`;
+ }
+}
+function pickOne(){const pool=S.matches.length?S.matches:P.map(p=>p.id);const opts=pool.filter(id=>id!==S.pick);const L=opts.length?opts:pool;return L[Math.floor(Math.random()*L.length)]}
+
+function openProfile(id){
+ const p=by[id];closeSheet();
+ const el=document.createElement("div");el.className="sheet";el.id="sheet";el.style.setProperty("--c",p.c);
+ el.innerHTML=`<div class="top"><button class="round" data-close aria-label="Regresar">‹</button></div>
+ <div class="photo">${ph(p)}</div>
+ <div class="pbody">
+  <div class="pname"><h2>${esc(p.n)}</h2><span>${p.age||18}</span></div>
+  <div class="dist"><span class="swatch"></span>${esc(p.d)}</div>
+  <p class="bio">${esc(p.bio)}</p>
+  <dl style="margin:0"><div class="row"><dt>Busco</dt><dd>${esc(p.busco)}</dd></div>
+  <div class="row"><dt>Gustos</dt><dd class="chips">${p.gustos.map(g=>`<span class="chip">${esc(g)}</span>`).join("")}</dd></div></dl>
+  <div style="margin-top:16px">${isM(id)?`<button class="btn ghost" data-unmatch="${id}">Ya hicieron match · quitar</button>`:`<button class="btn rb" data-match="${id}">${heart(0).replace('fill="none" stroke="#FF3B5C"','fill="#141633" stroke="#141633"')} Match</button>`}</div>
+ </div>`;
+ app.appendChild(el);el.querySelector("[data-close]").focus();
+}
+function openChat(id){
+ const c=CHATS.find(x=>x.id===id),p=by[id];closeSheet();
+ const el=document.createElement("div");el.className="sheet";el.id="sheet";
+ el.innerHTML=`<div class="chathead"><button class="round" data-close aria-label="Regresar">‹</button><span class="av" style="--c:${p.c}">${ph(p)}</span><div><b style="font-size:17px;font-weight:900">${esc(p.n)}</b><div style="font-size:13px;color:var(--mute);font-weight:700">${esc(p.d)}</div></div></div>
+ <div class="chat">${c.m.map(([k,t])=>k==="when"?`<div class="when">${esc(t)}</div>`:`<div class="msg ${k}">${esc(t)}</div>`).join("")}</div>
+ <div class="chatbar">Estos chats son de la serie. Aquí no se pueden mandar mensajes.</div>`;
+ app.appendChild(el);
+}
+function closeSheet(){document.getElementById("sheet")?.remove()}
+function showMatch(id){
+ const p=by[id];
+ const el=document.createElement("div");el.className="modal";el.id="modal";
+ el.innerHTML=`<div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="pair"><div style="--c:#1F4FD1">${ph({id:"nando",n:"N",c:"#1F4FD1"})}</div><div style="--c:${p.c}">${ph(p)}</div></div>
+  <h3 id="mt">¡Hiciste match con ${esc(p.n)}!</h3>
+  <div class="ep" style="text-align:left"><span class="n">${p.cap?"Cap.<br>"+esc(p.cap):"Azul"}</span><div><b>${esc(capLine(p))}</b><p>${esc(p.capTxt||(p.extra?"No sale en la serie: es de por aquí cerca.":"Búscalo en la Temporada Azul."))}</p><p>Estreno: 10 de enero.</p></div></div>
+  <button class="btn rb" data-mclose="matches">Ver mis matches</button>
+  <button class="btn ghost" data-mclose="explorar">Seguir explorando</button>
+ </div>`;
+ app.appendChild(el);el.querySelector(".btn").focus();
+}
+app.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ const d=t.dataset;
+ if(d.t){closeSheet();S.tab=d.t;render()}
+ else if(d.open)openProfile(d.open);
+ else if(d.chat)openChat(d.chat);
+ else if("close" in d)closeSheet();
+ else if(d.match){if(!isM(d.match))S.matches.push(d.match);save();S.pick=d.match;openProfile(d.match);render();showMatch(d.match)}
+ else if(d.unmatch){S.matches=S.matches.filter(x=>x!==d.unmatch);save();if(S.pick===d.unmatch)S.pick=null;openProfile(d.unmatch);render()}
+ else if(d.mclose){document.getElementById("modal")?.remove();closeSheet();S.tab=d.mclose;render()}
+ else if(d.go==="story"){S.tab="perfil";S.pick=pickOne();render()}
+ else if(d.go==="again"){S.pick=pickOne();render()}
+ else if(d.go){S.tab=d.go;render()}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=document.getElementById("modal");if(m){m.remove();closeSheet();render()}else closeSheet()}});
+render();
+}
+</script>
+
+</body>
+</html>
