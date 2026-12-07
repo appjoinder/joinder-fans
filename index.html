@@ -101,7 +101,9 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .story{width:100%;max-width:330px;margin:0 auto 16px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;position:relative;background:radial-gradient(120% 70% at 50% 0%,#323970,#1E2347 60%,#141838);display:flex;flex-direction:column;align-items:center;padding:7% 8% 6%;text-align:center;box-shadow:0 0 0 1px var(--line)}
 .story .lg{font-family:Poppins,Nunito,sans-serif;display:flex;align-items:center;gap:7px;font-weight:900;font-size:18px}
 .story .q{margin:6% 0 4%;font-size:clamp(20px,6.4vw,25px);font-weight:900;line-height:1.1;letter-spacing:-.02em}
-.story .fr{width:74%;aspect-ratio:4/5;border-radius:20px;overflow:hidden;position:relative;border:6px solid var(--c);box-shadow:0 0 0 3px #1E2347,0 0 0 6px rgba(255,255,255,.5)}
+.story .frw{position:relative;width:74%}
+.story .mine{position:absolute;left:-12%;bottom:-8%;width:36%;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:4px solid var(--c);box-shadow:0 0 0 3px #1E2347;transform:rotate(-6deg)}
+.story .fr{width:100%;aspect-ratio:4/5;border-radius:20px;overflow:hidden;position:relative;border:6px solid var(--c);box-shadow:0 0 0 3px #1E2347,0 0 0 6px rgba(255,255,255,.5)}
 .story .nm{font-size:clamp(28px,9vw,36px);font-weight:900;letter-spacing:-.02em;line-height:1;margin-top:6%}
 .story .d{font-weight:800;color:var(--mute);font-size:14px;margin-top:4px}
 .story .bb{font-weight:700;font-size:14px;margin-top:4%;line-height:1.3}
@@ -120,6 +122,11 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .onbf label,.onbf .lab{font-weight:800;font-size:14px;color:var(--mute);margin:14px 0 6px}
 .onbf input:not([type=checkbox]){font:700 16px Nunito,sans-serif;color:#fff;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
 .onbf input:focus{outline:none;border-color:#fff}
+.phrow{display:flex;gap:14px;align-items:center}
+.av.pv{width:72px;height:90px}
+.filebtn{display:inline-block;cursor:pointer;padding:8px 14px}
+.filebtn input{position:absolute;width:1px;height:1px;opacity:0}
+.onbf .chip{border:0;color:#fff;font-family:inherit}
 .cols{display:flex;flex-wrap:wrap;gap:10px}
 .col{width:40px;height:40px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}
 .col[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
@@ -230,13 +237,14 @@ let S={tab:"explorar",matches:[],pick:null,me:null};
 try{const m=JSON.parse(localStorage.getItem("joinder_me")||"null");if(m&&m.n)S.me=m}catch(e){}
 const saveMe=()=>{try{localStorage.setItem("joinder_me",JSON.stringify(S.me))}catch(e){}};
 const COLS=["#FF2E93","#FF8A1F","#FFC81E","#2BCB6E","#1EA2FF","#8B5CFF","#85CED1","#E9EAF5"];
-const meP=()=>({id:"me",n:(S.me&&S.me.n)||"Tú",c:(S.me&&S.me.c)||"#3A4280"});
+const meP=()=>({id:"me",n:(S.me&&S.me.n)||"Tú",c:(S.me&&S.me.c)||"#3A4280",photo:S.me&&S.me.photo});
 try{const s=JSON.parse(localStorage.getItem("joinder1")||"null");if(s&&Array.isArray(s.matches))S.matches=s.matches.filter(id=>by[id])}catch(e){}
 const save=()=>{try{localStorage.setItem("joinder1",JSON.stringify({matches:S.matches}))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const app=document.getElementById("app"),main=document.getElementById("main");
 
 function ph(p){ // retrato de Muse; si no hay, marcador con inicial
+ if(p.photo&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.photo)) return `<img class="ph" src="${p.photo}" alt="" style="object-fit:cover">`;
  if(by[p.id]&&!by[p.id].noFoto) return `<img class="ph" src="fotos/${p.id}.jpg" alt="" loading="lazy" style="object-fit:cover">`;
  return `<svg class="ph" viewBox="0 0 108 135" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
  <rect width="108" height="135" fill="${p.c}"/>
@@ -271,11 +279,11 @@ function render(){
  }else if(S.tab==="perfil"){
   if(!S.pick)S.pick=pickOne();
   const p=by[S.pick];
-  main.innerHTML=`<div class="me"><span class="av" style="--c:${meP().c}">${ph(meP())}</span><div><h1 style="font-size:28px;margin:0">${esc(meP().n)}</h1><p style="margin:4px 0 8px;font-weight:700">${S.me&&S.me.f?"«"+esc(S.me.f)+"»":"Sin frase todavía"}</p><button class="chip" data-go="edit" style="padding:8px 14px">Editar mi perfil</button></div></div><p class="note" style="text-align:left;margin:-6px 0 16px">Tu perfil solo se guarda en este celular. Joinder no pide correo, foto ni ubicación.</p>
+  main.innerHTML=`<div class="me"><span class="av" style="--c:${meP().c}">${ph(meP())}</span><div><h1 style="font-size:28px;margin:0">${esc(meP().n)}</h1><p style="margin:4px 0 8px;font-weight:700">${S.me&&S.me.f?"«"+esc(S.me.f)+"»":"Sin frase todavía"}</p><button class="chip" data-go="edit" style="padding:8px 14px">Editar mi perfil</button></div></div><p class="note" style="text-align:left;margin:-6px 0 16px">Tu perfil y tu foto solo se guardan en este celular. A Joinder no le llega nada.</p>
   <div class="story" style="--c:${p.c}">
    <div class="lg"><svg width="26" height="26" viewBox="0 0 512 512"><use href="#logo"/></svg>Joinder</div>
    <div class="q">Tu match en Joinder es…</div>
-   <div class="fr">${ph(p)}</div>
+   <div class="frw"><div class="fr">${ph(p)}</div><div class="mine" style="--c:${meP().c}">${ph(meP())}</div></div>
    <div class="nm">${esc(p.n)}</div>
    <div class="d">${p.age||18} · ${esc(p.d)}</div>
    <div class="bb">«${esc(p.bio)}»</div>
@@ -319,21 +327,27 @@ function onboard(){
   <svg width="84" height="84" viewBox="0 0 512 512" aria-hidden="true"><use href="#logo"/></svg>
   <h2>Joinder</h2><p class="sub" style="text-align:center">La app del multiverso de «Al final del arcoíris».</p>
   <label for="onb-n">Tu apodo</label><input id="onb-n" maxlength="20" placeholder="Ej. ElDelCafé" value="${esc(m.n)}" autocomplete="off">
+  <span class="lab">Tu foto (opcional)</span>
+  <div class="phrow"><span class="av pv" id="onb-pv"></span><div><label class="chip filebtn">Elegir foto<input type="file" accept="image/*" id="onb-ph"></label> <button type="button" class="chip" id="onb-rm">Quitar</button><p class="note" style="text-align:left;margin:6px 0 0">Tu foto se queda solo en este celular. No se sube a ningún lado.</p></div></div>
   <span class="lab">Tu color</span><div class="cols">${COLS.map(c=>`<button type="button" class="col" data-col="${c}" style="--c:${c}" aria-label="Color ${c}" aria-pressed="${c===m.c}"></button>`).join("")}</div>
   <label for="onb-f">Algo de ti (opcional)</label><input id="onb-f" maxlength="60" placeholder="Ej. Lloro con todas las series" value="${esc(m.f||"")}" autocomplete="off">
   <label class="chk"><input type="checkbox" id="onb-18" ${S.me?"checked":""}> Tengo 18 años o más</label>
   <p class="err" id="onb-e" hidden></p>
   <button class="btn rb" type="submit">${S.me?"Guardar":"Entrar a Joinder"}</button>
-  <p class="note">Nada de esto sale de tu celular: no pedimos correo, foto ni ubicación.</p>
+  <p class="note">Nada de esto sale de tu celular: no pedimos correo ni ubicación, y tu foto no se sube.</p>
  </form>`;
- el.dataset.c=m.c;
- app.appendChild(el);
- el.addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b)return;el.dataset.c=b.dataset.col;el.querySelectorAll(".col").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+ el.dataset.c=m.c;let photo=m.photo||"";
+ const pv=()=>{const v=el.querySelector("#onb-pv");v.style.setProperty("--c",el.dataset.c);v.innerHTML=ph({id:"me",n:el.querySelector("#onb-n").value||"?",c:el.dataset.c,photo})};
+ app.appendChild(el);pv();
+ el.querySelector("#onb-n").addEventListener("input",pv);
+ el.querySelector("#onb-rm").addEventListener("click",()=>{photo="";pv()});
+ el.querySelector("#onb-ph").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=600,H=750,c=document.createElement("canvas");c.width=W;c.height=H;const k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;c.getContext("2d").drawImage(im,(W-w)/2,(H-h)/2,w,h);photo=c.toDataURL("image/jpeg",.82);pv()};im.src=r.result};r.readAsDataURL(f)});
+ el.addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b)return;el.dataset.c=b.dataset.col;el.querySelectorAll(".col").forEach(x=>x.setAttribute("aria-pressed",x===b));pv()});
  el.querySelector("form").addEventListener("submit",e=>{e.preventDefault();
   const n=el.querySelector("#onb-n").value.trim(),f=el.querySelector("#onb-f").value.trim(),ok=el.querySelector("#onb-18").checked,er=el.querySelector("#onb-e");
   if(!n){er.textContent="Ponte un apodo, aunque sea inventado.";er.hidden=false;return}
   if(!ok){er.textContent="Joinder es solo para mayores de 18.";er.hidden=false;return}
-  S.me={n,c:el.dataset.c,f};saveMe();el.remove();render()});
+  S.me={n,c:el.dataset.c,f,photo};saveMe();el.remove();render()});
 }
 function closeSheet(){document.getElementById("sheet")?.remove()}
 function showMatch(id){
