@@ -1,6 +1,6 @@
 // Contador anónimo de matches de Joinder.
 // No guarda nada de quien da match: solo suma +1 al personaje.
-const IDS = new Set(["nando","joaquin","pepe","rodrigo","adrian","beto","pako","dorian","kevin","danny","emiliano","santiago","mateo","poeta","timido","rafa","tono","memo","luis","ivan","lola","mane","sebastian","elias","jano","leo","santi","max","neto","ray","fede","lalo","laj","hotie","wendy","anselmo","eusebio","rodo"]);
+const IDS = new Set(["nando","joaquin","pepe","rodrigo","adrian","beto","pako","dorian","kevin","danny","emiliano","santiago","mateo","poeta","timido","rafa","tono","memo","luis","ivan","lola","ana","karla","mane","sebastian","elias","jano","leo","santi","max","neto","ray","fede","lalo","laj","hotie","wendy","anselmo","eusebio","rodo"]);
 
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;

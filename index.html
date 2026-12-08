@@ -285,6 +285,8 @@ const P=[
  {id:"pako",n:"Pako",age:20,c:"#F2A93B",d:"en algún lugar del mundo",bio:"Vivo lejos, pero contesto rápido. Y sí, coqueteo en tres idiomas.",busco:"Alguien que no se aburra de las videollamadas",gustos:["Viajar","Audios de 5 minutos","Fiestas en casa"],cap:"2",capTxt:"Llama desde el Cap. 2 y llega en persona a la fiesta del Cap. 8."},
  {id:"dorian",n:"Dorian",c:"#C9CEDA",d:"en 5°",bio:"Dibujo cosas. A veces a ti.",busco:"Alguien que pose sin quejarse",gustos:["Dibujo","Cómics","Lo-fi"],cap:"9",capTxt:"Aparece en el Cap. 9 y se presenta en el Cap. 15."},
  {id:"kevin",n:"Kevin",age:19,c:"#1FB5A8",d:"en Canadá",bio:"Novio de Ana. Vivo en Canadá, por eso nadie me ha visto.",busco:"Que alguien me crea que existo",gustos:["Hockey","Miel de maple","Backstreet Boys"],cap:"3",capTxt:"Ana habla de él desde el Cap. 3. ¿De verdad existe? Ve la serie."},
+ {id:"ana",fem:1,n:"Ana",age:18,c:"#A066C8",d:"en el depa de enfrente",bio:"Tengo novio. Vive en Canadá. Sí existe. (Pregúntale a Kevin.)",busco:"Amigas para el chisme y alguien que me crea",gustos:["Backstreet Boys","Inventar historias","Pijamadas"],cap:"1",capTxt:"Es de los 7 principales de Azul. Sale en todos los capítulos."},
+ {id:"karla",fem:1,n:"Karla",age:18,c:"#F06A4F",d:"del otro lado del vidrio",bio:"Pregúntame lo que quieras. Igual no te contesto.",busco:"Alguien que no me apure",gustos:["Post-its","Días de lluvia","Pop en inglés"],cap:"1",capTxt:"Es de los 7 principales de Azul. Sale en todos los capítulos."},
  {id:"danny",n:"Danny",age:18,c:"#3FA34D",d:"muy cerca del Verde",bio:"Todavía no me conoces. Pero ya casi.",busco:"Que me esperes tantito",gustos:["Sorpresas","El color verde"],cap:null,soon:1,capTxt:"Todavía no sale en Azul. Llega en la Temporada Verde."},
  {id:"emiliano",n:"Emiliano",c:"#8C9BB5",d:"a 1.2 km",bio:"Estudiando para el examen de admisión. Distráeme poquito.",busco:"Compañero de estudio (y de tacos)",gustos:["Tacos al pastor","Podcasts"],cap:null,extra:1},
  {id:"santiago",n:"Santiago",c:"#C99A66",d:"a 2.4 km",bio:"Tengo un perro que es más interesante que yo.",busco:"Alguien a quien le caiga bien mi perro",gustos:["Perros","Bici","Cumbia"],cap:null,extra:1},
@@ -318,6 +320,12 @@ const by=Object.fromEntries(P.map(p=>[p.id,p]));
 // ---------- Códigos por capítulo (se guardan solo en este celular)
 let UNL=[];try{UNL=JSON.parse(localStorage.getItem("joinder_codes")||"[]")||[]}catch(e){}
 const unl=c=>UNL.includes(c);
+// Campaña de presentación: cada personaje llega a Joinder el día de su video
+const ARR={nando:"2027-01-10",beto:"2027-01-13",ana:"2027-01-17",kevin:"2027-01-17",rodrigo:"2027-01-20",karla:"2027-01-24",adrian:"2027-01-27",pako:"2027-01-31",joaquin:"2027-02-03",pepe:"2027-02-07"};
+const atD=d=>new Date(d+"T00:00:00-06:00");
+const here=id=>unl("JOINDERPRUEBA")||!ARR[id]||new Date()>=atD(ARR[id]);
+const fmtD=d=>["dom","lun","mar","mié","jue","vie","sáb"][new Date(d+"T12:00:00-06:00").getUTCDay()]+" "+(+d.slice(8))+" "+["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][+d.slice(5,7)-1];
+const nextArr=()=>Object.entries(ARR).filter(([id])=>!here(id)).sort((a,b)=>a[1]<b[1]?-1:1)[0];
 const LOLA={id:"lola",noFoto:1,n:"Lola",age:"3 (de perro)",c:"#C68B59",d:"jalando a Joaquín",bio:"Me le aviento a quien me cae bien. Si te ladro, es cariño.",busco:"Alguien que me rasque atrás de la oreja",gustos:["Pelotas","Ladrarle a todo el fraccionamiento","Joaquín"],cap:"2",capTxt:"La perrita de Joaquín. Llega con el camión de mudanzas en el Cap. 2."};
 function lolaSync(){if(unl("FANTASMA"))LOLA.bio="Este fin fui fantasma. Nadie se dio cuenta. (Todos se dieron cuenta.)";if(unl("LOLA")&&!by.lola){P.push(LOLA);by.lola=LOLA}}
 lolaSync();
@@ -354,7 +362,8 @@ function ph(p){ // retrato de Muse; si no hay, marcador con inicial
 const isM=id=>S.matches.includes(id);
 // Cuenta regresiva al estreno de Azul (domingo 14 de febrero de 2027)
 function cdHtml(){if(isVday())return `<div class="cd" style="background:linear-gradient(90deg,#7A1F3D,#C0272D)"><span style="font-size:22px">💘</span><span><b style="font-size:16px">¡Hoy se estrena Azul! Feliz San Valentín 💘</b><br>Hoy tu tarjeta sale especial. Ve a Mi perfil.</span></div>`;const t=new Date(),d0=new Date(t.getFullYear(),t.getMonth(),t.getDate()),d=Math.round((new Date(2027,1,14)-d0)/864e5);
- if(d>1)return `<div class="cd"><span style="font-size:22px">🎬</span><span>Faltan <b>${d}</b> días · Azul se estrena el 14 de febrero 💘</span></div>`;
+ const na=nextArr(),nx=na?`<br><small style="color:var(--mute)">Próximo en llegar a Joinder: <b style="font-size:14px;color:#fff">???</b> · ${fmtD(na[1])}</small>`:"";
+ if(d>1)return `<div class="cd"><span style="font-size:22px">🎬</span><span>Faltan <b>${d}</b> días · Azul se estrena el 14 de febrero 💘${nx}</span></div>`;
  if(d===1)return `<div class="cd"><span style="font-size:22px">🎬</span><span><b>¡Mañana!</b> Azul se estrena el 14 de febrero 💘</span></div>`;
  if(d===0)return `<div class="cd"><span style="font-size:22px">🎬</span><span><b>¡Hoy se estrena Azul!</b></span></div>`;
  return `<div class="cd"><span style="font-size:22px">📺</span><span>Capítulos nuevos de Azul <b style="font-size:15px">miércoles y domingos</b></span></div>`}
@@ -380,7 +389,7 @@ function render(){
   ${cdHtml()}${topHtml()}
   <div class="feat"><button data-go="quiz"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button><button data-go="menu"><span class="e">☕</span><b>Café gratis en la Sede</b><small>Pide en línea · te atiende Jano</small></button><button class="wide" data-go="codes"><span class="e">🔑</span><span><b>¿Ya viste el capítulo? Mete el código</b><small>${EPS.filter(e=>unl(e[0])).length} de 15 insignias de Azul</small></span></button><button class="wide" data-go="villa"><span class="e">🌷</span><span><b>Planta una flor en la Villa Arcoíris</b><small>El jardín donde empezó todo</small></span></button></div>
   <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
-  <div class="grid">${P.filter(keep).map(p=>`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
+  <div class="grid">${P.filter(keep).map(p=>!here(p.id)?`<button class="tile" style="--c:#3A4280" data-soon="${p.id}" aria-label="Personaje misterioso"><svg class="ph" viewBox="0 0 108 135" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="108" height="135" fill="#272D5A"/><circle cx="54" cy="52" r="20" fill="#3A4280"/><path d="M20 135c0-24 15-40 34-40s34 16 34 40z" fill="#3A4280"/><text x="54" y="60" text-anchor="middle" font-size="22" font-weight="900" fill="#B9BEDF" font-family="Nunito">?</text></svg><span class="cap"><b>???</b><small>Llega el ${fmtD(ARR[p.id])}</small></span></button>`:`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
   <p class="note" style="margin-top:22px">Joinder es parte de la serie «Al final del arcoíris». Todos los perfiles son personajes de ficción, mayores de 18. No es una app de citas real: no te pide datos y lo tuyo se queda en tu celular. Solo contamos cuántos matches tiene cada personaje, sin saber quién los da.</p>`;
  }else if(S.tab==="matches"){
   const L=S.matches.map(id=>by[id]);
@@ -394,7 +403,7 @@ function render(){
   <div class="list">${tk}${CHATS.filter(c=>c.mine).map(li).join("")}</div>
   ${tk?"":`<p class="note" style="text-align:left;margin-top:10px">Haz match con Pepe, Joaquín, Beto, Rodrigo, Pako, Kevin o La J y te van a escribir.</p>`}
   <p class="sub" style="margin-top:20px">Se filtraron del celular de Nando</p>
-  <div class="list">${CHATS.filter(c=>!c.mine&&(!c.code||unl(c.code))).map(li).join("")}</div>`;
+  <div class="list">${CHATS.filter(c=>!c.mine&&(!c.code||unl(c.code))&&here(c.id)).map(li).join("")}</div>`;
  }else if(S.tab==="perfil"){
   if(!S.pick)S.pick=pickOne();
   const p=by[S.pick];
@@ -415,7 +424,7 @@ function render(){
   <p class="note">Guárdala y súbela a tus historias.${S.matches.length?" Sale de entre tus matches.":" Dale Match a alguien y saldrá de entre ellos."}</p>`;
  }
 }
-function pickOne(){const pool=S.matches.length?S.matches:P.map(p=>p.id);const opts=pool.filter(id=>id!==S.pick);const L=opts.length?opts:pool;return L[Math.floor(Math.random()*L.length)]}
+function pickOne(){const pool=S.matches.length?S.matches:P.filter(p=>here(p.id)).map(p=>p.id);const opts=pool.filter(id=>id!==S.pick);const L=opts.length?opts:pool;return L[Math.floor(Math.random()*L.length)]}
 
 function openProfile(id){
  const p=by[id];closeSheet();
@@ -538,7 +547,7 @@ function drawQuiz(){
  if(QS.i<QZ.length){const [q,ops]=QZ[QS.i];
   el.innerHTML=`${head}<div class="qz"><small style="color:var(--mute);font-weight:800">Pregunta ${QS.i+1} de ${QZ.length}</small><div class="pg"><i style="width:${QS.i/QZ.length*100}%"></i></div><h2>${esc(q)}</h2>${ops.map((o,k)=>`<button class="opt" data-qa="${k}">${esc(o[0])}</button>`).join("")}</div>`;
  }else{
-  const best=Math.max(...Object.values(QS.sc)),top=Object.keys(QS.sc).filter(k=>QS.sc[k]===best),id=QS.res||(QS.res=top[Math.floor(Math.random()*top.length)]),p=by[id];
+  const ks=Object.keys(QS.sc).filter(here),best=Math.max(0,...ks.map(k=>QS.sc[k])),top0=ks.filter(k=>QS.sc[k]===best),top=top0.length?top0:P.filter(p=>here(p.id)&&!p.anon&&!p.soon&&!p.extra).map(p=>p.id),id=QS.res||(QS.res=top[Math.floor(Math.random()*top.length)]),p=by[id];
   el.style.setProperty("--c",p.c);
   el.innerHTML=`${head}<div class="qz qres"><small style="color:var(--mute);font-weight:800">Según el quiz, tu match en Joinder es…</small><div class="photo">${ph(p)}</div><h2 style="font-size:34px;margin:0">${esc(p.n)}</h2><p style="font-weight:800;margin:8px 0 4px">${esc(QWHY[id]||p.bio)}</p><p class="note" style="margin-bottom:16px">${esc(capLine(p))}</p>
   ${isM(id)?"":`<button class="btn rb" data-match="${id}">Hacer match con ${esc(p.n)}</button>`}<button class="btn ${isM(id)?"rb":"ghost"}" data-go="qsave">Guardar tarjeta</button><button class="btn ghost" data-go="quiz">Hacer el quiz otra vez</button></div>`;
@@ -552,7 +561,7 @@ let LK={n:0,t:null};
 function likeLater(){clearTimeout(LK.t);if(LK.n>=3)return;LK.t=setTimeout(likeNow,LK.n?45000:20000)}
 function likeNow(){
  if(S.tab!=="explorar"||document.getElementById("sheet")||document.getElementById("modal")||document.getElementById("onb")){likeLater();return}
- const pool=P.filter(p=>!isM(p.id)&&!p.anon&&!p.soon);if(!pool.length)return;const p=pool[Math.floor(Math.random()*pool.length)];
+ const pool=P.filter(p=>!isM(p.id)&&!p.anon&&!p.soon&&here(p.id));if(!pool.length)return;const p=pool[Math.floor(Math.random()*pool.length)];
  document.getElementById("toast")?.remove();const el=document.createElement("button");el.className="toast";el.id="toast";el.style.setProperty("--c",p.c);el.dataset.open=p.id;
  el.innerHTML=`<span class="av" style="--c:${p.c}">${ph(p)}</span><span><b>${esc(p.n)} te dio like 💘</b><small>«${esc(p.bio)}»</small></span>`;
  app.appendChild(el);LK.n++;setTimeout(()=>el.remove(),7000);likeLater();
@@ -668,6 +677,8 @@ function drawMenu(){
 }
 function mOrder(){ORD.num=String(100+Math.floor(Math.random()*900));ORD.st=1;LAST={d:ORD.d,size:ORD.size,milk:ORD.milk,extra:ORD.extra,pan:ORD.pan};try{localStorage.setItem("joinder_order",JSON.stringify(LAST))}catch(e){}drawMenu();
  const tick=()=>{if(!document.getElementById("sheet")?.dataset.menu||ORD.st>4)return;ORD.st++;drawMenu();if(ORD.st<=4)setTimeout(tick,1100)};setTimeout(tick,1100)}
+function openSoon(id){closeSheet();const el=document.createElement("div");el.className="sheet";el.id="sheet";
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz" style="text-align:center"><div style="font-size:90px;line-height:1;margin-top:30px">🔒</div><h2 style="margin:16px 0 8px">Alguien nuevo llega a Joinder</h2><p style="font-size:20px;font-weight:900;margin:0">${fmtD(ARR[id])}</p><p style="color:var(--mute);font-weight:700;line-height:1.45;margin:14px 10px 20px">Mientras, ve las presentaciones de los personajes en TikTok e Instagram: <b style="color:#fff">@joinderapp</b>.<br>Cuando llegue, aquí vas a poder darle match y platicar.</p><button class="btn ghost" data-close>Seguir explorando</button></div>`;app.appendChild(el)}
 function onboard(){
  document.getElementById("onb")?.remove();
  const m=S.me||{n:"",c:COLS[0],f:""};
@@ -854,6 +865,7 @@ app.addEventListener("click",e=>{
  if(d.f){S.f=d.f;render()}
  else if(d.t){closeSheet();S.tab=d.t;render()}
  else if(d.open){document.getElementById("toast")?.remove();openProfile(d.open)}
+ else if(d.soon){openSoon(d.soon)}
  else if(d.chat)openChat(d.chat);
  else if(d.talk)openTalk(d.talk);
  else if(d.opt)choose(d.tid,+d.opt);
