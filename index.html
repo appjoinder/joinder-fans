@@ -226,6 +226,11 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .stp.on{color:#fff}.stp.on i{background:#2BCB6E}
 .tk{background:#F4EFE6;color:#1E2347;border-radius:18px;padding:16px;margin:12px 0;font-weight:800;line-height:1.5}
 .tk b{font-size:20px}
+.board{background:#6B4A2E;background-image:radial-gradient(#7A563A 1px,transparent 1.5px);background-size:8px 8px;border-radius:18px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.fly{background:#FFF8E7;color:#1E2347;border-radius:6px;padding:10px;font-size:13px;font-weight:800;line-height:1.3;box-shadow:0 4px 10px rgba(0,0,0,.35);position:relative}
+.fly::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#FF3B5C;box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.fly b{display:block;font-size:15px;font-weight:900;margin-bottom:4px}
+.fly.dark{background:#111;color:#fff}.fly img{width:100%;border-radius:4px;display:block;margin-bottom:6px}
 </style>
 
 
@@ -387,7 +392,7 @@ function render(){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
   ${cdHtml()}${topHtml()}
-  <div class="feat"><button data-go="quiz"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button><button data-go="menu"><span class="e">☕</span><b>Café gratis en la Sede</b><small>Pide en línea · te atiende Jano</small></button><button class="wide" data-go="codes"><span class="e">🔑</span><span><b>¿Ya viste el capítulo? Mete el código</b><small>${EPS.filter(e=>unl(e[0])).length} de 15 insignias de Azul</small></span></button><button class="wide" data-go="nota"><span class="e">📰</span><span><b>La nota de La J · HOMOS</b><small>El chisme de la semana en Joinder</small></span></button><button class="wide" data-go="songs"><span class="e">🎧</span><span><b>El soundtrack de Azul</b><small>Las canciones de AFA</small></span></button><button class="wide" data-go="villa"><span class="e">🌷</span><span><b>Planta una flor en la Villa Arcoíris</b><small>El jardín donde empezó todo</small></span></button></div>
+  <div class="feat"><button data-go="quiz"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button><button data-go="menu"><span class="e">☕</span><b>Café gratis en la Sede</b><small>Pide en línea · te atiende Jano</small></button><button class="wide" data-go="codes"><span class="e">🔑</span><span><b>¿Ya viste el capítulo? Mete el código</b><small>${EPS.filter(e=>unl(e[0])).length} de 15 insignias de Azul</small></span></button><button class="wide" data-go="nota"><span class="e">📰</span><span><b>La nota de La J · HOMOS</b><small>El chisme de la semana en Joinder</small></span></button><button class="wide" data-go="songs"><span class="e">🎧</span><span><b>El soundtrack de Azul</b><small>Las canciones de AFA</small></span></button><button class="wide" data-go="lugares"><span class="e">🗺️</span><span><b>Lugares del multiverso</b><small>La Sede, la Villa, los tacos de la Wendy y más</small></span></button><button class="wide" data-go="villa"><span class="e">🌷</span><span><b>Planta una flor en la Villa Arcoíris</b><small>El jardín donde empezó todo</small></span></button></div>
   <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
   <div class="grid">${P.filter(keep).map(p=>!here(p.id)?`<button class="tile" style="--c:#3A4280" data-soon="${p.id}" aria-label="Personaje misterioso"><svg class="ph" viewBox="0 0 108 135" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="108" height="135" fill="#272D5A"/><circle cx="54" cy="52" r="20" fill="#3A4280"/><path d="M20 135c0-24 15-40 34-40s34 16 34 40z" fill="#3A4280"/><text x="54" y="60" text-anchor="middle" font-size="22" font-weight="900" fill="#B9BEDF" font-family="Nunito">?</text></svg><span class="cap"><b>???</b><small>Llega el ${fmtD(ARR[p.id])}</small></span></button>`:`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
   <p class="note" style="margin-top:22px">Joinder es parte de la serie «Al final del arcoíris». Todos los perfiles son personajes de ficción, mayores de 18. No es una app de citas real: no te pide datos y lo tuyo se queda en tu celular. Solo contamos cuántos matches tiene cada personaje, sin saber quién los da.</p>`;
@@ -665,6 +670,12 @@ function drawMenu(){
   <h3>Extra</h3><div class="ch">${MENU.extra.map((v,i)=>`<button data-mx="${i}" aria-pressed="${ORD.extra===i}">${esc(v)}</button>`).join("")}</div>
   <h3>¿Algo de pan?</h3>${MENU.pan.map(b=>`<button class="mi" data-mp="${b[0]}" aria-pressed="${ORD.pan===b[0]}"><span class="e">${b[1]}</span><span><b>${esc(b[2])}</b>${b[3]?`<small>${esc(b[3])}</small>`:""}</span>${b[0]?'<span class="pr">$0</span>':""}</button>`).join("")}
   <button class="btn rb" data-go="mpedir" style="margin-top:18px">Hacer mi pedido · $0</button>`:`<p class="note" style="margin-top:14px">Escoge una bebida para seguir.</p>`}
+  <h3>📌 Tablero de la Sede</h3><div class="board">
+  <div class="fly dark" style="transform:rotate(-2deg)"><img src="fotos/codigo-rosa.jpg" alt="Código Rosa"><b style="color:#FF5FB0">¡Código Rosa busca jugadoras!</b>Equipo de fut del fraccionamiento. Entrenamos los sábados. Entrenador: por anunciarse 👀</div>
+  <div class="fly" style="transform:rotate(2deg)"><b>🌷 Domingo de riego</b>Villa Arcoíris. Trae tu flor y tu mejor actitud. (Las regaderas las presta Adrián, pero hay que pedírselas bonito.)</div>
+  <div class="fly" style="transform:rotate(1deg)"><b>🎤 Karaoke en la Sede</b>Organiza Beto. Dress code: brillos. Si te pasan el micro, no se regresa.</div>
+  <div class="fly" style="transform:rotate(-1.5deg)"><b>📰 ¿Tienes un chisme?</b>La J te escucha. Redacción de HOMOS, de lunes a domingo. ¡XOXO!</div>
+  <div class="fly dark" style="grid-column:1/-1;text-align:center;transform:rotate(.5deg)"><b style="color:#2BCB6E;font-size:18px">🐉 El Dragón</b>Próximamente. Ya saben dónde.</div></div>
   <p class="note" style="margin-top:12px">Es de mentira: no se cobra nada ni se manda a ningún lado. <button class="chip" data-talk="cafe" style="border:0;color:#fff;font:inherit;font-weight:800">Platicar con Jano</button></p></div>`;
  }else{
   const b=bev(ORD.d),pan=MENU.pan.find(p=>p[0]===ORD.pan),S2=["Pedido recibido","Jano lo está preparando","Escribiendo tu nombre bien","¡Listo! Pasa a la barra"];
@@ -708,6 +719,33 @@ function openNota(){closeSheet();const j=by.laj,now=new Date(),vis=NOTAS.filter(
  <p style="font-weight:900;margin:14px 0 0;color:#159A8C">¡Esta J continuará! XOXO</p>
  ${L.length>1?`<p style="font-weight:900;margin:22px 0 6px">Notas anteriores</p>${L.slice(0,-1).reverse().map(n=>`<details style="background:var(--bg2);border-radius:14px;padding:10px 14px;margin-top:8px"><summary style="font-weight:900;cursor:pointer">${esc(n[1])} <small style="color:var(--mute)">· ${fmtD(n[0])}</small></summary><p style="line-height:1.5;font-weight:700">${esc(n[2])}</p></details>`).join("")}`:""}
  <p class="note" style="margin-top:16px">Cada semana, una nota nueva. La J es de «Devuélveme el corazón».</p></div>`;app.appendChild(el)}
+// ---------- Lugares del multiverso
+const CHISMES=["Dicen que alguien de la Sede pide el mismo café todos los días nomás para ver a Jano. No digo nombres. (Sí digo: no.)","La J pasó por aquí tres veces hoy. Dice que por los tacos. Yo digo que por el periodiquero.","Me contaron que en la Villa alguien plantó puros girasoles en forma de corazón. Romántico o exagerado, tú decide.","Kevin me mandó saludos desde Canadá. Por mensaje de voz. Que nunca llegó. Sospechoso.","Beto pasó a pedir tacos para la fiesta y se llevó la canasta entera. Literal. Me la tiene que regresar."];
+const TACOS=[["frijol","Frijol"],["papa","Papa"],["chicharron","Chicharrón"],["adobo","Adobo"]];
+let TW={t:{}};
+function lugarSheet(html){closeSheet();const el=document.createElement("div");el.className="sheet";el.id="sheet";el.dataset.lugar="1";el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz mn">${html}</div>`;app.appendChild(el)}
+function openLugares(){lugarSheet(`<h2 style="margin-bottom:6px">🗺️ Lugares del multiverso</h2><p style="margin:0 0 6px;color:var(--mute);font-weight:700">Los lugares de todas las series. Ve, pide algo y entérate del chisme.</p>
+ <button class="mi" data-go="menu"><span class="e">☕</span><span><b>Sede Arcoíris · Café</b><small>Al final del arcoíris · Te atiende Jano</small></span></button>
+ <button class="mi" data-go="villa"><span class="e">🌷</span><span><b>Villa Arcoíris</b><small>Al final del arcoíris · Planta tu flor</small></span></button>
+ <button class="mi" data-go="wendy"><span class="e">🌮</span><span><b>Tacos sudados de la Wendy</b><small>Devuélveme el corazón · Chapultepec</small></span></button>
+ <button class="mi" data-go="eusebio"><span class="e">🗞️</span><span><b>Puesto de periódicos de Eusebio</b><small>Devuélveme el corazón · HOMOS, Estelar y chicles</small></span></button>
+ <button class="mi" data-go="dragon"><span class="e">🐉</span><span><b>El Dragón</b><small>Del multiverso · Próximamente</small></span><span class="pr" style="color:var(--mute)">🔒</span></button>`)}
+function drawWendy(done){const w=by.wendy,n=Object.values(TW.t).reduce((a,b)=>a+b,0);
+ lugarSheet(`<div style="display:flex;gap:12px;align-items:center"><span class="av" style="--c:${w.c};width:60px;height:60px">${ph(w)}</span><div><h2 style="margin:0">Tacos sudados de la Wendy</h2><small style="color:var(--mute);font-weight:700">Chapultepec · De «Devuélveme el corazón»</small></div></div>
+ ${done?`<div class="tk" style="margin-top:16px">🌮 Tu orden: <b>${TACOS.filter(t=>TW.t[t[0]]).map(t=>TW.t[t[0]]+" de "+t[1].toLowerCase()).join(", ")}</b><br><small>Con salsa verde, cebollita y chisme de cortesía. Total: $0</small></div>
+ <div class="msg them" style="margin:6px 0 12px"><b>Wendy:</b> ${esc(CHISMES[TW.c])}</div><button class="btn ghost" data-go="wendy">Pedir otra orden</button>`:
+ `<div class="msg them" style="margin:14px 0 6px">¡Pásele, pásele! Calientitos y con chisme incluido. ¿De qué van a ser?</div>
+ ${TACOS.map(t=>`<div class="mi" style="cursor:default"><span class="e">🌮</span><span><b>${t[1]}</b></span><span style="margin-left:auto;display:flex;gap:8px;align-items:center;flex:none"><button class="chip" style="border:0;color:#fff;font:inherit;font-weight:900;cursor:pointer" data-tc="${t[0]}" data-tv="-1">−</button><b style="min-width:20px;text-align:center">${TW.t[t[0]]||0}</b><button class="chip" style="border:0;color:#fff;font:inherit;font-weight:900;cursor:pointer" data-tc="${t[0]}" data-tv="1">+</button></span></div>`).join("")}
+ <button class="btn rb" data-go="wpedir" style="margin-top:16px" ${n?"":"disabled"}>${n?`Pedir ${n} ${n===1?"taco":"tacos"} · $0`:"Escoge tus tacos"}</button>`}
+ <p class="note" style="margin-top:12px">Es de mentira: no se cobra nada. La Wendy es de «Devuélveme el corazón».</p>`)}
+function drawEusebio(chicle){const e=by.eusebio;
+ lugarSheet(`<div style="display:flex;gap:12px;align-items:center"><span class="av" style="--c:${e.c};width:60px;height:60px">${ph(e)}</span><div><h2 style="margin:0">Puesto de Eusebio</h2><small style="color:var(--mute);font-weight:700">Periódicos, revistas y chicles · «Devuélveme el corazón»</small></div></div>
+ <div class="msg them" style="margin:14px 0 6px">¡Lleve su HOMOS, lleve su Estelar! Y si pasa la J, avíseme… digo, por nada.</div>
+ <button class="mi" data-go="nota"><span class="e">📰</span><span><b>HOMOS</b><small>La nota de La J de esta semana</small></span><span class="pr">$0</span></button>
+ <div class="mi" style="cursor:default;opacity:.8"><span class="e">⭐</span><span><b>Estelar</b><small>La revista más famosa del medio. Próxima edición: muy pronto.</small></span><span class="pr" style="color:var(--mute)">🔒</span></div>
+ <button class="mi" data-go="chicle"><span class="e">🍬</span><span><b>Un chicle de regalo</b><small>Sabor sorpresa</small></span><span class="pr">$0</span></button>
+ ${chicle?`<div class="msg them" style="margin:10px 0 0">${esc(["Le tocó de menta. Fresco, como la primera vez que vi a la J.","Le tocó de fresa. Rosa, como el chal que traía la J ese día.","Le tocó de canela. Dulce y picosito… ya sabe a quién me recuerda.","Le tocó de yerbabuena. Dicen que da suerte en el amor. A mí todavía no."][chicle-1])}</div>`:""}
+ <p class="note" style="margin-top:12px">Eusebio es de «Devuélveme el corazón».</p>`)}
 function onboard(){
  document.getElementById("onb")?.remove();
  const m=S.me||{n:"",c:COLS[0],f:""};
@@ -909,6 +947,13 @@ app.addEventListener("click",e=>{
  else if(d.go==="save"){saveStory(t)}
  else if(d.go==="quiz"){openQuiz()}
  else if(d.go==="songs"){openSongs()}
+ else if(d.go==="lugares"){openLugares()}
+ else if(d.go==="wendy"){TW={t:{}};drawWendy()}
+ else if(d.tc){TW.t[d.tc]=Math.max(0,Math.min(9,(TW.t[d.tc]||0)+(+d.tv)));drawWendy()}
+ else if(d.go==="wpedir"){TW.c=Math.floor(Math.random()*CHISMES.length);drawWendy(true)}
+ else if(d.go==="eusebio"){drawEusebio()}
+ else if(d.go==="chicle"){drawEusebio(1+Math.floor(Math.random()*4))}
+ else if(d.go==="dragon"){lugarSheet(`<div style="text-align:center"><div style="font-size:90px;margin-top:30px">🐉</div><h2>El Dragón</h2><p style="color:var(--mute);font-weight:700;line-height:1.45">El lugar donde se cruzan todas las series.<br>Todavía no abre sus puertas. Ya saben dónde.</p><button class="btn ghost" data-go="lugares">Ver otros lugares</button></div>`)}
  else if(d.go==="nota"){openNota()}
  else if(d.go==="menu"){openMenu()}
  else if(d.mb){ORD.d=d.mb;drawMenu()}
