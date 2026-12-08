@@ -231,6 +231,11 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .fly::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#FF3B5C;box-shadow:0 2px 3px rgba(0,0,0,.4)}
 .fly b{display:block;font-size:15px;font-weight:900;margin-bottom:4px}
 .fly.dark{background:#111;color:#fff}.fly img{width:100%;border-radius:4px;display:block;margin-bottom:6px}
+.conc{margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.conc .cb{border-radius:16px;padding:10px 12px;font-size:14px;font-weight:700;line-height:1.35}
+.conc .cb b{display:block;font-size:15px;margin-bottom:4px}
+.conc .an{background:#F4F1FF;color:#2A2560}.conc .dv{background:#3A0F1A;color:#FFD5DD;border:2px solid #C0272D}
+.conc small{grid-column:1/-1;color:var(--mute);font-weight:700;font-size:12px}
 </style>
 
 
@@ -424,6 +429,7 @@ function render(){
    <div class="bar"></div>
   </div>
   <button class="btn rb" data-go="save">Guardar tarjeta</button>
+  <button class="btn ghost" data-go="comic" style="margin-top:10px">💥 Versión cómic</button>
   <button class="btn ghost" data-go="codes" style="margin-top:10px">🔑 Códigos e insignias</button>
   <button class="btn ghost" data-go="again" style="margin-top:10px">Otra vez</button>
   <p class="note">Guárdala y súbela a tus historias.${S.matches.length?" Sale de entre tus matches.":" Dale Match a alguien y saldrá de entre ellos."}</p>`;
@@ -443,6 +449,7 @@ function openProfile(id){
   <dl style="margin:0"><div class="row"><dt>Busco</dt><dd>${esc(p.busco)}</dd></div>
   <div class="row"><dt>Gustos</dt><dd class="chips">${p.gustos.map(g=>`<span class="chip">${esc(g)}</span>`).join("")}</dd></div></dl>
   ${CNT&&CNT.all[id]?`<p class="fans">💘 ${fans(CNT.all[id])}</p>`:""}
+  <div id="concw"><button class="btn ghost" data-conc="${id}" style="margin-top:14px">😇 😈 ¿Qué dicen tu Ángel y Mr. D?</button></div>
   <div style="margin-top:16px">${isM(id)?`<button class="btn ghost" data-unmatch="${id}">Ya hicieron match · quitar</button>`:`<button class="btn rb" data-match="${id}">${heart(0).replace('fill="none" stroke="#FF3B5C"','fill="#141633" stroke="#141633"')} Match</button>`}</div>
  </div>`;
  app.appendChild(el);el.querySelector("[data-close]").focus();
@@ -729,6 +736,7 @@ function openLugares(){lugarSheet(`<h2 style="margin-bottom:6px">🗺️ Lugares
  <button class="mi" data-go="villa"><span class="e">🌷</span><span><b>Villa Arcoíris</b><small>Al final del arcoíris · Planta tu flor</small></span></button>
  <button class="mi" data-go="wendy"><span class="e">🌮</span><span><b>Tacos sudados de la Wendy</b><small>Devuélveme el corazón · Chapultepec</small></span></button>
  <button class="mi" data-go="eusebio"><span class="e">🗞️</span><span><b>Puesto de periódicos de Eusebio</b><small>Devuélveme el corazón · HOMOS, Estelar y chicles</small></span></button>
+ <button class="mi" data-go="anselmo"><span class="e">🍧</span><span><b>Congeladas de Anselmo</b><small>Devuélveme el corazón · Su carrito, en el pueblo</small></span></button>
  <button class="mi" data-go="dragon"><span class="e">🐉</span><span><b>El Dragón</b><small>Del multiverso · Próximamente</small></span><span class="pr" style="color:var(--mute)">🔒</span></button>`)}
 function drawWendy(done){const w=by.wendy,n=Object.values(TW.t).reduce((a,b)=>a+b,0);
  lugarSheet(`<div style="display:flex;gap:12px;align-items:center"><span class="av" style="--c:${w.c};width:60px;height:60px">${ph(w)}</span><div><h2 style="margin:0">Tacos sudados de la Wendy</h2><small style="color:var(--mute);font-weight:700">Chapultepec · De «Devuélveme el corazón»</small></div></div>
@@ -746,6 +754,43 @@ function drawEusebio(chicle){const e=by.eusebio;
  <button class="mi" data-go="chicle"><span class="e">🍬</span><span><b>Un chicle de regalo</b><small>Sabor sorpresa</small></span><span class="pr">$0</span></button>
  ${chicle?`<div class="msg them" style="margin:10px 0 0">${esc(["Le tocó de menta. Fresco, como la primera vez que vi a la J.","Le tocó de fresa. Rosa, como el chal que traía la J ese día.","Le tocó de canela. Dulce y picosito… ya sabe a quién me recuerda.","Le tocó de yerbabuena. Dicen que da suerte en el amor. A mí todavía no."][chicle-1])}</div>`:""}
  <p class="note" style="margin-top:12px">Eusebio es de «Devuélveme el corazón».</p>`)}
+// ---------- El Ángel y Mr. D (las conciencias de Mané, «Mi sapo azul»)
+const ANGEL=["Platícale primero. Lo bonito se construye despacio.","Pregúntale por {g}. Se le va a iluminar la cara.","Si te late {n}, dale match. Pero con respeto, ¿eh?","Sé tú. Al que le gustes así, ese es.","Tómate tu café, respira y luego decides."];
+const DIABLO=["Dale match y luego ves. ¿Qué es lo peor que puede pasar?","Mándale el chiste más malo que tengas. Si se ríe, es el bueno.","¿Para qué piensas tanto? La app es gratis.","Dale match a {n} y presúmelo en tus historias. Que se enteren.","Dile que tú también amas {g}. Aunque no sepas qué es."];
+function conciencia(p){const g=(p.gustos&&p.gustos[0]||"lo que le gusta").toLowerCase(),f=t=>t.split("{n}").join(p.n).split("{g}").join(g),r=a=>f(a[Math.floor(Math.random()*a.length)]);
+ return `<div class="conc"><div class="cb an"><b>😇 Ángel</b>${esc(r(ANGEL))}</div><div class="cb dv"><b>😈 Mr. D</b>${esc(r(DIABLO))}</div><small>Las conciencias de Mané, de «Mi sapo azul». Nadie los ve… pero opinan.</small></div>`}
+// ---------- Carrito de congeladas de Anselmo
+function drawAnselmo(sab){const a=by.anselmo,SAB={fresa:["🍓","Fresa","Rojita como el corazón que espera."],limon:["🍋","Limón","Ácida al principio, dulce al final. Como el amor de pueblo."],coco:["🥥","Coco","Blanquita y tranquila, para tardes largas."]};
+ lugarSheet(`<div style="display:flex;gap:12px;align-items:center"><span class="av" style="--c:${a.c};width:60px;height:60px">${ph(a)}</span><div><h2 style="margin:0">Congeladas de Anselmo</h2><small style="color:var(--mute);font-weight:700">Su carrito, en el pueblo · «Devuélveme el corazón»</small></div></div>
+ <div class="msg them" style="margin:14px 0 6px">¡Congeladaaaaas! ¡De fresa, limón y cocooo! ¿De cuál va a querer?</div>
+ <div class="fl" style="margin-top:10px">${Object.entries(SAB).map(([k,v])=>`<button data-sab="${k}" aria-pressed="${sab===k}"><span>${v[0]}</span>${v[1]}</button>`).join("")}</div>
+ ${sab?`<div class="tk" style="margin-top:14px">${SAB[sab][0]} <b>Congelada de ${SAB[sab][1].toLowerCase()}</b><br><small>${esc(SAB[sab][2])} · $0</small></div><div class="msg them" style="margin:6px 0">${esc(["Aquí la espero, cantando, como todas las tardes.","Si ve a alguien que le guste, invítele una. Así empecé yo.","Llévesela despacito, que el amor y la congelada no se apuran."][Math.floor(Math.random()*3)])}</div>`:""}
+ <p class="note" style="margin-top:12px">Es de mentira: no se cobra nada. Anselmo es de «Devuélveme el corazón».</p>`)}
+// ---------- Modo cómic: tu match como portada de cómic (se dibuja en el celular)
+async function comicPNG(p){
+ await Promise.all(["900 80px Nunito","600 60px Poppins"].map(f=>document.fonts.load(f).catch(()=>{})));
+ const me=meP(),[pi,mi]=await Promise.all([loadImg(okPhoto(p.photo)?p.photo:(by[p.id]&&!p.noFoto?`fotos/${p.id}.jpg`:null)),loadImg(okPhoto(me.photo)?me.photo:null)]);
+ const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+ x.fillStyle="#FFE14D";x.fillRect(0,0,W,H);
+ // rayos de fondo
+ x.save();x.translate(W/2,900);for(let i=0;i<24;i++){x.rotate(Math.PI/12);x.fillStyle=i%2?"#FFD21F":"#FFEB80";x.beginPath();x.moveTo(0,0);x.lineTo(-120,-1400);x.lineTo(120,-1400);x.fill()}x.restore();
+ const panel=(img,who,px,py,pw,ph2,rot)=>{x.save();x.translate(px+pw/2,py+ph2/2);x.rotate(rot);x.fillStyle="#111";x.fillRect(-pw/2-14,-ph2/2-14,pw+28,ph2+28);x.fillStyle="#fff";x.fillRect(-pw/2,-ph2/2,pw,ph2);
+  if(img){const c2=document.createElement("canvas");c2.width=pw;c2.height=ph2;const y=c2.getContext("2d");const sc=Math.max(pw/img.width,ph2/img.height);y.drawImage(img,(pw-img.width*sc)/2,(ph2-img.height*sc)/2,img.width*sc,img.height*sc);
+   const d=y.getImageData(0,0,pw,ph2),a=d.data;for(let i=0;i<a.length;i+=4){for(let k=0;k<3;k++){a[i+k]=Math.round(a[i+k]/64)*64+20}}y.putImageData(d,0,0);
+   y.globalCompositeOperation="multiply";y.fillStyle="rgba(0,0,0,.22)";for(let yy=0;yy<ph2;yy+=12)for(let xx=(yy/12)%2?6:0;xx<pw;xx+=12){y.beginPath();y.arc(xx,yy,2.2,0,7);y.fill()}
+   x.drawImage(c2,-pw/2,-ph2/2)}else{x.fillStyle=who.c;x.fillRect(-pw/2,-ph2/2,pw,ph2);x.fillStyle="#fff";x.font=`900 ${pw*.4}px Nunito`;x.textAlign="center";x.textBaseline="middle";x.fillText((who.n||"?")[0].toUpperCase(),0,0)}
+  x.restore()};
+ panel(pi,p,140,330,800,1000,-2*Math.PI/180);
+ panel(mi,me,60,1150,380,470,5*Math.PI/180);
+ // estallido ¡MATCH!
+ x.save();x.translate(760,1330);x.rotate(-8*Math.PI/180);x.fillStyle="#FF3B5C";x.strokeStyle="#111";x.lineWidth=12;x.beginPath();for(let i=0;i<28;i++){const r=i%2?150:250,t=i/28*Math.PI*2;x.lineTo(Math.cos(t)*r*1.35,Math.sin(t)*r)}x.closePath();x.fill();x.stroke();
+ x.fillStyle="#fff";x.font="900 120px Nunito";x.textAlign="center";x.textBaseline="middle";x.lineWidth=14;x.strokeText("¡MATCH!",0,0);x.fillText("¡MATCH!",0,0);x.restore();
+ // título
+ x.textAlign="center";x.fillStyle="#111";x.font="900 92px Nunito";x.fillText("JOINDER COMICS",W/2,150);
+ x.font="900 54px Nunito";x.fillStyle="#2456C8";x.fillText(`${me.n} + ${p.n}`,W/2,250);
+ x.fillStyle="#fff";x.strokeStyle="#111";x.lineWidth=8;rr(x,140,1680,800,150,30);x.fill();x.stroke();
+ x.fillStyle="#111";x.font="900 40px Nunito";x.fillText("Continuará en",W/2,1742);x.fillText("«Al final del arcoíris»…",W/2,1792);
+ return new Promise(r=>cv.toBlob(r,"image/png"))}
 function onboard(){
  document.getElementById("onb")?.remove();
  const m=S.me||{n:"",c:COLS[0],f:""};
@@ -948,6 +993,10 @@ app.addEventListener("click",e=>{
  else if(d.go==="quiz"){openQuiz()}
  else if(d.go==="songs"){openSongs()}
  else if(d.go==="lugares"){openLugares()}
+ else if(d.conc){const w=document.getElementById("concw");if(w)w.innerHTML=conciencia(by[d.conc])+`<button class="btn ghost" data-conc="${d.conc}" style="margin-top:10px">Preguntarles otra vez</button>`}
+ else if(d.go==="anselmo"){drawAnselmo()}
+ else if(d.sab){drawAnselmo(d.sab)}
+ else if(d.go==="comic"){const id=S.pick||S.matches[0]||"nando";shareBlob(t,()=>comicPNG(by[id]),"joinder-comic.png")}
  else if(d.go==="wendy"){TW={t:{}};drawWendy()}
  else if(d.tc){TW.t[d.tc]=Math.max(0,Math.min(9,(TW.t[d.tc]||0)+(+d.tv)));drawWendy()}
  else if(d.go==="wpedir"){TW.c=Math.floor(Math.random()*CHISMES.length);drawWendy(true)}
