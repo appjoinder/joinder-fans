@@ -212,6 +212,20 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .rw{display:flex;gap:10px;align-items:center;background:var(--bg2);border-radius:14px;padding:10px 12px;margin-top:8px}
 .rw b{flex:1;font-size:14px}
 .rw .chip{border:0;color:#fff;font:inherit;font-weight:900;cursor:pointer;background:var(--bg3);padding:8px 12px}
+.mn h3{font-size:16px;font-weight:900;margin:18px 0 8px}
+.mi{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:8px;color:inherit;font:inherit;cursor:pointer}
+.mi .e{font-size:30px;line-height:1;flex:none}
+.mi b{display:block;font-size:15px}.mi small{display:block;color:var(--mute);font-size:13px;font-weight:700;line-height:1.3}
+.mi .pr{margin-left:auto;font-size:12px;font-weight:900;color:#7BE3A6;flex:none}
+.mi[aria-pressed=true]{border-color:#2BCB6E;background:#24503E}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{background:var(--bg2);border:2px solid var(--line);border-radius:99px;padding:8px 14px;color:inherit;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.ch button[aria-pressed=true]{border-color:#2BCB6E;background:#24503E}
+.stp{display:flex;gap:12px;align-items:center;padding:12px 0;font-weight:800;color:var(--mute)}
+.stp i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg3);font-style:normal;flex:none}
+.stp.on{color:#fff}.stp.on i{background:#2BCB6E}
+.tk{background:#F4EFE6;color:#1E2347;border-radius:18px;padding:16px;margin:12px 0;font-weight:800;line-height:1.5}
+.tk b{font-size:20px}
 </style>
 
 
@@ -364,7 +378,7 @@ function render(){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
   ${cdHtml()}${topHtml()}
-  <div class="feat"><button data-go="quiz"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button><button data-talk="cafe"><span class="e">☕</span><b>Café gratis en la Sede</b><small>Te atiende Jano</small></button><button class="wide" data-go="codes"><span class="e">🔑</span><span><b>¿Ya viste el capítulo? Mete el código</b><small>${EPS.filter(e=>unl(e[0])).length} de 15 insignias de Azul</small></span></button><button class="wide" data-go="villa"><span class="e">🌷</span><span><b>Planta una flor en la Villa Arcoíris</b><small>El jardín donde empezó todo</small></span></button></div>
+  <div class="feat"><button data-go="quiz"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button><button data-go="menu"><span class="e">☕</span><b>Café gratis en la Sede</b><small>Pide en línea · te atiende Jano</small></button><button class="wide" data-go="codes"><span class="e">🔑</span><span><b>¿Ya viste el capítulo? Mete el código</b><small>${EPS.filter(e=>unl(e[0])).length} de 15 insignias de Azul</small></span></button><button class="wide" data-go="villa"><span class="e">🌷</span><span><b>Planta una flor en la Villa Arcoíris</b><small>El jardín donde empezó todo</small></span></button></div>
   <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
   <div class="grid">${P.filter(keep).map(p=>`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
   <p class="note" style="margin-top:22px">Joinder es parte de la serie «Al final del arcoíris». Todos los perfiles son personajes de ficción, mayores de 18. No es una app de citas real: no te pide datos y lo tuyo se queda en tu celular. Solo contamos cuántos matches tiene cada personaje, sin saber quién los da.</p>`;
@@ -471,9 +485,9 @@ async function saveStory(btn){
 }
 // ---------- Café de Jano: imagen del vaso
 const DRINKS={c1:["Americano","«lo de siempre»","#6B4226"],c2:["Latte con canela","con corazón en la espuma","#C8A27A"],c3:["Frappé rosa","con chispas y crema extra","#FF8FC7"]};
-async function cupPNG(){
+async function cupPNG(o){
  await Promise.all(["900 80px Nunito","800 40px Nunito","600 60px Poppins"].map(f=>document.fonts.load(f).catch(()=>{})));
- const me=meP(),dk=DRINKS[tst("cafe").drink]||DRINKS.c1,logo=await loadImg("icon-192.png"),jp=await loadImg("fotos/jano.jpg");
+ const me=meP(),dk=o?[o.name,o.desc,o.pan]:(DRINKS[tst("cafe").drink]||DRINKS.c1),logo=await loadImg("icon-192.png"),jp=await loadImg("fotos/jano.jpg");
  const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
  let g=x.createRadialGradient(W/2,0,0,W/2,0,H*.85);g.addColorStop(0,"#323970");g.addColorStop(.6,"#1E2347");g.addColorStop(1,"#141838");x.fillStyle=g;x.fillRect(0,0,W,H);
  x.textAlign="center";x.fillStyle="#fff";x.font="900 84px Nunito";x.fillText("Café gratis",W/2,210);
@@ -492,8 +506,8 @@ async function cupPNG(){
  x.strokeStyle="#FF3B5C";x.lineWidth=8;x.lineCap="round";const nw=Math.min(x.measureText(me.n).width,tw-90);x.beginPath();x.moveTo(-nw/2,26);x.quadraticCurveTo(0,44,nw/2,22);x.stroke();x.restore();
  x.fillStyle="#2BCB6E";x.font="900 52px Nunito";x.fillText("✓",cx+tw/2-40,top+70);
  // bebida
- x.fillStyle="#fff";x.font="900 76px Nunito";x.fillText(dk[0],W/2,1480);
- x.fillStyle="#B9BEDF";x.font="800 42px Nunito";x.fillText(dk[1],W/2,1540);
+ x.fillStyle="#fff";let df=76;x.font=`900 ${df}px Nunito`;while(x.measureText(dk[0]).width>980&&df>44){df-=4;x.font=`900 ${df}px Nunito`}x.fillText(dk[0],W/2,1480);
+ x.fillStyle="#B9BEDF";df=42;x.font=`800 ${df}px Nunito`;while(x.measureText(dk[1]).width>980&&df>28){df-=2;x.font=`800 ${df}px Nunito`}x.fillText(dk[1],W/2,1540);if(o&&o.pan){x.font="800 36px Nunito";x.fillText("+ "+o.pan,W/2,1592)}
  // Jano
  if(jp){x.save();x.beginPath();x.arc(W/2-250,1690,58,0,7);x.clip();cover(x,jp,W/2-308,1632,116,116);x.restore();x.strokeStyle="#1F3A5F";x.lineWidth=8;x.beginPath();x.arc(W/2-250,1690,62,0,7);x.stroke()}
  x.textAlign="left";x.fillStyle="#fff";x.font="900 40px Nunito";x.fillText("Preparado por Jano",W/2-170,1682);
@@ -620,6 +634,39 @@ async function ticketPNG(){
  g=x.createLinearGradient(0,0,W,0);["#FF4D7A","#FF8A1F","#FFC81E","#2BCB6E","#1EA2FF","#8B5CFF"].forEach((c,i)=>g.addColorStop(i/5,c));x.fillStyle=g;x.fillRect(0,H-20,W,20);
  return new Promise(r=>cv.toBlob(r,"image/png"))}
 const isVday=()=>{const d=new Date();return d.getMonth()===1&&d.getDate()===14};
+// ---------- Menú de la Sede Arcoíris (pedido de mentira, todo gratis)
+const MENU={beb:[["americano","☕","Americano «lo de siempre»","Negro y sin azúcar. El de las 3 de la mañana."],["latte","🤎","Latte con canela","Con corazón en la espuma. La especialidad de Jano."],["frappe","🍓","Frappé rosa de Beto","Fresa, chispas de colores y crema extra."],["olla","🫖","Café de olla","Piloncillo y canela, como en casa."],["chisme","🫧","Capuchino «El Chismecito»","Mucha espuma, como los chismes de Rodrigo."],["choco","🍫","Chocolate caliente","Para días nublados. Adrián lo pide sin decir nada."],["azul","💙","Limonada Azul","Edición Temporada Azul: limón, mora azul y mucho hielo."],["matcha","🍵","Matcha del 502","Es verde… pero todavía no es tiempo del verde."]],
+ size:["Chico","Mediano","Grande como el drama de Rodrigo"],milk:["Entera","Deslactosada","De avena","De almendra","Sin leche"],extra:["Nada","Canela","Chispas arcoíris","Crema batida","Shot extra"],
+ pan:[["","—","Sin pan",""],["concha","🍞","Concha de vainilla","Recién salida."],["cuernito","🥐","Cuernito","Con mantequilla."],["rol","🌀","Rol de canela","El más pedido de la Sede."],["galleta","🦴","Galleta para Lola","Es para perros, eh."]]};
+let ORD=null,LAST=null;try{LAST=JSON.parse(localStorage.getItem("joinder_order")||"null")}catch(e){}
+const bev=k=>MENU.beb.find(b=>b[0]===k);
+function openMenu(){closeSheet();ORD={d:null,size:1,milk:0,extra:0,pan:"",st:0};drawMenu()}
+function ordDesc(o){const p=[MENU.size[o.size]];if(o.d!=="azul"&&!(o.d==="matcha"&&o.milk===0))p.push("leche "+MENU.milk[o.milk].toLowerCase());if(o.extra)p.push(MENU.extra[o.extra].toLowerCase());return p.join(" · ").replace("leche sin leche","sin leche")}
+function drawMenu(){
+ let el=document.getElementById("sheet");if(!el||!el.dataset.menu){closeSheet();el=document.createElement("div");el.className="sheet";el.id="sheet";el.dataset.menu="1";app.appendChild(el)}
+ const j=by.jano,head=`<div class="chathead"><button class="round" data-close aria-label="Regresar">‹</button><span class="av" style="--c:${j.c}">${ph(j)}</span><div><b style="font-size:17px;font-weight:900">Sede Arcoíris · Café</b><div style="font-size:13px;color:var(--mute);font-weight:700">Hoy atiende Jano · todo va por la casa</div></div></div>`;
+ if(ORD.st===0){
+  el.innerHTML=`${head}<div class="qz mn">
+  <div class="msg them" style="margin:0 0 6px">¡Hola, ${esc(meP().n)}! Pide lo que quieras, hoy invita la Sede.</div>
+  ${LAST&&bev(LAST.d)?`<button class="btn ghost" data-go="mrep" style="margin-top:8px">¿Lo mismo que la otra vez? ${bev(LAST.d)[1]} ${esc(bev(LAST.d)[2])}</button>`:""}
+  <h3>Bebidas</h3>${MENU.beb.map(b=>`<button class="mi" data-mb="${b[0]}" aria-pressed="${ORD.d===b[0]}"><span class="e">${b[1]}</span><span><b>${esc(b[2])}</b><small>${esc(b[3])}</small></span><span class="pr">$0</span></button>`).join("")}
+  ${ORD.d?`<h3>Tamaño</h3><div class="ch">${MENU.size.map((v,i)=>`<button data-ms="${i}" aria-pressed="${ORD.size===i}">${esc(v)}</button>`).join("")}</div>
+  ${ORD.d==="azul"?"":`<h3>Leche</h3><div class="ch">${MENU.milk.map((v,i)=>`<button data-mm="${i}" aria-pressed="${ORD.milk===i}">${esc(v)}</button>`).join("")}</div>`}
+  <h3>Extra</h3><div class="ch">${MENU.extra.map((v,i)=>`<button data-mx="${i}" aria-pressed="${ORD.extra===i}">${esc(v)}</button>`).join("")}</div>
+  <h3>¿Algo de pan?</h3>${MENU.pan.map(b=>`<button class="mi" data-mp="${b[0]}" aria-pressed="${ORD.pan===b[0]}"><span class="e">${b[1]}</span><span><b>${esc(b[2])}</b>${b[3]?`<small>${esc(b[3])}</small>`:""}</span>${b[0]?'<span class="pr">$0</span>':""}</button>`).join("")}
+  <button class="btn rb" data-go="mpedir" style="margin-top:18px">Hacer mi pedido · $0</button>`:`<p class="note" style="margin-top:14px">Escoge una bebida para seguir.</p>`}
+  <p class="note" style="margin-top:12px">Es de mentira: no se cobra nada ni se manda a ningún lado. <button class="chip" data-talk="cafe" style="border:0;color:#fff;font:inherit;font-weight:800">Platicar con Jano</button></p></div>`;
+ }else{
+  const b=bev(ORD.d),pan=MENU.pan.find(p=>p[0]===ORD.pan),S2=["Pedido recibido","Jano lo está preparando","Escribiendo tu nombre bien","¡Listo! Pasa a la barra"];
+  el.innerHTML=`${head}<div class="qz">
+  <div class="tk">Pedido <b>#${ORD.num}</b><br>${b[1]} ${esc(b[2])}<br><small>${esc(ordDesc(ORD))}</small>${ORD.pan?`<br>${pan[1]} ${esc(pan[2])}`:""}<br>A nombre de: <b>${esc(meP().n)}</b><br><small>Total: $0 · invita la Sede</small></div>
+  ${S2.map((t,i)=>`<div class="stp${ORD.st>i?" on":""}"><i>${ORD.st>i?"✓":i+1}</i>${esc(t)}</div>`).join("")}
+  ${ORD.st>S2.length?`<div class="msg them" style="margin:10px 0">«${esc(meP().n)}», escrito perfecto. ${["Que lo disfrutes.","Vuelve pronto.","Si ves a Leo, no le digas que fue gratis."][ORD.num%3]}</div>
+  <button class="btn rb" data-go="mcup">Guardar mi café</button><button class="btn ghost" data-go="menu">Pedir otra cosa</button>`:""}</div>`;
+ }
+}
+function mOrder(){ORD.num=String(100+Math.floor(Math.random()*900));ORD.st=1;LAST={d:ORD.d,size:ORD.size,milk:ORD.milk,extra:ORD.extra,pan:ORD.pan};try{localStorage.setItem("joinder_order",JSON.stringify(LAST))}catch(e){}drawMenu();
+ const tick=()=>{if(!document.getElementById("sheet")?.dataset.menu||ORD.st>4)return;ORD.st++;drawMenu();if(ORD.st<=4)setTimeout(tick,1100)};setTimeout(tick,1100)}
 function onboard(){
  document.getElementById("onb")?.remove();
  const m=S.me||{n:"",c:COLS[0],f:""};
@@ -819,6 +866,15 @@ app.addEventListener("click",e=>{
  else if(d.go==="edit"){onboard()}
  else if(d.go==="save"){saveStory(t)}
  else if(d.go==="quiz"){openQuiz()}
+ else if(d.go==="menu"){openMenu()}
+ else if(d.mb){ORD.d=d.mb;drawMenu()}
+ else if(d.ms){ORD.size=+d.ms;drawMenu()}
+ else if(d.mm){ORD.milk=+d.mm;drawMenu()}
+ else if(d.mx){ORD.extra=+d.mx;drawMenu()}
+ else if(d.mp!==undefined){ORD.pan=d.mp;drawMenu()}
+ else if(d.go==="mrep"){Object.assign(ORD,LAST);mOrder()}
+ else if(d.go==="mpedir"){if(ORD.d)mOrder()}
+ else if(d.go==="mcup"){const b=bev(ORD.d),pan=MENU.pan.find(p=>p[0]===ORD.pan);shareBlob(t,()=>cupPNG({name:b[2],desc:ordDesc(ORD),pan:ORD.pan?pan[2]:""}),"joinder-cafe.png")}
  else if(d.go==="codes"){CMSG=null;openCodes()}
  else if(d.go==="ticket"){shareBlob(t,ticketPNG,"joinder-boleto.png")}
  else if(d.go==="farol"){const id=S.pick||S.matches[0]||"pepe";shareBlob(t,()=>storyPNG(by[id],{title:"Bajo el farol, mi match es…",stars:true}),"joinder-farol.png")}
