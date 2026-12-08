@@ -591,7 +591,8 @@ const TEST=()=>unl("JOINDERPRUEBA");
 const aired=d=>TEST()||new Date()>=new Date(d+"T00:00:00-06:00");
 function tryCode(raw){
  const c=String(raw||"").toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Z]/g,"");
- if(c==="JOINDERPRUEBA"){if(!unl(c))UNL.push(c);saveCodes();return["ok","Modo de prueba activado: todos los códigos funcionan ya."]}
+ if(c==="JOINDERPRUEBA"){["JOINDERPRUEBA",...EPS.map(e=>e[0])].forEach(k=>{if(!unl(k))UNL.push(k)});saveCodes();lolaSync();return["new","Modo de prueba: se abrieron los 15 capítulos. Revisa Mensajes, Explorar, la Villa y el café."]}
+ if(c==="JOINDERRESET"){UNL=[];saveCodes();try{localStorage.removeItem("joinder_theme")}catch(e){}applyTheme();return["ok","Se borraron tus códigos. Vuelve a abrir la app para empezar de cero."]}
  const e=EPS.find(x=>x[0]===c);if(!e)return["err","Ese código no existe. Revisa el final del capítulo."];
  if(!aired(e[2]))return["err",`Ese código se abre cuando salga el Cap. ${e[1]}.`];
  if(unl(c))return["ok",`Ya tenías el código del Cap. ${e[1]}.`];
