@@ -9,6 +9,8 @@ Fechas clave: **12 dic** arranca la Fase 0 · **23 dic** teaser y «Cierra el Ci
 
 Vercel no cambia: el sitio sigue publicado ahí y no hay que mudar nada. El dominio es solo una dirección más bonita; `joinder-fans.vercel.app` seguirá funcionando.
 
+**Decisión (9 dic):** revisar esta noche la compra en Vercel.
+
 **Cómo:** en Vercel, con la cuenta del proyecto `joinder-fans` → **Domains → Buy** → si pregunta, conectarlo a **joinder-fans**. Después avisa cuál compraste.
 
 **Opciones disponibles** (consultadas en Vercel el 9 dic 2026, en dólares por año):
@@ -26,6 +28,7 @@ Vercel no cambia: el sitio sigue publicado ahí y no hay que mudar nada. El domi
 
 **Dónde comprarlo:**
 - **Vercel** (recomendado por sencillez): se conecta solo al proyecto, sin configurar nada. `joinder.mx` ≈ $49.99 USD/año.
+- **GoDaddy** (cotizado el 9 dic 2026): `joinder.mx` $599.99 MXN el 1er año, pero renueva a $1,049.99 MXN. Si se compra ahí: no agregar «Protección de dominios» ni extras (correo, hosting); activar verificación en 2 pasos en la cuenta; antes de dic 2027, pasarlo a Akky o Vercel para no pagar la renovación cara.
 - **Akky** (registrador mexicano de NIC México): `.mx` ≈ $689 MXN/año y `.com.mx` ≈ $249 MXN (precios de oct–nov 2026 según blogs; confirmar en akky.mx). Más barato, pero hay que copiar 2 registros DNS que da Vercel (te guío).
 
 Ocupados: joinder.com, joinder.app, joinderapp.com, joinder.me, joinder.xyz, joinder.net. También libres: appjoinder.com ($11.90), appjoinder.app ($9.99), joinderapp.com.mx ($33.99), joinderapp.net ($13.50).
