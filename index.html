@@ -767,30 +767,58 @@ function drawAnselmo(sab){const a=by.anselmo,SAB={fresa:["🍓","Fresa","Rojita 
  <div class="fl" style="margin-top:10px">${Object.entries(SAB).map(([k,v])=>`<button data-sab="${k}" aria-pressed="${sab===k}"><span>${v[0]}</span>${v[1]}</button>`).join("")}</div>
  ${sab?`<div class="tk" style="margin-top:14px">${SAB[sab][0]} <b>Congelada de ${SAB[sab][1].toLowerCase()}</b><br><small>${esc(SAB[sab][2])} · $0</small></div><div class="msg them" style="margin:6px 0">${esc(["Aquí la espero, cantando, como todas las tardes.","Si ve a alguien que le guste, invítele una. Así empecé yo.","Llévesela despacito, que el amor y la congelada no se apuran."][Math.floor(Math.random()*3)])}</div>`:""}
  <p class="note" style="margin-top:12px">Es de mentira: no se cobra nada. Anselmo es de «Devuélveme el corazón».</p>`)}
-// ---------- Modo cómic: tu match como portada de cómic (se dibuja en el celular)
+// ---------- Modo cómic v2: página de cómic con tinta, colores planos, viñetas y globos
+function inkify(img,w,h){
+ const c=document.createElement("canvas");c.width=w;c.height=h;const y=c.getContext("2d");
+ const sc=Math.max(w/img.width,h/img.height);y.filter="blur(1.6px) saturate(1.35) contrast(1.08)";y.drawImage(img,(w-img.width*sc)/2,(h-img.height*sc)/2,img.width*sc,img.height*sc);y.filter="none";
+ const d=y.getImageData(0,0,w,h),a=d.data,L=new Float32Array(w*h);
+ for(let i=0,j=0;i<a.length;i+=4,j++)L[j]=.299*a[i]+.587*a[i+1]+.114*a[i+2];
+ // sombreado plano (cel shading): 4 bandas de luz, conserva el color
+ const bands=[.42,.66,.86,1.04];
+ for(let i=0,j=0;i<a.length;i+=4,j++){const l=L[j]/255,b=l<.28?bands[0]:l<.52?bands[1]:l<.76?bands[2]:bands[3],k=(b*255)/(L[j]+1);for(let t=0;t<3;t++)a[i+t]=Math.max(0,Math.min(255,a[i+t]*k))}
+ // tinta: bordes con Sobel sobre la luz suavizada
+ const E=new Uint8Array(w*h);
+ for(let yy=1;yy<h-1;yy++)for(let xx=1;xx<w-1;xx++){const p=yy*w+xx,
+  gx=-L[p-w-1]-2*L[p-1]-L[p+w-1]+L[p-w+1]+2*L[p+1]+L[p+w+1],gy=-L[p-w-1]-2*L[p-w]-L[p-w+1]+L[p+w-1]+2*L[p+w]+L[p+w+1];
+  if(gx*gx+gy*gy>58*58)E[p]=1}
+ for(let p=0;p<w*h;p++)if(E[p]){const i=p*4;a[i]=a[i+1]=a[i+2]=22}
+ // trama de puntos solo en las sombras más oscuras
+ for(let yy=0;yy<h;yy+=7)for(let xx=(yy/7)%2?3:0;xx<w;xx+=7){const p=yy*w+xx;if(L[p]<70){for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const q=(yy+dy)*w+xx+dx;if(q>=0&&q<w*h){const i=q*4;a[i]*=.55;a[i+1]*=.55;a[i+2]*=.6}}}}
+ y.putImageData(d,0,0);return c}
+function bubble(x,cx,cy,w,h,txt,tail,think){
+ x.save();x.fillStyle="#fff";x.strokeStyle="#111";x.lineWidth=7;
+ if(think){x.beginPath();x.ellipse(cx,cy,w/2,h/2,0,0,7);x.fill();x.stroke();[[tail[0]*.55+cx*.45,tail[1]*.55+cy*.45,18],[tail[0],tail[1],11]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill();x.stroke()})}
+ else{x.beginPath();x.ellipse(cx,cy,w/2,h/2,0,0,7);x.fill();x.stroke();x.beginPath();x.moveTo(cx-26,cy+h/2-14);x.lineTo(tail[0],tail[1]);x.lineTo(cx+22,cy+h/2-8);x.closePath();x.fill();x.stroke();x.fillRect(cx-30,cy+h/2-26,60,18)}
+ x.fillStyle="#111";x.textAlign="center";x.textBaseline="middle";let fs=40;x.font=`900 ${fs}px "Comic Neue",Nunito`;
+ const lines=[];const words=txt.split(" ");let cur="";const mw=w*.78;
+ const fit=()=>{lines.length=0;cur="";x.font=`900 ${fs}px Nunito`;for(const wd of words){const t=cur?cur+" "+wd:wd;if(x.measureText(t).width>mw&&cur){lines.push(cur);cur=wd}else cur=t}if(cur)lines.push(cur)};
+ fit();while(lines.length*fs*1.15>h*.72&&fs>22){fs-=2;fit()}
+ lines.forEach((l,i)=>x.fillText(l.toUpperCase(),cx,cy+(i-(lines.length-1)/2)*fs*1.12));x.restore()}
+function capbox(x,X,Y,W,H,txt){x.save();x.font="900 30px Nunito";W=Math.max(W,x.measureText(txt.toUpperCase()).width+34);x.fillStyle="#FFE14D";x.strokeStyle="#111";x.lineWidth=6;x.fillRect(X,Y,W,H);x.strokeRect(X,Y,W,H);x.fillStyle="#111";x.textBaseline="middle";x.textAlign="left";x.fillText(txt.toUpperCase(),X+16,Y+H/2+2);x.restore()}
+function dotsBg(x,X,Y,W,H,col,dot){x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.fillStyle=col;x.fillRect(X,Y,W,H);x.fillStyle=dot;for(let yy=Y;yy<Y+H;yy+=16)for(let xx=X+((yy-Y)/16%2?8:0);xx<X+W;xx+=16){x.beginPath();x.arc(xx,yy,4,0,7);x.fill()}x.restore()}
 async function comicPNG(p){
  await Promise.all(["900 80px Nunito","600 60px Poppins"].map(f=>document.fonts.load(f).catch(()=>{})));
- const me=meP(),[pi,mi]=await Promise.all([loadImg(okPhoto(p.photo)?p.photo:(by[p.id]&&!p.noFoto?`fotos/${p.id}.jpg`:null)),loadImg(okPhoto(me.photo)?me.photo:null)]);
+ const me=meP(),[pi,mi,logo]=await Promise.all([loadImg(okPhoto(p.photo)?p.photo:(by[p.id]&&!p.noFoto?`fotos/${p.id}.jpg`:null)),loadImg(okPhoto(me.photo)?me.photo:null),loadImg("icon-192.png")]);
  const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
- x.fillStyle="#FFE14D";x.fillRect(0,0,W,H);
- // rayos de fondo
- x.save();x.translate(W/2,900);for(let i=0;i<24;i++){x.rotate(Math.PI/12);x.fillStyle=i%2?"#FFD21F":"#FFEB80";x.beginPath();x.moveTo(0,0);x.lineTo(-120,-1400);x.lineTo(120,-1400);x.fill()}x.restore();
- const panel=(img,who,px,py,pw,ph2,rot)=>{x.save();x.translate(px+pw/2,py+ph2/2);x.rotate(rot);x.fillStyle="#111";x.fillRect(-pw/2-14,-ph2/2-14,pw+28,ph2+28);x.fillStyle="#fff";x.fillRect(-pw/2,-ph2/2,pw,ph2);
-  if(img){const c2=document.createElement("canvas");c2.width=pw;c2.height=ph2;const y=c2.getContext("2d");const sc=Math.max(pw/img.width,ph2/img.height);y.drawImage(img,(pw-img.width*sc)/2,(ph2-img.height*sc)/2,img.width*sc,img.height*sc);
-   const d=y.getImageData(0,0,pw,ph2),a=d.data;for(let i=0;i<a.length;i+=4){for(let k=0;k<3;k++){a[i+k]=Math.round(a[i+k]/64)*64+20}}y.putImageData(d,0,0);
-   y.globalCompositeOperation="multiply";y.fillStyle="rgba(0,0,0,.22)";for(let yy=0;yy<ph2;yy+=12)for(let xx=(yy/12)%2?6:0;xx<pw;xx+=12){y.beginPath();y.arc(xx,yy,2.2,0,7);y.fill()}
-   x.drawImage(c2,-pw/2,-ph2/2)}else{x.fillStyle=who.c;x.fillRect(-pw/2,-ph2/2,pw,ph2);x.fillStyle="#fff";x.font=`900 ${pw*.4}px Nunito`;x.textAlign="center";x.textBaseline="middle";x.fillText((who.n||"?")[0].toUpperCase(),0,0)}
-  x.restore()};
- panel(pi,p,140,330,800,1000,-2*Math.PI/180);
- panel(mi,me,60,1150,380,470,5*Math.PI/180);
- // estallido ¡MATCH!
- x.save();x.translate(760,1330);x.rotate(-8*Math.PI/180);x.fillStyle="#FF3B5C";x.strokeStyle="#111";x.lineWidth=12;x.beginPath();for(let i=0;i<28;i++){const r=i%2?150:250,t=i/28*Math.PI*2;x.lineTo(Math.cos(t)*r*1.35,Math.sin(t)*r)}x.closePath();x.fill();x.stroke();
- x.fillStyle="#fff";x.font="900 120px Nunito";x.textAlign="center";x.textBaseline="middle";x.lineWidth=14;x.strokeText("¡MATCH!",0,0);x.fillText("¡MATCH!",0,0);x.restore();
- // título
- x.textAlign="center";x.fillStyle="#111";x.font="900 92px Nunito";x.fillText("JOINDER COMICS",W/2,150);
- x.font="900 54px Nunito";x.fillStyle="#2456C8";x.fillText(`${me.n} + ${p.n}`,W/2,250);
- x.fillStyle="#fff";x.strokeStyle="#111";x.lineWidth=8;rr(x,140,1680,800,150,30);x.fill();x.stroke();
- x.fillStyle="#111";x.font="900 40px Nunito";x.fillText("Continuará en",W/2,1742);x.fillText("«Al final del arcoíris»…",W/2,1792);
+ x.fillStyle="#F7F1E3";x.fillRect(0,0,W,H);
+ // cabezal de portada
+ x.fillStyle="#E8243C";x.fillRect(0,0,W,250);x.fillStyle="#111";x.fillRect(0,250,W,10);
+ x.save();x.translate(60,48);x.fillStyle="#FFE14D";x.strokeStyle="#111";x.lineWidth=8;x.font="900 104px Nunito";x.textBaseline="top";x.strokeText("JOINDER",0,0);x.fillText("JOINDER",0,0);x.fillStyle="#fff";x.font="900 54px Nunito";x.strokeText("COMICS",8,112);x.fillText("COMICS",8,112);x.restore();
+ x.save();x.fillStyle="#fff";x.strokeStyle="#111";x.lineWidth=6;x.translate(905,128);x.rotate(.12);x.beginPath();x.arc(0,0,92,0,7);x.fill();x.stroke();x.fillStyle="#111";x.textAlign="center";x.font="900 30px Nunito";x.fillText("N.º 1",0,-28);x.font="900 52px Nunito";x.fillText("$0",0,26);x.font="800 17px Nunito";x.fillText("EDICIÓN AZUL",0,58);x.restore();
+ const lineOf=()=>{const s=SCRIPTS[p.id];return s&&s.n&&s.n.start?String(s.n.start.m[0]).split("{yo}").join(me.n):p.bio};
+ const frame=(X,Y,w,h)=>{x.fillStyle="#111";x.fillRect(X-8,Y-8,w+16,h+16)};
+ const put=(img,who,X,Y,w,h)=>{frame(X,Y,w,h);if(img)x.drawImage(inkify(img,w,h),X,Y);else{dotsBg(x,X,Y,w,h,who.c,"rgba(0,0,0,.18)");x.fillStyle="#fff";x.strokeStyle="#111";x.lineWidth=8;x.font=`900 ${Math.min(w,h)*.45}px Nunito`;x.textAlign="center";x.textBaseline="middle";x.strokeText((who.n||"?")[0].toUpperCase(),X+w/2,Y+h/2);x.fillText((who.n||"?")[0].toUpperCase(),X+w/2,Y+h/2)}};
+ // viñeta 1: tú
+ const g=28;put(mi,me,g+8,290,440,560);capbox(x,g+8,290,440,52,"Mientras tanto, en Joinder…");
+ bubble(x,745,430,500,220,"¿Y si le doy match?",[500,600],true);
+ // viñeta 2: tu match, grande
+ put(pi,p,g+8,900,W-2*(g+8),700);capbox(x,g+8,900,520,52,`${p.n}, ${p.age||18} · ${p.d}`.slice(0,34));
+ bubble(x,W-300,850,540,170,lineOf(),[W-250,1010],false);
+ // estallido
+ x.save();x.translate(W/2,1700);x.rotate(-.06);x.fillStyle="#FF3B5C";x.strokeStyle="#111";x.lineWidth=10;x.beginPath();for(let i=0;i<32;i++){const r=i%2?110:175,t=i/32*Math.PI*2;x.lineTo(Math.cos(t)*r*2.4,Math.sin(t)*r)}x.closePath();x.fill();x.stroke();
+ x.fillStyle="#FFE14D";x.font="900 128px Nunito";x.textAlign="center";x.textBaseline="middle";x.lineWidth=16;x.strokeText("¡MATCH!",0,6);x.fillText("¡MATCH!",0,6);x.restore();
+ // pie
+ x.fillStyle="#111";x.fillRect(0,H-90,W,90);x.fillStyle="#fff";x.font="900 32px Nunito";x.textAlign="center";x.textBaseline="middle";x.fillText("CONTINUARÁ EN «AL FINAL DEL ARCOÍRIS» · AZUL · 14 FEB",W/2,H-45);
  return new Promise(r=>cv.toBlob(r,"image/png"))}
 function onboard(){
  document.getElementById("onb")?.remove();
