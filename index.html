@@ -865,7 +865,8 @@ function onboard(){
   const n=el.querySelector("#onb-n").value.trim(),f=el.querySelector("#onb-f").value.trim(),ok=el.querySelector("#onb-18").checked,er=el.querySelector("#onb-e");
   if(!n){er.textContent="Ponte un apodo, aunque sea inventado.";er.hidden=false;return}
   if(!ok){er.textContent="Joinder es solo para mayores de 18.";er.hidden=false;return}
-  S.me={n,c:el.dataset.c,f,photo};saveMe();el.remove();render()});
+  const first=!S.me;S.me={n,c:el.dataset.c,f,photo};saveMe();el.remove();render();
+  if(first){try{const a=new Audio("audio/bienvenida.mp3");a.volume=.8;a.play().catch(()=>{})}catch(_){}}});
 }
 const SCRIPTS={
  pepe:{cta:"Ve a Pepe en Azul · desde el Cap. 1",n:{
