@@ -2,14 +2,15 @@
   "name": "joinder-azul-video",
   "private": true,
   "scripts": {
-    "fotos": "mkdir -p public/fotos && cp ../../fotos/*.jpg public/fotos/",
+    "fotos": "mkdir -p public/fotos && cp ../../fotos/*.jpg public/fotos/ && cp ../../icon-192.png public/",
     "studio": "npm run fotos && remotion studio",
-    "render": "npm run fotos && remotion render src/index.ts Estreno out/estreno-azul.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    "render": "npm run fotos && remotion render src/index.ts Estreno out/estreno-azul.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell && remotion render src/index.ts Expectativa out/expectativa.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
   },
   "dependencies": {
     "@fontsource/nunito": "5.1.0",
     "@fontsource/poppins": "5.1.0",
     "@remotion/cli": "4.0.242",
+    "qrcode": "^1.5.4",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "remotion": "4.0.242"

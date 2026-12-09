@@ -41,7 +41,7 @@ const Arquito: React.FC<{ progress: number }> = ({ progress }) => (
   </svg>
 );
 
-const Logo: React.FC<{ size: number; arc: number }> = ({ size, arc }) => (
+export const Logo: React.FC<{ size: number; arc: number }> = ({ size, arc }) => (
   <span style={{ fontFamily: "Poppins", fontWeight: 600, fontSize: size, letterSpacing: "-.02em", lineHeight: 1, color: "#fff" }}>
     Joinde<span style={{ position: "relative", display: "inline-block" }}>r<Arquito progress={arc} /></span>
   </span>
