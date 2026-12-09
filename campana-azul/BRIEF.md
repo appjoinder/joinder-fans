@@ -138,8 +138,11 @@ npm run studio                   # editar el video con vista previa
 
 ## 8. Pendientes y riesgos
 
+La lista completa y al día está en **`PENDIENTES.md`**.
+
+
 - **Derechos:** confirmar que los retratos de `fotos/` se pueden usar en publicidad de redes, y no solo dentro del sitio.
 - **Música:** el MP4 sale sin audio a propósito. La canción de AFA se pone en la plataforma.
 - **Remotion:** su licencia es gratuita para personas y empresas de hasta 3 empleados; si quien publica es una empresa más grande, necesita licencia de empresa.
-- **Dominio:** la liga actual es `joinder-fans.vercel.app`. Si consiguen un dominio propio (por ejemplo, uno corto con «joinder»), hay que regenerar los pósters con QR.
+- **Dominio:** la liga actual es `joinder-fans.vercel.app`. Opciones, precios y pasos en `PENDIENTES.md`.
 - **Etapa 3 (Higgsfield):** si quieres clips nuevos (por ejemplo, tomas de la Sede o de la prepa), dime y preparo el plan de tomas con su costo en créditos **antes** de generar nada.
