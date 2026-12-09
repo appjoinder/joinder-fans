@@ -22,7 +22,7 @@ if (typeof window !== "undefined") {
 const pop = (f, fps, delay = 0) => spring({ frame: f - delay, fps, config: { damping: 12, stiffness: 140, mass: 0.6 } });
 
 // Logo de Joinder, el mismo SVG de la app.
-const Logo = ({ size }) => (
+export const Logo = ({ size }) => (
   <svg width={size} height={size} viewBox="0 0 512 512">
     <rect width="512" height="512" rx="114" fill="#1E2347" />
     <defs>
@@ -40,7 +40,7 @@ const Logo = ({ size }) => (
 );
 
 // «Joinder» con el arquito arcoíris sobre la r, como en la app.
-const Marca = ({ size }) => (
+export const Marca = ({ size }) => (
   <span style={{ fontFamily: FONT, fontWeight: 600, fontSize: size, lineHeight: 1, letterSpacing: "-.02em", color: INK }}>
     Joinde<span style={{ position: "relative", display: "inline-block" }}>r
       <svg viewBox="0 0 60 40" style={{ position: "absolute", left: "-.02em", top: "-.08em", width: ".7em", height: ".47em" }}>
