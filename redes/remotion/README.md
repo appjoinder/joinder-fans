@@ -1,6 +1,6 @@
 # Reels de AFA con Remotion
 
-Plantilla vertical 1080×1920, 37 s: gancho (2.5 s), 3 pasos (8.5 s c/u) y cierre con «Comenta».
+Plantilla vertical 1080×1920, 34 s: gancho (2.5 s), 3 pasos (8.5 s c/u) con perfiles de Joinder y cierre solo con Joinder (6 s) con su sonido de marca (`sonido/joinder.py`).
 Colores de Joinder (azul noche #1E2347, verde agua #159A8C, rosa #D96C85, arcoíris) y Poppins.
 
 - Guiones: `src/guiones.js` (uno por video; `foto` es el nombre de `fotos/<id>.jpg` del sitio).

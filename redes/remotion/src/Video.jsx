@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, continueRender, delayRender } from "remotion";
+import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, continueRender, delayRender } from "remotion";
 import { PERFILES } from "./perfiles.js";
 
 // Marca Joinder: azul noche, verde agua y rosa de HOMOS, arcoíris del logo.
@@ -8,9 +8,10 @@ const RAINBOW = "linear-gradient(90deg,#FF4D7A,#FF8A1F,#FFC81E,#2BCB6E,#1EA2FF,#
 const FONT = "Poppins, 'Noto Color Emoji', sans-serif";
 const MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
-// Tiempos (30 fps): gancho 2.5 s · 3 pasos de 8.5 s · pregunta 4.5 s · tarjeta Joinder 4.5 s = 37 s
-const H = 75, S = 255, Q = 135, J = 135;
-export const DUR = H + 3 * S + Q + J;
+// Tiempos (30 fps): gancho 2.5 s · 3 pasos de 8.5 s · cierre con Joinder 6 s = 34 s
+const H = 75, S = 255, J = 180;
+export const DUR = H + 3 * S + J;
+const LIKE = 72; // cuadro del paso en que se llena el corazón (y suena el like)
 
 const fontHandle = typeof window !== "undefined" ? delayRender("fuentes") : null;
 if (typeof window !== "undefined") {
@@ -83,7 +84,7 @@ const Palabras = ({ texto, size, delay = 0, color = INK }) => {
 };
 
 // Tarjeta de perfil de Joinder: foto, nombre, edad, distancia y el corazón que se llena (le das like).
-const Perfil = ({ id, w = 500, delay = 0, rot = -3, publica, like = 60 }) => {
+const Perfil = ({ id, w = 500, delay = 0, rot = -3, publica, like = LIKE - 12 }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
   const p = PERFILES[id] || { n: id, c: TEAL };
   const e = pop(f, fps, delay), lk = pop(f, fps, delay + like);
@@ -135,21 +136,9 @@ const Paso = ({ p, n, publica }) => {
         </div>
         <div style={{ marginTop: 34, padding: "0 70px" }}><Palabras texto={p.titulo} size={p.titulo.length > 26 ? 82 : 98} delay={6} /></div>
         <div style={{ marginTop: 40 }}><Perfil id={p.foto} w={500} delay={12} rot={n % 2 ? -3 : 3} publica={publica} /></div>
+        <Sequence from={LIKE} durationInFrames={30}><Audio src={staticFile("sonido/joinder-like.wav")} volume={0.7} /></Sequence>
         <div style={{ marginTop: 36, padding: "18px 40px", maxWidth: 900, borderRadius: 30, background: "#000000aa", fontFamily: FONT, fontWeight: 600, fontSize: 52, lineHeight: 1.2, color: INK, textAlign: "center", opacity: sub, transform: `translateY(${(1 - sub) * 40}px)` }}>{p.sub}</div>
       </AbsoluteFill>
-    </AbsoluteFill>
-  );
-};
-
-const Pregunta = ({ g }) => {
-  const f = useCurrentFrame(); const { fps } = useVideoConfig();
-  const b = pop(f, fps, 24), s = pop(f, fps, 14);
-  const bote = Math.abs(Math.sin(f / 7)) * 18;
-  return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: "0 80px", gap: 50 }}>
-      <Palabras texto={g.cierre} size={g.cierre.length > 30 ? 96 : 124} />
-      <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 56, color: INK, textAlign: "center", lineHeight: 1.25, opacity: s, transform: `translateY(${(1 - s) * 30}px)`, maxWidth: 900 }}>{g.cierreSub}</div>
-      <div style={{ transform: `scale(${b}) translateY(${-bote}px)`, padding: "24px 46px", borderRadius: 60, background: "#ffffff22", border: "3px solid #fff6", fontFamily: FONT, fontWeight: 800, fontSize: 54, color: "#fff" }}>💬 Comenta</div>
     </AbsoluteFill>
   );
 };
@@ -172,15 +161,14 @@ const TarjetaJoinder = ({ g }) => {
 
 export const Video = ({ g }) => {
   const f = useCurrentFrame();
-  const fin = f >= H + 3 * S + Q;
+  const fin = f >= H + 3 * S;
   return (
     <AbsoluteFill style={{ background: BG }}>
       <Sequence durationInFrames={H}><Fondo /><Gancho g={g} /></Sequence>
       {g.pasos.map((p, i) => (
         <Sequence key={i} from={H + i * S} durationInFrames={S}><Paso p={p} n={i + 1} publica={g.publica} /></Sequence>
       ))}
-      <Sequence from={H + 3 * S} durationInFrames={Q}><Fondo color={PINK} /><Pregunta g={g} /></Sequence>
-      <Sequence from={H + 3 * S + Q}><Fondo color="#8B5CFF" /><TarjetaJoinder g={g} /></Sequence>
+      <Sequence from={H + 3 * S}><Fondo color="#8B5CFF" /><TarjetaJoinder g={g} /><Audio src={staticFile("sonido/joinder-logo.wav")} /></Sequence>
       <Progreso />
       {!fin && (
         <div style={{ position: "absolute", bottom: 290, width: "100%", display: "flex", justifyContent: "center", alignItems: "center", gap: 14 }}>

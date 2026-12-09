@@ -2,11 +2,15 @@ import { bundle } from "@remotion/bundler";
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import path from "node:path";
 import { cpSync, mkdirSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 // public/ se arma aquí: fotos del sitio y Poppins de @fontsource.
 mkdirSync("public/fonts", { recursive: true });
 cpSync("../../fotos", "public/fotos", { recursive: true });
 for (const w of [600, 800]) cpSync(`node_modules/@fontsource/poppins/files/poppins-latin-${w}-normal.woff2`, `public/fonts/poppins-latin-${w}-normal.woff2`);
 mkdirSync("out/stills", { recursive: true });
+// Sonido de marca de Joinder (sintetizado, ver sonido/joinder.py).
+mkdirSync("public/sonido", { recursive: true });
+execFileSync("python3", ["sonido/joinder.py", "public/sonido"]);
 const BROWSER = process.env.REMOTION_BROWSER || undefined; // vacío: Remotion baja su propio Chrome
 const [mode, only] = process.argv.slice(2);
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.js"), publicDir: path.resolve("public") });
