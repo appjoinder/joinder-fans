@@ -18,7 +18,7 @@
 <meta property="og:image" content="favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Poppins:wght@600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a fan toy that behaves like a real app
    IDEA the actual Joinder phone app from the series, in Spanish
@@ -505,36 +505,51 @@ async function saveStory(btn){
 }
 // ---------- Café de Jano: imagen del vaso
 const DRINKS={c1:["Americano","«lo de siempre»","#6B4226"],c2:["Latte con canela","con corazón en la espuma","#C8A27A"],c3:["Frappé rosa","con chispas y crema extra","#FF8FC7"]};
+// ---------- Vaso de la Sede Arcoíris × Joinder (foto base + nombre y pedido encima)
+const COLD=["refresher","frappe","azul","matcha"],TINT={azul:[198,.9],matcha:[88,.55]};
+function tintCup(x,hue,satK){const X=200,Y=820,w=700,h=850,d=x.getImageData(X,Y,w,h),a=d.data;
+ const inCup=(px,py)=>{const t=Math.max(0,Math.min(1,(py-60)/(h-60))),l=220+(285-220)*t,r=870+(800-870)*t;return py>40&&px+X>l&&px+X<r};
+ for(let p=0,i=0;i<a.length;i+=4,p++){const px=p%w,py=(p/w)|0;if(!inCup(px,py))continue;
+  const r=a[i]/255,g=a[i+1]/255,b=a[i+2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),v=mx,s=mx?(mx-mn)/mx:0;if(s<.1)continue;let H=0;const dd=mx-mn;if(dd){H=mx===r?((g-b)/dd)%6:mx===g?(b-r)/dd+2:(r-g)/dd+4;H*=60;if(H<0)H+=360}
+  if(!(H>300||H<40))continue;
+  const S=Math.min(1,s*satK),nh=hue/60,c=v*S,xx=c*(1-Math.abs(nh%2-1)),m=v-c;let R=0,G=0,B=0;const k=Math.floor(nh)%6;[[c,xx,0],[xx,c,0],[0,c,xx],[0,xx,c],[xx,0,c],[c,0,xx]].forEach((t,q)=>{if(q===k){[R,G,B]=t}});
+  a[i]=(R+m)*255;a[i+1]=(G+m)*255;a[i+2]=(B+m)*255}
+ x.putImageData(d,X,Y)}
+function markerText(x,t,cx,cy,maxW,size,rot,col){x.save();x.translate(cx,cy);x.rotate(rot);let fs=size;x.font=`${fs}px "Permanent Marker"`;while(x.measureText(t).width>maxW&&fs>30){fs-=4;x.font=`${fs}px "Permanent Marker"`}x.fillStyle=col||"rgba(20,20,24,.92)";x.textAlign="center";x.textBaseline="middle";x.fillText(t,0,0);x.restore();return fs}
 async function cupPNG(o){
- await Promise.all(["900 80px Nunito","800 40px Nunito","600 60px Poppins"].map(f=>document.fonts.load(f).catch(()=>{})));
- const me=meP(),dk=o?[o.name,o.desc,o.pan]:(DRINKS[tst("cafe").drink]||DRINKS.c1),logo=await loadImg("icon-192.png"),jp=await loadImg("fotos/jano.jpg");
+ await Promise.all(['40px "Permanent Marker"',"900 40px Nunito","800 40px Nunito","700 30px Nunito"].map(f=>document.fonts.load(f).catch(()=>{})));
+ const me=meP(),ord=o||{name:(DRINKS[tst("cafe").drink]||DRINKS.c1)[0],desc:"",pan:"",d:tst("cafe").drink==="c3"?"frappe":"latte"},cold=COLD.includes(ord.d),
+  [base,jp]=await Promise.all([loadImg(cold?"fotos/vaso-frio.jpg":"fotos/vaso-caliente.jpg"),loadImg("fotos/jano.jpg")]);
  const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
- let g=x.createRadialGradient(W/2,0,0,W/2,0,H*.85);g.addColorStop(0,"#323970");g.addColorStop(.6,"#1E2347");g.addColorStop(1,"#141838");x.fillStyle=g;x.fillRect(0,0,W,H);
- x.textAlign="center";x.fillStyle="#fff";x.font="900 84px Nunito";x.fillText("Café gratis",W/2,210);
- x.fillStyle="#B9BEDF";x.font="800 46px Nunito";x.fillText("en la Sede Arcoíris",W/2,276);
- // vaso
- const top=430,bot=1340,tw=560,bw=420,cx=W/2;
- x.fillStyle="#F4EFE6";x.beginPath();x.moveTo(cx-tw/2,top);x.lineTo(cx+tw/2,top);x.lineTo(cx+bw/2,bot);x.quadraticCurveTo(cx,bot+26,cx-bw/2,bot);x.closePath();x.fill();
- x.fillStyle="#FFFFFF";rr(x,cx-tw/2-30,top-70,tw+60,80,30);x.fill();x.fillStyle="#E6E0D6";rr(x,cx-tw/2+10,top-110,tw-20,50,22);x.fill();
- // manga con el color del perfil
- const s1=top+330,s2=top+640,w1=tw-(tw-bw)*(s1-top)/(bot-top),w2=tw-(tw-bw)*(s2-top)/(bot-top);
- x.fillStyle=me.c;x.beginPath();x.moveTo(cx-w1/2-6,s1);x.lineTo(cx+w1/2+6,s1);x.lineTo(cx+w2/2+6,s2);x.lineTo(cx-w2/2-6,s2);x.closePath();x.fill();
- if(logo){x.save();rr(x,cx-60,s1+60,120,120,28);x.clip();x.drawImage(logo,cx-60,s1+60,120,120);x.restore()}
- x.fillStyle="#fff";x.font="600 54px Poppins";x.fillText("Joinder",cx,s1+250);
- // nombre a mano
- x.save();x.translate(cx,top+190);x.rotate(-4*Math.PI/180);x.fillStyle="#1E2347";let fs=120;x.font=`900 ${fs}px Nunito`;while(x.measureText(me.n).width>tw-90&&fs>50){fs-=6;x.font=`900 ${fs}px Nunito`}x.fillText(me.n,0,0);
- x.strokeStyle="#FF3B5C";x.lineWidth=8;x.lineCap="round";const nw=Math.min(x.measureText(me.n).width,tw-90);x.beginPath();x.moveTo(-nw/2,26);x.quadraticCurveTo(0,44,nw/2,22);x.stroke();x.restore();
- x.fillStyle="#2BCB6E";x.font="900 52px Nunito";x.fillText("✓",cx+tw/2-40,top+70);
- // bebida
- x.fillStyle="#fff";let df=76;x.font=`900 ${df}px Nunito`;while(x.measureText(dk[0]).width>980&&df>44){df-=4;x.font=`900 ${df}px Nunito`}x.fillText(dk[0],W/2,1480);
- x.fillStyle="#B9BEDF";df=42;x.font=`800 ${df}px Nunito`;while(x.measureText(dk[1]).width>980&&df>28){df-=2;x.font=`800 ${df}px Nunito`}x.fillText(dk[1],W/2,1540);if(o&&o.pan){x.font="800 36px Nunito";x.fillText("+ "+o.pan,W/2,1592)}
- // Jano
- if(jp){x.save();x.beginPath();x.arc(W/2-250,1690,58,0,7);x.clip();cover(x,jp,W/2-308,1632,116,116);x.restore();x.strokeStyle="#1F3A5F";x.lineWidth=8;x.beginPath();x.arc(W/2-250,1690,62,0,7);x.stroke()}
- x.textAlign="left";x.fillStyle="#fff";x.font="900 40px Nunito";x.fillText("Preparado por Jano",W/2-170,1682);
- x.fillStyle="#B9BEDF";x.font="800 32px Nunito";x.fillText("con tu nombre bien escrito",W/2-170,1726);
- g=x.createLinearGradient(0,0,W,0);["#FF4D7A","#FF8A1F","#FFC81E","#2BCB6E","#1EA2FF","#8B5CFF"].forEach((c,i)=>g.addColorStop(i/5,c));x.fillStyle=g;x.fillRect(0,H-20,W,20);
- return new Promise(r=>cv.toBlob(r,"image/png"));
-}
+ if(base)x.drawImage(base,0,0,W,H);else{x.fillStyle="#1E2347";x.fillRect(0,0,W,H)}
+ if(cold&&TINT[ord.d])tintCup(x,TINT[ord.d][0],TINT[ord.d][1]);
+ const match=by[S.pick]||by[S.matches[0]];
+ if(cold){
+  // etiqueta impresa de pedido
+  const L=335,T=1062,R=757,B=1484;x.save();x.beginPath();x.moveTo(L,T);x.lineTo(R,T);x.lineTo(R-22,B);x.lineTo(L+22,B);x.closePath();x.clip();
+  x.fillStyle="#1d1d22";x.textAlign="left";x.textBaseline="alphabetic";const lx=L+34;let yy=T+62;
+  x.font="800 26px ui-monospace,Menlo,Consolas,monospace";x.fillText("SEDE ARCOÍRIS × JOINDER",lx,yy);yy+=18;x.fillRect(lx,yy,R-L-68,3);yy+=70;
+  let fs=64;x.font=`900 ${fs}px Nunito`;while(x.measureText(me.n.toUpperCase()).width>R-L-70&&fs>34){fs-=4;x.font=`900 ${fs}px Nunito`}x.fillText(me.n.toUpperCase(),lx,yy);yy+=52;
+  x.font="800 30px ui-monospace,Menlo,Consolas,monospace";const wrap=(t)=>{const w=t.split(" ");let line="";for(const k of w){const tt=line?line+" "+k:k;if(x.measureText(tt).width>R-L-80&&line){x.fillText(line,lx,yy);yy+=38;line=k}else line=tt}if(line){x.fillText(line,lx,yy);yy+=38}};
+  wrap(String(ord.name).split(" · ")[0]);x.font="700 24px ui-monospace,Menlo,Consolas,monospace";wrap(ord.desc||"");if(ord.pan)wrap("+ "+ord.pan);
+  yy+=4;x.fillRect(lx,yy,R-L-68,2);yy+=34;x.font="800 24px ui-monospace,Menlo,Consolas,monospace";if(match)wrap("Tu match: "+match.n+" 💘");wrap("Total: $0 ¡Invita la Sede!".length>22?"Total: $0":"Total: $0");x.restore();
+ }else{
+  // escrito a mano por Jano
+  markerText(x,me.n,600,880,370,104,-0.12);
+  x.save();x.strokeStyle="rgba(232,36,90,.9)";x.lineWidth=7;x.lineCap="round";x.beginPath();x.moveTo(440,955);x.quadraticCurveTo(600,985,770,925);x.stroke();x.restore();
+  markerText(x,ord.name,590,1005,380,46,-0.08,"rgba(20,20,24,.85)");
+  // corazón en el círculo
+  x.save();x.translate(279,838);x.strokeStyle="rgba(232,36,90,.95)";x.lineWidth=7;x.lineJoin="round";x.beginPath();x.moveTo(0,22);x.bezierCurveTo(-40,-4,-22,-36,0,-14);x.bezierCurveTo(22,-36,40,-4,0,22);x.stroke();x.restore();
+  // palomitas en las casillas
+  [[830,783],[826,853],[819,923],[812,992]].slice(0,ord.pan?4:3).forEach(([bx,by2])=>{x.save();x.strokeStyle="rgba(20,20,24,.9)";x.lineWidth=7;x.lineCap="round";x.beginPath();x.moveTo(bx-14,by2);x.lineTo(bx-2,by2+14);x.lineTo(bx+22,by2-18);x.stroke();x.restore()});
+ }
+ // pie con Jano
+ const g=x.createLinearGradient(0,H-330,0,H);g.addColorStop(0,"rgba(20,22,51,0)");g.addColorStop(.45,"rgba(20,22,51,.85)");g.addColorStop(1,"rgba(20,22,51,.97)");x.fillStyle=g;x.fillRect(0,H-330,W,330);
+ if(jp){x.save();x.beginPath();x.arc(150,H-120,56,0,7);x.clip();cover(x,jp,94,H-176,112,112);x.restore();x.strokeStyle="#FF2E93";x.lineWidth=6;x.beginPath();x.arc(150,H-120,58,0,7);x.stroke()}
+ x.textAlign="left";x.fillStyle="#fff";x.font="900 44px Nunito";x.fillText("Preparado por Jano",230,H-128);
+ x.fillStyle="#E7E9F8";x.font="800 30px Nunito";x.fillText("Sede Arcoíris × Joinder · con tu nombre bien escrito",230,H-82);
+ const rb=x.createLinearGradient(0,0,W,0);["#FF4D7A","#FF8A1F","#FFC81E","#2BCB6E","#1EA2FF","#8B5CFF"].forEach((c,i)=>rb.addColorStop(i/5,c));x.fillStyle=rb;x.fillRect(0,H-16,W,16);
+ return new Promise(r=>cv.toBlob(r,"image/png"))}
 async function shareBlob(btn,make,name){const old=btn.textContent;btn.disabled=true;btn.textContent="Preparando…";
  try{const b=await make(),file=new File([b],name,{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}}
@@ -1040,7 +1055,7 @@ app.addEventListener("click",e=>{
  else if(d.mp!==undefined){ORD.pan=d.mp;drawMenu()}
  else if(d.go==="mrep"){Object.assign(ORD,LAST);mOrder()}
  else if(d.go==="mpedir"){if(ORD.d)mOrder()}
- else if(d.go==="mcup"){const b=bev(ORD.d),pan=MENU.pan.find(p=>p[0]===ORD.pan);shareBlob(t,()=>cupPNG({name:b[2],desc:ordDesc(ORD),pan:ORD.pan?pan[2]:""}),"joinder-cafe.png")}
+ else if(d.go==="mcup"){const b=bev(ORD.d),pan=MENU.pan.find(p=>p[0]===ORD.pan);shareBlob(t,()=>cupPNG({name:b[2],desc:ordDesc(ORD),pan:ORD.pan?pan[2]:"",d:ORD.d}),"joinder-cafe.png")}
  else if(d.go==="codes"){CMSG=null;openCodes()}
  else if(d.go==="ticket"){shareBlob(t,ticketPNG,"joinder-boleto.png")}
  else if(d.go==="farol"){const id=S.pick||S.matches[0]||"pepe";shareBlob(t,()=>storyPNG(by[id],{title:"Bajo el farol, mi match es…",stars:true}),"joinder-farol.png")}
