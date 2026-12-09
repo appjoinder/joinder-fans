@@ -51,3 +51,7 @@ Se ve y se usa como una app de celular, en español de México. La voz y el tono
 - Respeta el estilo compacto del código (una línea por perfil o entrada). No metas frameworks ni archivos nuevos de JS o CSS.
 - Antes de dar algo por hecho, abre la página (Playwright con viewport de celular) y prueba con `JOINDERPRUEBA`.
 - Toda fecha nueva lleva hora de CDMX. Revisa que la cuenta regresiva y lo que se desbloquea cuadren con `ARR` y `EPS`.
+
+## Skills del proyecto (`.claude/skills/`)
+- `/nuevo-personaje`: agrega un perfil y toca todo lo que depende de su `id`.
+- `/nota-la-j`: escribe la nota semanal de HOMOS y la agrega a `NOTAS`.
