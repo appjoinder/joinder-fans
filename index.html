@@ -519,20 +519,23 @@ function markerText(x,t,cx,cy,maxW,size,rot,col){x.save();x.translate(cx,cy);x.r
 async function cupPNG(o){
  await Promise.all(['40px "Permanent Marker"',"900 40px Nunito","800 40px Nunito","700 30px Nunito"].map(f=>document.fonts.load(f).catch(()=>{})));
  const me=meP(),ord=o||{name:(DRINKS[tst("cafe").drink]||DRINKS.c1)[0],desc:"",pan:"",d:tst("cafe").drink==="c3"?"frappe":"latte"},cold=COLD.includes(ord.d),
-  [base,jp]=await Promise.all([loadImg(cold?"fotos/vaso-frio.jpg":"fotos/vaso-caliente.jpg"),loadImg("fotos/jano.jpg")]);
+  [base,jp,emb]=await Promise.all([loadImg(cold?"fotos/vaso-frio.jpg":"fotos/vaso-caliente.jpg"),loadImg("fotos/jano.jpg"),cold?loadImg("fotos/emblema.png"):null]);
  const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
  if(base)x.drawImage(base,0,0,W,H);else{x.fillStyle="#1E2347";x.fillRect(0,0,W,H)}
  if(cold&&TINT[ord.d])tintCup(x,TINT[ord.d][0],TINT[ord.d][1]);
  const match=by[S.pick]||by[S.matches[0]];
  if(cold){
-  // etiqueta impresa de pedido
-  const L=335,T=1062,R=757,B=1484;x.save();x.beginPath();x.moveTo(L,T);x.lineTo(R,T);x.lineTo(R-22,B);x.lineTo(L+22,B);x.closePath();x.clip();
-  x.fillStyle="#1d1d22";x.textAlign="left";x.textBaseline="alphabetic";const lx=L+34;let yy=T+62;
-  x.font="800 26px ui-monospace,Menlo,Consolas,monospace";x.fillText("SEDE ARCOÍRIS × JOINDER",lx,yy);yy+=18;x.fillRect(lx,yy,R-L-68,3);yy+=70;
-  let fs=64;x.font=`900 ${fs}px Nunito`;while(x.measureText(me.n.toUpperCase()).width>R-L-70&&fs>34){fs-=4;x.font=`900 ${fs}px Nunito`}x.fillText(me.n.toUpperCase(),lx,yy);yy+=52;
-  x.font="800 30px ui-monospace,Menlo,Consolas,monospace";const wrap=(t)=>{const w=t.split(" ");let line="";for(const k of w){const tt=line?line+" "+k:k;if(x.measureText(tt).width>R-L-80&&line){x.fillText(line,lx,yy);yy+=38;line=k}else line=tt}if(line){x.fillText(line,lx,yy);yy+=38}};
-  wrap(String(ord.name).split(" · ")[0]);x.font="700 24px ui-monospace,Menlo,Consolas,monospace";wrap(ord.desc||"");if(ord.pan)wrap("+ "+ord.pan);
-  yy+=4;x.fillRect(lx,yy,R-L-68,2);yy+=34;x.font="800 24px ui-monospace,Menlo,Consolas,monospace";if(match)wrap("Tu match: "+match.n+" 💘");wrap("Total: $0 ¡Invita la Sede!".length>22?"Total: $0":"Total: $0");x.restore();
+  // emblema impreso en el vaso
+  if(emb){x.save();x.globalAlpha=.93;x.drawImage(emb,346,1125,400,400);x.restore()}
+  // calcomanía de pedido a un costado
+  const SW=310,SH=270;x.save();x.translate(688,990);x.rotate(.07);x.shadowColor="rgba(0,0,0,.25)";x.shadowBlur=14;x.shadowOffsetY=4;
+  x.fillStyle="#FBFAF6";x.fillRect(-SW/2,-SH/2,SW,SH);x.shadowColor="transparent";x.beginPath();x.rect(-SW/2,-SH/2,SW,SH);x.clip();
+  x.fillStyle="#1d1d22";x.textAlign="left";x.textBaseline="alphabetic";const lx=-SW/2+20,mw=SW-40,mono="ui-monospace,Menlo,Consolas,monospace";let yy=-SH/2+36;
+  x.font=`800 17px ${mono}`;x.fillText("SEDE ARCOÍRIS × JOINDER",lx,yy);yy+=10;x.fillRect(lx,yy,mw,2);yy+=46;
+  let fs=44;x.font=`900 ${fs}px Nunito`;while(x.measureText(me.n.toUpperCase()).width>mw&&fs>24){fs-=2;x.font=`900 ${fs}px Nunito`}x.fillText(me.n.toUpperCase(),lx,yy);yy+=34;
+  const wrap=(t,lh)=>{const w=String(t).split(" ");let line="";for(const k of w){const tt=line?line+" "+k:k;if(x.measureText(tt).width>mw&&line){x.fillText(line,lx,yy);yy+=lh;line=k}else line=tt}if(line){x.fillText(line,lx,yy);yy+=lh}};
+  x.font=`800 21px ${mono}`;wrap(String(ord.name).split(" · ")[0],26);x.font=`700 16px ${mono}`;wrap(ord.desc||"",21);if(ord.pan)wrap("+ "+ord.pan,21);
+  yy+=2;x.fillRect(lx,yy,mw,2);yy+=26;x.font=`800 17px ${mono}`;if(match)wrap("Tu match: "+match.n+" 💘",22);wrap("Total: $0",22);x.restore();
  }else{
   // escrito a mano por Jano
   markerText(x,me.n,600,880,370,104,-0.12);
