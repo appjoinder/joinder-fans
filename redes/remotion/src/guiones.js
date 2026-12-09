@@ -2,7 +2,7 @@
 // Colores de personaje = los mismos que usa Joinder en su perfil.
 export const GUIONES = [
   {
-    id: "01-crush-mensajes",
+    id: "01-crush-mensajes", publica: "2026-12-15", cta: "¿Quién es tu match?", ctaSub: "Haz el quiz en Joinder",
     gancho: "Dime cómo contestas un mensaje y te digo quién eres",
     gEmoji: "📱",
     pasos: [
@@ -14,7 +14,7 @@ export const GUIONES = [
     cierreSub: "Escríbelo en comentarios. Si eres los tres, te entiendo.",
   },
   {
-    id: "02-mejor-amigo",
+    id: "02-mejor-amigo", publica: "2026-12-14", cta: "Nando llega a Joinder el 10 de enero", ctaSub: "Entra antes y descubre tu match",
     gancho: "Si te pasan estas 3 cosas con tu mejor amigo, ya valiste",
     gEmoji: "🫣",
     pasos: [
@@ -26,7 +26,7 @@ export const GUIONES = [
     cierreSub: "Pon en comentarios cuántas: 1, 2 o 3.",
   },
   {
-    id: "03-cafe",
+    id: "03-cafe", publica: "2026-12-16", cta: "Pide tu café en Joinder", ctaSub: "Jano te lo prepara con tu nombre",
     gancho: "Tu café dice más de ti que tu horóscopo",
     gEmoji: "☕",
     pasos: [
@@ -38,7 +38,7 @@ export const GUIONES = [
     cierreSub: "Comenta tu orden. Jano te la escribe con tu nombre bien escrito.",
   },
   {
-    id: "04-kevin-existe",
+    id: "04-kevin-existe", publica: "2026-12-17", cta: "Kevin llega a Joinder el 17 de enero", ctaSub: "¿Llegará? Entra y lo averiguas",
     gancho: "Nadie ha visto al novio de Ana. Nadie.",
     gEmoji: "🕵️",
     pasos: [
@@ -50,7 +50,7 @@ export const GUIONES = [
     cierreSub: "Vota en comentarios: 🍁 sí existe · 👻 se lo inventó",
   },
   {
-    id: "05-cierra-el-ciclo",
+    id: "05-cierra-el-ciclo", publica: "2026-12-20", cta: "Escúchala en Joinder", ctaSub: "El soundtrack de Azul, completo",
     gancho: "Hay gente que no se va. La tienes que soltar tú.",
     gEmoji: "🔁",
     pasos: [
@@ -62,7 +62,7 @@ export const GUIONES = [
     cierreSub: "¿A quién se la dedicas? Con nombre o sin nombre, abajo.",
   },
   {
-    id: "06-tu-color",
+    id: "06-tu-color", publica: "2026-12-18", cta: "¿Quién es tu match?", ctaSub: "Haz el quiz en Joinder",
     gancho: "Elige un color sin pensarlo. Ya.",
     gEmoji: "🌈",
     pasos: [
@@ -74,7 +74,7 @@ export const GUIONES = [
     cierreSub: "Comenta tu color y te digo quién es tu match.",
   },
   {
-    id: "07-chisme-la-j",
+    id: "07-chisme-la-j", publica: "2026-12-19", cta: "La nota completa, en Joinder", ctaSub: "Si le das match, sales en la próxima",
     gancho: "Tengo tres chismes y solo puedo contar uno. Mentira: los tres.",
     gEmoji: "📰", gFoto: "laj",
     pasos: [
