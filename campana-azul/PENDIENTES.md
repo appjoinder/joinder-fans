@@ -22,7 +22,13 @@ Vercel no cambia: el sitio sigue publicado ahí y no hay que mudar nada. El domi
 | joinderfans.com | $11.90 | $11.90 | .com clásico |
 | alfinaldelarcoiris.com | $11.90 | $11.90 | Más para la serie que para la app |
 
-Ocupados: joinder.com, joinder.app, joinderapp.com, joinder.me, joinder.xyz.
+**Recomendación de nombre:** `joinder.mx` → se dice fácil en voz alta («joinder punto eme equis»), es corto para pósters y es claramente mexicano. Alternativa barata: `joinderapp.app`, igual que la cuenta @joinderapp. Se descarta `appjoinder` (el orden de las palabras confunde con la cuenta de redes).
+
+**Dónde comprarlo:**
+- **Vercel** (recomendado por sencillez): se conecta solo al proyecto, sin configurar nada. `joinder.mx` ≈ $49.99 USD/año.
+- **Akky** (registrador mexicano de NIC México): `.mx` ≈ $689 MXN/año y `.com.mx` ≈ $249 MXN (precios de oct–nov 2026 según blogs; confirmar en akky.mx). Más barato, pero hay que copiar 2 registros DNS que da Vercel (te guío).
+
+Ocupados: joinder.com, joinder.app, joinderapp.com, joinder.me, joinder.xyz, joinder.net. También libres: appjoinder.com ($11.90), appjoinder.app ($9.99), joinderapp.com.mx ($33.99), joinderapp.net ($13.50).
 Evitar: joinder.lat / .lol / .site / .online (de $1.49–$1.99 suben a $27–$31), joinder.fan (sube a $71.99), joinder.co ($308).
 
 ## 2. Cuando avises del dominio — *me toca a mí*
