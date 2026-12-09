@@ -154,7 +154,7 @@ const TarjetaJoinder = ({ g }) => {
       <div style={{ transform: `scale(${l})` }}><Marca size={120} /></div>
       <div style={{ opacity: t, transform: `translateY(${(1 - t) * 30}px)` }}><Palabras texto={g.cta} size={g.cta.length > 26 ? 76 : 88} delay={10} /></div>
       <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 50, color: MUTE, textAlign: "center", opacity: t }}>{g.ctaSub}</div>
-      <div style={{ transform: `scale(${c})`, padding: "26px 54px", borderRadius: 60, background: RAINBOW, fontFamily: FONT, fontWeight: 800, fontSize: 58, color: "#fff", textShadow: "0 3px 10px #0007", boxShadow: "0 18px 50px #0009" }}>🔗 Link en bio</div>
+      <div style={{ transform: `scale(${c})`, padding: "26px 54px", borderRadius: 60, background: RAINBOW, fontFamily: FONT, fontWeight: 800, fontSize: 58, color: "#fff", textShadow: "0 3px 10px #0007", boxShadow: "0 18px 50px #0009" }}>{g.pill || "📅 Abre el 10 de enero"}</div>
     </AbsoluteFill>
   );
 };

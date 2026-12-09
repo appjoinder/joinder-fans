@@ -3,11 +3,11 @@ import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, us
 import { Logo, Marca } from "./Video.jsx";
 
 // Teaser de expectativa de Joinder (21 s) y «sting» de marca (4 s).
-// Frases: todas salen de la app (index.html). Eslogan propuesto: «Dale match y luego ves.»
+// Frases: de la app y de la parrilla del bloque 1. Eslogan oficial (parrilla): «Únete. Conecta. Haz match.»
 const BG = "#1E2347", INK = "#fff", MUTE = "#B9BEDF", HEART = "#FF4D7A";
 const RAINBOW = "linear-gradient(90deg,#FF4D7A,#FF8A1F,#FFC81E,#2BCB6E,#1EA2FF,#8B5CFF)";
 const FONT = "Poppins, 'Noto Color Emoji', sans-serif";
-export const ESLOGAN = "Dale match y luego ves.";
+export const ESLOGAN = "Únete. Conecta. Haz match.";
 const pop = (f, fps, d = 0, damping = 12) => spring({ frame: f - d, fps, config: { damping, stiffness: 140, mass: 0.6 } });
 const LIKE = () => <Audio src={staticFile("sonido/joinder-like.wav")} volume={0.75} />;
 
@@ -37,8 +37,8 @@ const Latido = () => {
 
 // 2) Notificaciones: frases reales de los chats de Joinder, una tras otra.
 const NOTIS = [
-  ["💘", "Te dio like", "Hay match en el aire"],
-  ["🌙", "Pepe", "¿Estás despierto?"],
+  ["💘", "Te dio like", "Alguien cerca de ti te dio like"],
+  ["🌙", "3:07 a. m.", "¿Estás despierto?"],
   ["📰", "La J", "Hicimos match y eso ya es noticia."],
   ["🤫", "Nuevo match", "Lo que se dice en este chat, se queda en este chat."],
 ];
@@ -65,7 +65,7 @@ const Notis = () => {
 };
 
 // 3) Perfiles misteriosos: fotos borrosas, como los «Personaje misterioso» de la app.
-const MISTERIO = ["nando", "pepe", "beto", "joaquin"];
+const MISTERIO = ["nando", "beto", "rodrigo", "joaquin"];
 const Misterio = () => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
   const t = pop(f, fps, 40);
@@ -111,7 +111,7 @@ export const LogoSonoro = ({ conEslogan = true, extra }) => {
 const Fecha = () => (
   <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 26 }}>
     <div style={{ padding: "18px 44px", borderRadius: 50, background: RAINBOW, fontFamily: FONT, fontWeight: 800, fontSize: 58, color: "#fff", textShadow: "0 3px 10px #0007" }}>10 · enero · 2027</div>
-    <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 44, color: MUTE }}>Al final del arcoíris · 🔗 link en bio</div>
+    <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: 44, color: MUTE }}>Al final del arcoíris · Es ficción, solo +18</div>
   </div>
 );
 
