@@ -141,6 +141,10 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .cols{display:flex;flex-wrap:wrap;gap:10px}
 .col{width:40px;height:40px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}
 .col[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
+.dob{display:grid;grid-template-columns:1fr 1.6fr 1.3fr;gap:8px}
+.dob select{font:700 16px Nunito,sans-serif;color:#fff;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:12px 10px;width:100%;appearance:none;-webkit-appearance:none}
+.dob select:focus{outline:none;border-color:#fff}
+.onbf .note a,#bloq a{color:#fff;font-weight:800}
 .onbf .chk{display:flex;align-items:center;gap:10px;color:#fff;font-size:16px;margin:18px 0 14px}
 .onbf .chk input{width:22px;height:22px;accent-color:#FF4D7A}
 .err{color:#FF8FA8;font-weight:800;margin:0 0 10px}
@@ -417,7 +421,7 @@ function render(){
  }else if(S.tab==="perfil"){
   if(!S.pick)S.pick=pickOne();
   const p=by[S.pick];
-  main.innerHTML=`<div class="me"><span class="av" style="--c:${meP().c}">${ph(meP())}</span><div><h1 style="font-size:28px;margin:0">${esc(meP().n)}</h1><p style="margin:4px 0 8px;font-weight:700">${S.me&&S.me.f?"«"+esc(S.me.f)+"»":"Sin frase todavía"}</p><button class="chip" data-go="edit" style="padding:8px 14px">Editar mi perfil</button></div></div><p class="note" style="text-align:left;margin:-6px 0 16px">Tu perfil y tu foto solo se guardan en este celular. A Joinder no le llega nada.</p>
+  main.innerHTML=`<div class="me"><span class="av" style="--c:${meP().c}">${ph(meP())}</span><div><h1 style="font-size:28px;margin:0">${esc(meP().n)}</h1><p style="margin:4px 0 8px;font-weight:700">${S.me&&S.me.f?"«"+esc(S.me.f)+"»":"Sin frase todavía"}</p><button class="chip" data-go="edit" style="padding:8px 14px">Editar mi perfil</button></div></div><p class="note" style="text-align:left;margin:-6px 0 16px">Tu perfil y tu foto solo se guardan en este celular. A Joinder no le llega nada. <a href="legal.html" target="_blank" rel="noopener" style="color:#fff;font-weight:800">Términos y privacidad</a></p>
   <div class="story" style="--c:${p.c}">
    <div class="lg"><svg width="26" height="26" viewBox="0 0 512 512"><use href="#logo"/></svg><span>Joinde<span class="rr">r</span></span></div>
    <div class="q">Tu match en Joinder es…</div>
@@ -837,6 +841,10 @@ async function comicPNG(p){
  // pie
  x.fillStyle="#111";x.fillRect(0,H-90,W,90);x.fillStyle="#fff";x.font="900 32px Nunito";x.textAlign="center";x.textBaseline="middle";x.fillText("CONTINUARÁ EN «AL FINAL DEL ARCOÍRIS» · AZUL · 14 FEB",W/2,H-45);
  return new Promise(r=>cv.toBlob(r,"image/png"))}
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+function isBlocked(){try{const v=localStorage.getItem("joinder_bloq");if(!v)return false;if(new Date()>=new Date(v)){localStorage.removeItem("joinder_bloq");return false}return true}catch(_){return false}}
+function blocked(){document.getElementById("bloq")?.remove();const el=document.createElement("div");el.className="sheet onb";el.id="bloq";
+ el.innerHTML=`<div class="onbf" style="text-align:center;justify-content:center;min-height:100%"><svg width="84" height="84" viewBox="0 0 512 512" aria-hidden="true" style="align-self:center"><use href="#logo"/></svg><h2>Todavía no</h2><p class="sub" style="text-align:center">Joinder es solo para mayores de 18 años.<br>Aquí te esperamos cuando los cumplas.</p><p class="note"><a href="legal.html#menores" target="_blank" rel="noopener">Por qué pedimos 18 años</a></p></div>`;app.appendChild(el)}
 function onboard(){
  document.getElementById("onb")?.remove();
  const m=S.me||{n:"",c:COLS[0],f:""};
@@ -849,10 +857,10 @@ function onboard(){
   <div class="phrow"><span class="av pv" id="onb-pv"></span><div><label class="chip filebtn">Elegir foto<input type="file" accept="image/*" id="onb-ph"></label> <button type="button" class="chip" id="onb-rm">Quitar</button><p class="note" style="text-align:left;margin:6px 0 0">Tu foto se queda solo en este celular. No se sube a ningún lado.</p></div></div>
   <span class="lab">Tu color</span><div class="cols">${COLS.map(c=>`<button type="button" class="col" data-col="${c}" style="--c:${c}" aria-label="Color ${c}" aria-pressed="${c===m.c}"></button>`).join("")}</div>
   <label for="onb-f">Algo de ti (opcional)</label><input id="onb-f" maxlength="60" placeholder="Ej. Lloro con todas las series" value="${esc(m.f||"")}" autocomplete="off">
-  <label class="chk"><input type="checkbox" id="onb-18" ${S.me?"checked":""}> Tengo 18 años o más</label>
+  ${S.me?"":`<span class="lab">Tu fecha de nacimiento</span><div class="dob"><select id="onb-d" aria-label="Día"><option value="">Día</option>${Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join("")}</select><select id="onb-m" aria-label="Mes"><option value="">Mes</option>${MESES.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}</select><select id="onb-y" aria-label="Año"><option value="">Año</option>${Array.from({length:100},(_,i)=>`<option>${new Date().getFullYear()-i}</option>`).join("")}</select></div><p class="note" style="text-align:left;margin:6px 0 0">Joinder es solo para mayores de 18. Tu fecha no se guarda ni sale de este celular: solo revisamos tu edad.</p>`}
   <p class="err" id="onb-e" hidden></p>
   <button class="btn rb" type="submit">${S.me?"Guardar":"Entrar a Joinder"}</button>
-  <p class="note">Nada de esto sale de tu celular: no pedimos correo ni ubicación, y tu foto no se sube.</p>
+  <p class="note">Nada de esto sale de tu celular: no pedimos correo ni ubicación, y tu foto no se sube.<br>Al entrar aceptas los <a href="legal.html#terminos" target="_blank" rel="noopener">Términos</a> y el <a href="legal.html#privacidad" target="_blank" rel="noopener">Aviso de privacidad</a>.</p>
  </form>`;
  el.dataset.c=m.c;let photo=m.photo||"";
  const pv=()=>{const v=el.querySelector("#onb-pv");v.style.setProperty("--c",el.dataset.c);v.innerHTML=ph({id:"me",n:el.querySelector("#onb-n").value||"?",c:el.dataset.c,photo})};
@@ -862,9 +870,12 @@ function onboard(){
  el.querySelector("#onb-ph").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=600,H=750,c=document.createElement("canvas");c.width=W;c.height=H;const k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;c.getContext("2d").drawImage(im,(W-w)/2,(H-h)/2,w,h);photo=c.toDataURL("image/jpeg",.82);pv()};im.src=r.result};r.readAsDataURL(f)});
  el.addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b)return;el.dataset.c=b.dataset.col;el.querySelectorAll(".col").forEach(x=>x.setAttribute("aria-pressed",x===b));pv()});
  el.querySelector("form").addEventListener("submit",e=>{e.preventDefault();
-  const n=el.querySelector("#onb-n").value.trim(),f=el.querySelector("#onb-f").value.trim(),ok=el.querySelector("#onb-18").checked,er=el.querySelector("#onb-e");
+  const n=el.querySelector("#onb-n").value.trim(),f=el.querySelector("#onb-f").value.trim(),er=el.querySelector("#onb-e");
   if(!n){er.textContent="Ponte un apodo, aunque sea inventado.";er.hidden=false;return}
-  if(!ok){er.textContent="Joinder es solo para mayores de 18.";er.hidden=false;return}
+  if(!S.me){const d=+el.querySelector("#onb-d").value,mo=+el.querySelector("#onb-m").value,y=+el.querySelector("#onb-y").value;
+   if(!d||!mo||!y){er.textContent="Pon tu fecha de nacimiento completa.";er.hidden=false;return}
+   const b=new Date(y,mo-1,d);if(b.getMonth()!==mo-1){er.textContent="Esa fecha no existe. Revísala.";er.hidden=false;return}
+   const t18=new Date(y+18,mo-1,d);if(new Date()<t18){try{localStorage.setItem("joinder_bloq",t18.toISOString())}catch(_){}el.remove();blocked();return}}
   const first=!S.me;S.me={n,c:el.dataset.c,f,photo};saveMe();el.remove();render();
   if(first){try{const a=new Audio("audio/bienvenida.mp3");a.volume=.8;a.play().catch(()=>{})}catch(_){}}});
 }
@@ -1076,7 +1087,7 @@ app.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=document.getElementById("modal");if(m){m.remove();closeSheet();render()}else closeSheet()}});
 applyTheme();render();loadCnt();likeLater();
-if(!S.me)onboard();
+if(isBlocked())blocked();else if(!S.me)onboard();
 {const sp=document.getElementById("splash");if(sp){const quick=matchMedia("(prefers-reduced-motion: reduce)").matches;let gone=false;const out=()=>{if(gone)return;gone=true;sp.classList.add("out");setTimeout(()=>sp.remove(),550)};sp.addEventListener("click",out);setTimeout(out,quick?900:3000)}}
 }
 </script>
