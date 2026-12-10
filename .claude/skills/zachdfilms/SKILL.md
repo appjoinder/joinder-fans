@@ -1,63 +1,68 @@
 ---
 name: zachdfilms
-description: Make a fast 3D-animated "how it works / why it happens" vertical Short in the zachdfilms explainer style. Use when the user types /zachdfilms, optionally followed by a topic, or asks for a short 3D explainer video, script, or idea list in that style.
-argument-hint: "[topic] [--ideas | --script | --video]"
+description: Crea un Short vertical de animación 3D rápida del tipo "cómo funciona / por qué pasa", al estilo explicativo de zachdfilms. Úsalo cuando el usuario escriba /zachdfilms, con o sin un tema, o pida un video, guion o lista de ideas de explicación corta en 3D con ese estilo. Responde siempre en español.
+argument-hint: "[tema] [--ideas | --guion | --video]"
 ---
 
-# zachdfilms-style explainer Shorts
+# Shorts explicativos al estilo zachdfilms
 
-Make 30–60 second vertical (9:16) explainers: one surprising question answered with
-close-up, glossy 3D animation and a calm, quick narrator. Take the format as inspiration
-only. Never copy a real video's script, visuals or title, and never present the output
-as the creator's own work.
+Crea explicaciones verticales (9:16) de 30 a 60 segundos: una pregunta sorprendente
+respondida con animación 3D brillante en primer plano y un narrador tranquilo y ágil.
+Toma el formato solo como inspiración. Nunca copies el guion, las imágenes ni el título
+de un video real, y nunca presentes el resultado como obra del creador.
 
-## Modes
+Escribe todo en español: respuestas, guion, narración, título y descripción.
 
-Read the arguments:
+## Modos
 
-- No topic: ask for one, or offer `--ideas`.
-- `--ideas`: give 8 topic ideas. Each gets a hook line and a one-line payoff. Where the
-  vidIQ tools are available, check them against what is trending
-  (`vidiq_trending_videos`, `vidiq_outliers`).
-- `--script` (the default when a topic is given): write the script below.
-- `--video`: write the script, then generate the video with
-  `mcp__vidIQ__vidiq_generate_video`. Quote it first with `quoteOnly: true` and start
-  only after the user says yes.
+Lee los argumentos:
 
-## Format rules
+- Sin tema: pide uno u ofrece `--ideas`.
+- `--ideas`: da 8 ideas de temas. Cada una lleva una frase gancho y un remate de una
+  línea. Si las herramientas de vidIQ están disponibles, compáralas con lo que es
+  tendencia (`vidiq_trending_videos`, `vidiq_outliers`).
+- `--guion` (el modo por defecto cuando hay tema): escribe el guion como se indica abajo.
+- `--video`: escribe el guion y luego genera el video con
+  `mcp__vidIQ__vidiq_generate_video`. Pide antes el precio con `quoteOnly: true` y
+  empieza solo cuando el usuario diga que sí.
 
-1. **Hook (0–3 s):** a strange visual plus a question. Examples: "This is what happens
-   to your body when…" or "Ever wondered why…?" Show the payoff object straight away.
-2. **Setup (3–10 s):** the everyday situation, shown in macro 3D.
-3. **Mechanism (10–40 s):** 3 to 5 beats. Each beat is one action shown as an x-ray,
-   cutaway or zoom-inside view. Each line is short: 8 to 14 words.
-4. **Payoff (last 5–10 s):** the surprising fact, then a one-line kicker or loop back
-   to the hook.
-5. Narration runs at about 2.5 words per second, so 75 to 140 words in total. Use
-   second person ("your") and present tense. No filler and no "subscribe".
-6. Visual style: clean stylized 3D, soft studio lighting, saturated colors, smooth
-   camera push-ins, internal anatomy or mechanics shown as clear cutaways. No gore.
-7. Check every factual claim. If a claim is uncertain, soften it or cut it.
+## Reglas del formato
 
-## Output (script mode)
+1. **Gancho (0–3 s):** una imagen extraña y una pregunta. Por ejemplo: "Esto es lo que
+   le pasa a tu cuerpo cuando…" o "¿Alguna vez te has preguntado por qué…?" Muestra el
+   objeto del remate desde el principio.
+2. **Planteamiento (3–10 s):** la situación cotidiana, en 3D macro.
+3. **Mecanismo (10–40 s):** de 3 a 5 momentos. Cada momento es una sola acción vista
+   como rayos X, corte transversal o zoom hacia dentro. Cada frase es corta: de 8 a 14
+   palabras.
+4. **Remate (últimos 5–10 s):** el dato sorprendente y luego una frase final o una
+   vuelta al gancho para que el video haga bucle.
+5. La narración va a unas 2,5 palabras por segundo, así que de 75 a 140 palabras en
+   total. Usa la segunda persona ("tu") y el presente. Sin relleno y sin "suscríbete".
+6. Estilo visual: 3D estilizado y limpio, luz suave de estudio, colores saturados,
+   acercamientos de cámara suaves y anatomía o mecánica interna mostrada en cortes
+   claros. Nada de gore.
+7. Comprueba cada dato. Si alguno es dudoso, suavízalo o quítalo.
+
+## Formato de salida (modo guion)
 
 ```
-TITLE: <under 60 chars, curiosity-driven>
-LENGTH: <seconds>
+TÍTULO: <menos de 60 caracteres, que despierte curiosidad>
+DURACIÓN: <segundos>
 
-| # | Time | Visual (3D shot) | Narration |
-|---|------|------------------|-----------|
-| 1 | 0–3s | ... | ... |
+| # | Tiempo | Imagen (plano 3D) | Narración |
+|---|--------|-------------------|-----------|
+| 1 | 0–3 s | ... | ... |
 ...
 
-CAPTION: <1 line + 3–5 hashtags>
+DESCRIPCIÓN: <1 línea + 3–5 hashtags>
 ```
 
-## Video mode notes
+## Notas para el modo video
 
-- Pass each table row as a `scenes[]` entry: `prompt` is the visual and must not
-  contain narration. Pass the full narration text as `narration`, plus
-  `aspectRatio: "9:16"`, `duration` equal to the script length, and
-  `voiceover: "on"`.
-- Report the videoId and say what is still unpaid (the rest of the scenes after the
-  preview).
+- Pasa cada fila de la tabla como una entrada de `scenes[]`: el `prompt` describe la
+  imagen y no debe llevar la narración. Pasa la narración completa en `narration`,
+  junto con `aspectRatio: "9:16"`, `duration` igual a la duración del guion y
+  `voiceover: "on"`. La narración va en español.
+- Informa el videoId y di qué falta por pagar (las demás escenas después de la vista
+  previa).
