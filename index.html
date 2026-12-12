@@ -752,7 +752,7 @@ function saveCodes(){try{localStorage.setItem("joinder_codes",JSON.stringify(UNL
 function applyTheme(){let on=false;try{on=localStorage.getItem("joinder_theme")==="stars"}catch(e){}app.classList.toggle("stars",on&&unl("ESTRELLAS"))}
 let CMSG=null;
 // Fondos de pantalla: premio por cada código de capítulo (se generan en el celular).
-const WALL=["nando","pepe","joaquin","beto","rodrigo","ana","karla","pepe","nando","adrian","jano","pako","pepe","beto","danny"];
+const WALL=["nando","pepe","joaquin","beto","rodrigo","ana","karla","pepe","nando","adrian","jano","pako","pepe","beto","nando"];
 async function wallPNG(n){const e=EPS[n-1],p=by[WALL[n-1]]||by.nando;
  await Promise.all(["900 80px Nunito","800 40px Nunito","600 60px Poppins"].map(f=>document.fonts.load(f).catch(()=>{})));
  const [logo,pi]=await Promise.all([loadImg("icon-192.png"),loadImg(`fotos/${p.id}.jpg`)]);
@@ -876,6 +876,8 @@ function apoyoHtml(){const l=APOYO.filter(x=>x[1]);if(!l.length)return "";
  return `<div class="cd" style="display:block;margin-top:16px;background:linear-gradient(135deg,#2B3170,#1E2347);border:2px solid rgba(255,255,255,.15)"><b style="font-size:17px">☕ ¿Nos invitas un café de verdad?</b><p style="margin:6px 0 10px;font-weight:700;line-height:1.4;color:#E7E9F8">Joinder es gratis y sin anuncios. Si te gusta y quieres que la historia siga, apóyanos con lo que quieras. Gracias a ti seguimos. 💙</p><span style="display:flex;gap:8px">${l.map(([m,u])=>`<a class="chip" href="${u}" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;color:#fff;background:#009EE3;padding:10px 6px;font-size:16px">${m}</a>`).join("")}</span><small style="display:block;margin-top:8px;opacity:.75">Es un apoyo voluntario por Mercado Pago. No compras nada y no es un donativo deducible.</small></div>`}
 // ---------- Arma tu pareja (libre) y teams oficiales (los manda el servidor cuando ya salió su capítulo).
 let SHIP=[],TEAMD=null;
+// Chat de la serie (12 dic): solo personajes que ya salieron en Azul; Danny y los del Verde nunca.
+const SHIP_NO=["lola","danny"],SHIP_DESDE={dorian:"2027-03-14T19:20:00-06:00"};
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(_){return {}}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 const uniOf=id=>(by[id]&&by[id].uni)||"Al final del arcoíris";
 function shipMsg(a,b){const ids=[a,b];
@@ -887,7 +889,7 @@ function shipMsg(a,b){const ids=[a,b];
 async function loadTeams(){try{const r=await fetch("/api/teams");TEAMD=r.ok?await r.json():{off:true,teams:[],votes:{},ships:[]}}catch(_){TEAMD={off:true,teams:[],votes:{},ships:[]}}const el=document.getElementById("sheet");if(el&&el.dataset.ship)drawShip()}
 function openShip(){closeSheet();SHIP=[];const el=document.createElement("div");el.className="sheet";el.id="sheet";el.dataset.ship="1";app.appendChild(el);drawShip();loadTeams()}
 function drawShip(){const el=document.getElementById("sheet");if(!el)return;const mine=lsGet("joinder_ship"),tv=lsGet("joinder_team"),D=TEAMD||{teams:[],votes:{},ships:[]};
- const pool=P.filter(p=>!p.anon&&!p.noFoto&&p.id!=="lola"&&here(p.id)&&!p.secret);
+ const pool=P.filter(p=>!p.anon&&!p.noFoto&&!SHIP_NO.includes(p.id)&&!(SHIP_DESDE[p.id]&&new Date()<new Date(SHIP_DESDE[p.id]))&&here(p.id));
  const key=SHIP.length===2?[...SHIP].sort().join("|"):"";
  el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz mn">
  <h2 style="margin-bottom:6px">💞 Arma tu pareja</h2><p style="margin:0 0 12px;color:var(--mute);font-weight:700;line-height:1.4">Elige a dos de Joinder. Aquí manda tu corazón, no el guion.</p>

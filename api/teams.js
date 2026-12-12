@@ -7,12 +7,12 @@ const P = PROD ? "joinder:" : "joinder:prueba:";
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 
-// Aprobados por Armando el 12 dic 2026 (propuesta del chat de la serie). Abren a las 7:00 p. m. de CDMX.
+// Aprobados por Armando el 12 dic 2026 (propuesta del chat de la serie). Abren a las 7:20 p. m. de CDMX, cuando ya terminó el capítulo.
 const TEAMS = [
-  { k: "nando-pepe", t: "Nando × Pepe", q: "¿Con quién quieres que termine?", a: ["nando", "pepe"], o: ["¡Que terminen juntos!", "Mejor no"], at: "2027-02-14T19:00:00-06:00", cap: 1 },
-  { k: "beto-adrian", t: "Beto × Adrián", q: "¿Con quién quieres que termine?", a: ["beto", "adrian"], o: ["¡Que terminen juntos!", "Mejor no"], at: "2027-02-17T19:00:00-06:00", cap: 2 },
-  { k: "ana-karla", t: "Ana × Karla", q: "¿Con quién quieres que termine?", a: ["ana", "karla"], o: ["¡Que terminen juntas!", "Mejor no"], at: "2027-02-24T19:00:00-06:00", cap: 4 },
-  { k: "pepe-joaquin", t: "Nando: ¿Team Pepe o Team Joaquín?", q: "¿Con quién quieres que termine Nando?", a: ["pepe", "joaquin"], o: ["Team Pepe", "Team Joaquín"], at: "2027-02-24T19:00:00-06:00", cap: 4 },
+  { k: "nando-pepe", t: "Nando × Pepe", q: "¿Con quién quieres que termine?", a: ["nando", "pepe"], o: ["¡Que terminen juntos!", "Mejor no"], at: "2027-02-14T19:20:00-06:00", cap: 1 },
+  { k: "beto-adrian", t: "Beto × Adrián", q: "¿Con quién quieres que termine?", a: ["beto", "adrian"], o: ["¡Que terminen juntos!", "Mejor no"], at: "2027-02-17T19:20:00-06:00", cap: 2 },
+  { k: "ana-karla", t: "Ana × Karla", q: "¿Con quién quieres que termine?", a: ["ana", "karla"], o: ["¡Que terminen juntas!", "Mejor no"], at: "2027-02-24T19:20:00-06:00", cap: 4 },
+  { k: "pepe-joaquin", t: "Nando: ¿Team Pepe o Team Joaquín?", q: "¿Con quién quieres que termine Nando?", a: ["pepe", "joaquin"], o: ["Team Pepe", "Team Joaquín"], at: "2027-02-24T19:20:00-06:00", cap: 4 },
 ];
 const open = (now = Date.now()) => TEAMS.filter((t) => now >= Date.parse(t.at) || (!PROD && process.env.JOINDER_TEAMS_PREVIEW === "1"));
 
