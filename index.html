@@ -509,7 +509,7 @@ function render(){
  if(S.tab==="explorar"){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
-  ${cdHtml()}${albumHtml()}${topHtml()}
+  ${cdHtml()}${superHtml()}${albumHtml()}${topHtml()}
   <div class="feat"><button data-go="quiz"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button><button data-go="menu"><span class="e">☕</span><b>Café gratis en la Sede</b><small>Pide en línea · te atiende Jano</small></button><button class="wide" data-go="codes"><span class="e">🔑</span><span><b>¿Ya viste el capítulo? Mete el código</b><small>${EPS.filter(e=>unl(e[0])).length} de 15 insignias de Azul</small></span></button><button class="wide" data-go="nota"><span class="e">📰</span><span><b>La nota de La J · HOMOS</b><small>El chisme de la semana en Joinder</small></span></button><button class="wide" data-go="songs"><span class="e">🎧</span><span><b>El soundtrack de Azul</b><small>Las canciones de AFA</small></span></button><button class="wide" data-go="lugares"><span class="e">🗺️</span><span><b>Lugares del multiverso</b><small>La Sede, la Villa, los tacos de la Wendy y más</small></span></button><button class="wide" data-go="villa"><span class="e">🌷</span><span><b>Planta una flor en la Villa Arcoíris</b><small>El jardín donde empezó todo</small></span></button><button class="wide" data-go="ads"><span class="e">📌</span><span><b>El tablero de anuncios</b><small>Lo que buscan los de Joinder</small></span></button><button class="wide" data-go="eventos"><span class="e">📅</span><span><b>Eventos del multiverso</b><small>Apúntate a lo que viene</small></span></button></div>
   <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
   <div class="grid">${P.filter(keep).map(p=>!here(p.id)?`<button class="tile" style="--c:#3A4280" data-soon="${p.id}" aria-label="Personaje misterioso"><svg class="ph" viewBox="0 0 108 135" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="108" height="135" fill="#272D5A"/><circle cx="54" cy="52" r="20" fill="#3A4280"/><path d="M20 135c0-24 15-40 34-40s34 16 34 40z" fill="#3A4280"/><text x="54" y="60" text-anchor="middle" font-size="22" font-weight="900" fill="#B9BEDF" font-family="Nunito">?</text></svg><span class="cap"><b>???</b><small>Llega el ${fmtD(ARR[p.id])}</small></span></button>`:`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
@@ -751,6 +751,22 @@ function tryCode(raw){
 function saveCodes(){try{localStorage.setItem("joinder_codes",JSON.stringify(UNL))}catch(e){}}
 function applyTheme(){let on=false;try{on=localStorage.getItem("joinder_theme")==="stars"}catch(e){}app.classList.toggle("stars",on&&unl("ESTRELLAS"))}
 let CMSG=null;
+// Fondos de pantalla: premio por cada código de capítulo (se generan en el celular).
+const WALL=["nando","pepe","joaquin","beto","rodrigo","ana","karla","pepe","nando","adrian","jano","pako","pepe","beto","danny"];
+async function wallPNG(n){const e=EPS[n-1],p=by[WALL[n-1]]||by.nando;
+ await Promise.all(["900 80px Nunito","800 40px Nunito","600 60px Poppins"].map(f=>document.fonts.load(f).catch(()=>{})));
+ const [logo,pi]=await Promise.all([loadImg("icon-192.png"),loadImg(`fotos/${p.id}.jpg`)]);
+ const W=1080,H=2340,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0B0E22");g.addColorStop(.45,"#1E2347");g.addColorStop(1,"#0B0E22");x.fillStyle=g;x.fillRect(0,0,W,H);
+ const rg=x.createRadialGradient(W/2,1250,50,W/2,1250,700);rg.addColorStop(0,p.c+"88");rg.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=rg;x.fillRect(0,0,W,H);
+ x.fillStyle="#fff";for(let i=0;i<60;i++){const sx=(i*137.5)%W,sy=(i*89.3)%H;x.globalAlpha=.15+(i%5)*.08;x.beginPath();x.arc(sx,sy,1.5+(i%3),0,7);x.fill()}x.globalAlpha=1;
+ const fw=720,fh=900,fx=(W-fw)/2,fy=820;const rb=x.createLinearGradient(fx,0,fx+fw,0);["#FF4D7A","#FF8A1F","#FFC81E","#2BCB6E","#1EA2FF","#8B5CFF"].forEach((c,i)=>rb.addColorStop(i/5,c));
+ x.fillStyle=rb;rr(x,fx-14,fy-14,fw+28,fh+28,92);x.fill();face(x,pi,p,fx,fy,fw,fh,80);
+ x.textAlign="center";x.fillStyle="#fff";x.font="900 64px Nunito";x.fillText(`${e[4]}  Cap. ${e[1]}`,W/2,1830);
+ x.font="800 50px Nunito";x.fillStyle="#E7E9F8";x.fillText("«"+e[3]+"»",W/2,1905);
+ x.font="600 44px Poppins";x.fillStyle="rgba(255,255,255,.75)";x.fillText("Joinder · Temporada Azul",W/2,2010);
+ if(logo){x.globalAlpha=.9;x.save();rr(x,W/2-40,2050,80,80,18);x.clip();x.drawImage(logo,W/2-40,2050,80,80);x.restore();x.globalAlpha=1}
+ return new Promise(r=>cv.toBlob(r,"image/png"))}
 function openCodes(){closeSheet();drawCodes()}
 function drawCodes(){
  let el=document.getElementById("sheet");if(!el||!el.dataset.codes){closeSheet();el=document.createElement("div");el.className="sheet";el.id="sheet";el.dataset.codes="1";app.appendChild(el)}
@@ -758,6 +774,7 @@ function drawCodes(){
  if(unl("BOLETO"))rw.push(`<div class="rw"><span style="font-size:24px">🎟️</span><b>Tu boleto de «Miércoles de cine»</b><button class="chip" data-go="ticket">Guardar</button></div>`);
  if(unl("FAROL"))rw.push(`<div class="rw"><span style="font-size:24px">🏮</span><b>Tarjeta «Bajo el farol»</b><button class="chip" data-go="farol">Guardar</button></div>`);
  if(unl("ESTRELLAS")){let on=app.classList.contains("stars");rw.push(`<div class="rw"><span style="font-size:24px">✨</span><b>Fondo «Azul con estrellas»</b><button class="chip" data-go="theme">${on?"Quitar":"Usar"}</button></div>`)}
+ {const ws=EPS.filter(e=>unl(e[0]));if(ws.length)rw.push(`<div class="rw" style="flex-wrap:wrap"><span style="font-size:24px">📱</span><b>Tus fondos de pantalla</b><span style="display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:6px">${ws.map(e=>`<button class="chip" data-wall="${e[1]}">Cap. ${e[1]}</button>`).join("")}</span></div>`)}
  if(EPS.every(e=>unl(e[0])))rw.push(`<div class="rw"><span style="font-size:24px">🏆</span><b>Tarjeta «Temporada Azul completa»</b><button class="chip" data-go="fullcard">Guardar</button></div>`);
  el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz">
  <h2 style="margin-bottom:6px">🔑 Códigos e insignias</h2><p style="margin:0;color:var(--mute);font-weight:700;line-height:1.4">Al final de cada capítulo de Azul sale un código. Escríbelo aquí y se abre algo en Joinder.</p>
@@ -840,6 +857,19 @@ function openSongs(){closeSheet();const el=document.createElement("div");el.clas
  <h3 style="margin:22px 0 10px;font-size:18px">Sigue a AFA en tu plataforma</h3>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${[["Spotify",AFA_SP,"#1DB954","#0B2D17"],["Apple Music",AFA_AM,"#FA2D48","#fff"],["Deezer",AFA_DZ,"#A238FF","#fff"],["YouTube",AFA_YT,"#C4302B","#fff"]].map(([n,u,bg,fg])=>`<a class="chip" style="text-decoration:none;background:${bg};color:${fg};text-align:center;padding:12px 8px;font-size:15px" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>
  <p class="note" style="margin-top:12px">Se abre la plataforma fuera de Joinder.</p></div>`;app.appendChild(el)}
+// ---------- Súper mensaje diario (idea de Zoe): un personaje que ya llegó te escribe algo especial, uno por día.
+const SUPER={nando:"Hoy escribí algo y pensé en ti. No te lo voy a enseñar. Todavía.",beto:"Si mañana no sabes qué ponerte, me marcas. Para eso estoy.",ana:"Kevin te manda saludos. Sí, en serio. No, no tengo captura.",kevin:"Aquí nevó otra vez. Acuérdate de mí cuando tomes algo calientito.",rodrigo:"Te tengo un chisme, pero mañana. Hoy solo quería que supieras que existe.",karla:"Te dejé un post-it en algún lado. Búscalo.",adrian:"Ya tomé café. Ahora sí puedo decirte buenos días.",pako:"Hoy aprendí a decir «me caes bien» en otro idioma. Te lo digo en persona.",joaquin:"Te mandé un audio de 4 minutos. Es broma. Son 6.",pepe:"No soy de muchas palabras. Pero hoy me acordé de ti.",laj:"Preciosa, hoy sales en mi libretita. En la sección buena. XOXO",wendy:"Te aparté uno de chicharrón. No le digas a la J.",jano:"Hoy tu café va con corazón en la espuma. No preguntes."};
+const dayKey=()=>new Date(Date.now()-6*36e5).toISOString().slice(0,10);
+function superPick(){const ids=Object.keys(SUPER).filter(id=>by[id]&&here(id));const d=dayKey();let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))>>>0;return ids[h%ids.length]}
+const superSeen=()=>{try{return localStorage.getItem("joinder_super")===dayKey()}catch(_){return false}};
+function superHtml(){const id=superPick();if(!id)return "";const q=by[id],seen=superSeen();
+ return `<button class="cd" data-go="super" style="width:100%;text-align:left;border:0;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(90deg,#8B5CFF,#FF4D7A)"><span style="font-size:22px">💌</span><span><b style="font-size:16px">${seen?esc(q.n)+" te escribió hoy":"Tienes un súper mensaje"}</b><br>${seen?"Vuelve mañana por otro.":"Alguien de Joinder te escribió algo especial. Ábrelo."}</span></button>`}
+function openSuper(){const id=superPick();if(!id)return;try{localStorage.setItem("joinder_super",dayKey())}catch(_){}const q=by[id];closeSheet();
+ const el=document.createElement("div");el.className="sheet";el.id="sheet";
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz" style="text-align:center">
+ <p style="font-weight:900;color:var(--mute);margin:0 0 14px">💌 Súper mensaje de hoy</p><span class="av" style="--c:${q.c};width:120px;height:120px;margin:0 auto;display:block">${ph(q)}</span>
+ <h2 style="margin:12px 0 10px">${esc(q.n)}</h2><p style="font-size:22px;font-weight:900;line-height:1.35;margin:0 0 18px">«${esc(SUPER[id])}»</p>
+ <button class="btn rb" data-open="${id}">Ver su perfil</button><p class="note" style="margin-top:12px">Mañana te escribe alguien más.</p></div>`;app.appendChild(el);render()}
 // ---------- Tablero de anuncios (idea de Lex): cada personaje publica uno; sale cuando ya llegó a Joinder.
 const ADS=[["nando","Busco con quién ver el estreno de Azul el 14 de febrero. Yo llevo palomitas; tú, pañuelos."],
  ["beto","Se busca modelo para mi próximo outfit. Pago en cafés de la Sede. Que no le tenga miedo al brillo."],
@@ -1207,6 +1237,8 @@ app.addEventListener("click",e=>{
  else if(d.go==="quiz"){openQuiz()}
  else if(d.go==="songs"){openSongs()}
  else if(d.go==="ads"){openAds()}
+ else if(d.go==="super"){openSuper()}
+ else if(d.wall){shareBlob(t,()=>wallPNG(+d.wall),`joinder-fondo-cap${d.wall}.png`)}
  else if(d.go==="eventos"){openEventos()}
  else if(d.ev){const a=evGet();a[d.ev]=!a[d.ev];try{localStorage.setItem("joinder_ev",JSON.stringify(a))}catch(_){}const sh=document.getElementById("sheet");if(sh)drawEventos(sh)}
  else if(d.go==="lugares"){openLugares()}
