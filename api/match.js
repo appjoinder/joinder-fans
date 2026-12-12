@@ -51,3 +51,4 @@ module.exports = async (req, res) => {
     return res.status(503).json({ off: true });
   }
 };
+module.exports.IDS = [...IDS];
