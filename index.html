@@ -510,7 +510,7 @@ function render(){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
   ${cdHtml()}${albumHtml()}${topHtml()}
-  <div class="feat"><button data-go="quiz"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button><button data-go="menu"><span class="e">☕</span><b>Café gratis en la Sede</b><small>Pide en línea · te atiende Jano</small></button><button class="wide" data-go="codes"><span class="e">🔑</span><span><b>¿Ya viste el capítulo? Mete el código</b><small>${EPS.filter(e=>unl(e[0])).length} de 15 insignias de Azul</small></span></button><button class="wide" data-go="nota"><span class="e">📰</span><span><b>La nota de La J · HOMOS</b><small>El chisme de la semana en Joinder</small></span></button><button class="wide" data-go="songs"><span class="e">🎧</span><span><b>El soundtrack de Azul</b><small>Las canciones de AFA</small></span></button><button class="wide" data-go="lugares"><span class="e">🗺️</span><span><b>Lugares del multiverso</b><small>La Sede, la Villa, los tacos de la Wendy y más</small></span></button><button class="wide" data-go="villa"><span class="e">🌷</span><span><b>Planta una flor en la Villa Arcoíris</b><small>El jardín donde empezó todo</small></span></button></div>
+  <div class="feat"><button data-go="quiz"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button><button data-go="menu"><span class="e">☕</span><b>Café gratis en la Sede</b><small>Pide en línea · te atiende Jano</small></button><button class="wide" data-go="codes"><span class="e">🔑</span><span><b>¿Ya viste el capítulo? Mete el código</b><small>${EPS.filter(e=>unl(e[0])).length} de 15 insignias de Azul</small></span></button><button class="wide" data-go="nota"><span class="e">📰</span><span><b>La nota de La J · HOMOS</b><small>El chisme de la semana en Joinder</small></span></button><button class="wide" data-go="songs"><span class="e">🎧</span><span><b>El soundtrack de Azul</b><small>Las canciones de AFA</small></span></button><button class="wide" data-go="lugares"><span class="e">🗺️</span><span><b>Lugares del multiverso</b><small>La Sede, la Villa, los tacos de la Wendy y más</small></span></button><button class="wide" data-go="villa"><span class="e">🌷</span><span><b>Planta una flor en la Villa Arcoíris</b><small>El jardín donde empezó todo</small></span></button><button class="wide" data-go="ads"><span class="e">📌</span><span><b>El tablero de anuncios</b><small>Lo que buscan los de Joinder</small></span></button><button class="wide" data-go="eventos"><span class="e">📅</span><span><b>Eventos del multiverso</b><small>Apúntate a lo que viene</small></span></button></div>
   <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
   <div class="grid">${P.filter(keep).map(p=>!here(p.id)?`<button class="tile" style="--c:#3A4280" data-soon="${p.id}" aria-label="Personaje misterioso"><svg class="ph" viewBox="0 0 108 135" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="108" height="135" fill="#272D5A"/><circle cx="54" cy="52" r="20" fill="#3A4280"/><path d="M20 135c0-24 15-40 34-40s34 16 34 40z" fill="#3A4280"/><text x="54" y="60" text-anchor="middle" font-size="22" font-weight="900" fill="#B9BEDF" font-family="Nunito">?</text></svg><span class="cap"><b>???</b><small>Llega el ${fmtD(ARR[p.id])}</small></span></button>`:`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
   <p class="note" style="margin-top:22px">Joinder es parte de la serie «Al final del arcoíris». Todos los perfiles son personajes de ficción, mayores de 18. No es una app de citas real: no te pide datos y lo tuyo se queda en tu celular. Solo contamos cuántos matches tiene cada personaje, sin saber quién los da.</p>`;
@@ -840,6 +840,46 @@ function openSongs(){closeSheet();const el=document.createElement("div");el.clas
  <h3 style="margin:22px 0 10px;font-size:18px">Sigue a AFA en tu plataforma</h3>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${[["Spotify",AFA_SP,"#1DB954","#0B2D17"],["Apple Music",AFA_AM,"#FA2D48","#fff"],["Deezer",AFA_DZ,"#A238FF","#fff"],["YouTube",AFA_YT,"#C4302B","#fff"]].map(([n,u,bg,fg])=>`<a class="chip" style="text-decoration:none;background:${bg};color:${fg};text-align:center;padding:12px 8px;font-size:15px" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>
  <p class="note" style="margin-top:12px">Se abre la plataforma fuera de Joinder.</p></div>`;app.appendChild(el)}
+// ---------- Tablero de anuncios (idea de Lex): cada personaje publica uno; sale cuando ya llegó a Joinder.
+const ADS=[["nando","Busco con quién ver el estreno de Azul el 14 de febrero. Yo llevo palomitas; tú, pañuelos."],
+ ["beto","Se busca modelo para mi próximo outfit. Pago en cafés de la Sede. Que no le tenga miedo al brillo."],
+ ["ana","Recompensa: un café a quien haya visto a Kevin en persona. Sí existe."],
+ ["kevin","Vendo cámara web casi nueva. Se congela poquito. Interesados, escribir a Canadá."],
+ ["rodrigo","Se busca alguien que me siga el chisme en la mesa de enfrente. Discreción no garantizada."],
+ ["karla","Cambio post-its de colores por días de lluvia. Pregunten. Igual no contesto."],
+ ["adrian","Busco con quién echar una cascarita. Antes del café no hablo."],
+ ["pako","Busco quién me recomiende tacos para cuando regrese. Contesto en tres idiomas."],
+ ["joaquin","Faltan jugadores para el fut del sábado. Si no sabes jugar, ven a echar porras."],
+ ["pepe","Se busca alguien que esté despierto a deshoras. Para platicar, nada más."],
+ ["laj","¡Preciosas! Compro chismes. Pago en exclusivas. XOXO"],
+ ["wendy","Hoy hay sudados en Chapultepec. Se busca quien me ayude a cargar la canasta."],
+ ["jano","Busco catadores para mi nuevo latte. Único requisito: decirme bien tu nombre."]];
+function openAds(){closeSheet();const el=document.createElement("div");el.className="sheet";el.id="sheet";
+ const list=ADS.filter(([id])=>by[id]&&here(id)).sort((a,b)=>(ARR[b[0]]||"").localeCompare(ARR[a[0]]||""));
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz mn">
+ <h2 style="margin-bottom:6px">📌 El tablero de anuncios</h2><p style="margin:0 0 14px;color:var(--mute);font-weight:700;line-height:1.4">Lo que buscan los de Joinder esta semana. Cuando llega alguien nuevo, pega su anuncio.</p>
+ ${list.map(([id,t],i)=>{const q=by[id];return `<div style="background:#FFF6C9;color:#2B2410;border-radius:6px;padding:14px 14px 12px;margin:0 0 14px;transform:rotate(${[-1.2,.8,-.5,1.1][i%4]}deg);box-shadow:0 6px 14px rgba(0,0,0,.25)"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span class="av" style="--c:${q.c};width:40px;height:40px;flex:none">${ph(q)}</span><b style="font-size:16px">${esc(q.n)}</b><small style="margin-left:auto;opacity:.6;font-weight:700">${esc(q.d||"")}</small></div><div style="font-weight:800;font-size:16px;line-height:1.35">${esc(t)}</div><button class="chip" data-open="${id}" style="margin-top:10px;border:0;background:#2B2410;color:#FFF6C9;font-family:inherit">Ver perfil</button></div>`}).join("")}
+ <p class="note">Pronto llegan más. 📌</p></div>`;app.appendChild(el)}
+// ---------- Eventos del multiverso (idea de Her): «Me apunto» se guarda solo en este celular.
+const EVS=[["2026-12-23","🎵","Sale «Cierra el Ciclo» de AFA","En todas las plataformas"],
+ ["2027-01-10","💘","Abre Joinder","Y llega el primero de los de Azul"],
+ ...["2027-01-13","2027-01-17","2027-01-20","2027-01-24","2027-01-27","2027-01-31","2027-02-03","2027-02-07"].map(d=>[d,"❓","Llega alguien nuevo a Joinder","¿Quién será?"]),
+ ["2027-02-10","🌈","Los 8 juntos","Por fin, todos en Joinder"],
+ ["2027-02-12","💿","Sale «Azul», el álbum de AFA","12 canciones y una balada","2027-02-05"],
+ ["2027-02-13","🎬","Tráiler de Azul",""],
+ ["2027-02-14","💙","Estreno de Azul · Cap. 1","7:00 p. m. · Feliz San Valentín"]];
+const EVR=[["🌷","Riego en la Villa Arcoíris","Cada domingo"],["🎤","Karaoke con Beto en la Sede","Los viernes"],["📺","Capítulo nuevo de Azul","Miércoles y domingos, 7:00 p. m.","2027-02-14"]];
+const evGet=()=>{try{return JSON.parse(localStorage.getItem("joinder_ev")||"{}")}catch(_){return {}}};
+function openEventos(){closeSheet();const el=document.createElement("div");el.className="sheet";el.id="sheet";drawEventos(el);app.appendChild(el)}
+function drawEventos(el){const now=new Date(),ap=evGet(),td=atD(new Date(now.getTime()-6*36e5).toISOString().slice(0,10));
+ const up=EVS.filter(e=>(!e[4]||now>=atD(e[4]))&&atD(e[0])>=td);
+ const row=(k,ico,t,sub,when,today)=>`<div class="mi" style="cursor:default"><span class="e">${ico}</span><span><b>${esc(t)}</b><small>${esc(when)}${sub?" · "+esc(sub):""}</small></span><button class="chip" data-ev="${k}" style="margin-left:auto;flex:none;border:0;font-family:inherit;${ap[k]?"background:linear-gradient(90deg,#FF4D7A,#8B5CFF);color:#fff":""}">${today?"¡Hoy! ":""}${ap[k]?"Apuntado ✓":"Me apunto"}</button></div>`;
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz mn">
+ <h2 style="margin-bottom:6px">📅 Eventos del multiverso</h2><p style="margin:0 0 14px;color:var(--mute);font-weight:700;line-height:1.4">Lo que viene en el Multiverso Arcoíris. Apúntate para que no se te pase.</p>
+ ${up.map(e=>row(e[0]+e[2],e[1],e[2],e[3],fmtD(e[0]),e[0]===td.toISOString().slice(0,10))).join("")||'<p class="note">Pronto anunciamos lo que sigue.</p>'}
+ <h3 style="margin:20px 0 8px;font-size:18px">Siempre hay algo</h3>
+ ${EVR.filter(e=>!e[3]||now>=atD(e[3])).map(e=>row(e[1],e[0],e[1],"",e[2],false)).join("")}
+ <p class="note" style="margin-top:12px">«Me apunto» solo se guarda en este celular.</p></div>`}
 // ---------- La nota de La J · HOMOS (una nota nueva cada semana)
 const NOTAS=[
  ["2027-01-10","¡Preciosas! Hay match en el aire 💘","Darlings, les cuento que me metí a Joinder «nomás a ver», y ya llevo tres cafés gratis con Jano. Ese hombre escribe tu nombre PERFECTO; yo casi lloro, porque en esta vida nadie había escrito bien «Jacinta». Y ojo: alguien ya plantó un jardín entero en la Villa. ¿Quién eres, jardinera misteriosa? Esta J lo va a averiguar aunque tenga que regar con mis propias lágrimas."],
@@ -1160,6 +1200,9 @@ app.addEventListener("click",e=>{
  else if(d.go==="save"){saveStory(t)}
  else if(d.go==="quiz"){openQuiz()}
  else if(d.go==="songs"){openSongs()}
+ else if(d.go==="ads"){openAds()}
+ else if(d.go==="eventos"){openEventos()}
+ else if(d.ev){const a=evGet();a[d.ev]=!a[d.ev];try{localStorage.setItem("joinder_ev",JSON.stringify(a))}catch(_){}const sh=document.getElementById("sheet");if(sh)drawEventos(sh)}
  else if(d.go==="lugares"){openLugares()}
  else if(d.conc){const w=document.getElementById("concw");if(w)w.innerHTML=conciencia(by[d.conc])+`<button class="btn ghost" data-conc="${d.conc}" style="margin-top:10px">Preguntarles otra vez</button>`}
  else if(d.go==="anselmo"){drawAnselmo()}
