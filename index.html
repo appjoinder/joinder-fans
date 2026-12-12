@@ -867,12 +867,18 @@ const EVS=[["2026-12-23","🎵","Sale «Cierra el Ciclo» de AFA","En todas las 
  ["2027-02-10","🌈","Los 8 juntos","Por fin, todos en Joinder"],
  ["2027-02-12","💿","Sale «Azul», el álbum de AFA","12 canciones y una balada","2027-02-05"],
  ["2027-02-13","🎬","Tráiler de Azul",""],
- ["2027-02-14","💙","Estreno de Azul · Cap. 1","7:00 p. m. · Feliz San Valentín"]];
+ ["2027-02-14","💙","Estreno de Azul · Cap. 1","7:00 p. m. · Feliz San Valentín"],
+ ["2027-03-01","🤝","Día de la Cero Discriminación","Aquí cabemos todos"],
+ ["2027-05-17","🏳️‍🌈","Día contra la Homofobia","Alto a la homofobia"],
+ ["2027-06-28","🌈","Día del Orgullo","Todo junio es de orgullo"],
+ ["2027-10-11","🚪","Día de salir del clóset","A tu ritmo, sin presión"],
+ ["2027-10-21","💜","Spirit Day","Todos de morado contra el bullying"],
+ ["2027-12-01","🎗️","Día mundial de la lucha contra el VIH","Infórmate y hazte la prueba"]];
 const EVR=[["🌷","Riego en la Villa Arcoíris","Cada domingo"],["🎤","Karaoke con Beto en la Sede","Los viernes"],["📺","Capítulo nuevo de Azul","Miércoles y domingos, 7:00 p. m.","2027-02-14"]];
 const evGet=()=>{try{return JSON.parse(localStorage.getItem("joinder_ev")||"{}")}catch(_){return {}}};
 function openEventos(){closeSheet();const el=document.createElement("div");el.className="sheet";el.id="sheet";drawEventos(el);app.appendChild(el)}
 function drawEventos(el){const now=new Date(),ap=evGet(),td=atD(new Date(now.getTime()-6*36e5).toISOString().slice(0,10));
- const up=EVS.filter(e=>(!e[4]||now>=atD(e[4]))&&atD(e[0])>=td);
+ const up=EVS.filter(e=>(!e[4]||now>=atD(e[4]))&&atD(e[0])>=td&&atD(e[0])-td<95*864e5);
  const row=(k,ico,t,sub,when,today)=>`<div class="mi" style="cursor:default"><span class="e">${ico}</span><span><b>${esc(t)}</b><small>${esc(when)}${sub?" · "+esc(sub):""}</small></span><button class="chip" data-ev="${k}" style="margin-left:auto;flex:none;border:0;font-family:inherit;${ap[k]?"background:linear-gradient(90deg,#FF4D7A,#8B5CFF);color:#fff":""}">${today?"¡Hoy! ":""}${ap[k]?"Apuntado ✓":"Me apunto"}</button></div>`;
  el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz mn">
  <h2 style="margin-bottom:6px">📅 Eventos del multiverso</h2><p style="margin:0 0 14px;color:var(--mute);font-weight:700;line-height:1.4">Lo que viene en el Multiverso Arcoíris. Apúntate para que no se te pase.</p>
