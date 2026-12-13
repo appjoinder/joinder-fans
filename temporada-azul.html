@@ -257,7 +257,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
 .serie{grid-column:span 3;position:relative;min-height:clamp(340px,40vw,520px);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff;text-decoration:none;overflow:hidden;background:#000;isolation:isolate}
 .serie img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1);transition:filter .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
 .serie::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.85));transition:opacity .3s}
-.serie:hover img,.serie:focus-visible img{filter:none;transform:scale(1.05)}
+.serie:hover img{filter:none;transform:scale(1.05)}
 .serie h3{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.035em}
 .serie p{margin-top:8px;font-size:15px;line-height:1.4}
 .serie .est{align-self:flex-start;background:var(--c);color:#fff;font:700 13px var(--display);padding:5px 11px;border-radius:999px;margin-bottom:12px}
@@ -295,7 +295,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
     <nav aria-label="Secciones">
       <a href="#elenco">Elenco</a><a href="#capitulos">Capítulos</a><a href="#musica">Música</a><a href="#multiverso">Multiverso</a>
     </nav>
-    <a class="btn sol" href="./">Abrir Joinder</a>
+    <a class="btn sol" href="#elenco">Ver el elenco</a>
   </div>
 </header>
 
@@ -308,8 +308,8 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
       <p><b>Al final del arcoíris</b> empieza con Nando, una esquina y un grupo de chavos que se cruzan sin saber que ya se estaban buscando.</p>
       <p>Se estrena el <b>14 de febrero</b>, con 15 capítulos. <span id="faltan"></span></p>
       <div class="acciones">
-        <a class="btn sol" href="./">Abrir Joinder</a>
-        <a class="btn lin" href="#elenco">Ver cuándo llega cada quien</a>
+        <a class="btn sol" href="#elenco">Ver el elenco</a>
+        <a class="btn lin" href="#capitulos">Ver los capítulos</a>
       </div>
     </div>
     </div>
@@ -325,10 +325,9 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
   <div class="wrap">
     <div class="cab">
       <h2 id="t-elenco">El elenco de Azul</h2>
-      <p>Cada quien llega a Joinder el día que entra a la historia. Ese día se le quita el desenfoque, y ya puedes darle match y platicar. La barra de cada foto es el color de su chamarra.</p>
+      <p>Nueve personajes en la misma calle gris. A cada uno lo reconoces por el color de su chamarra.</p>
     </div>
     <div class="reparto" id="reparto"></div>
-    <p class="aviso-preview" id="aviso"></p>
   </div>
 </section>
 
@@ -336,8 +335,8 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
   <div class="wrap g12">
     <div class="lado">
       <h2 id="t-caps">15 capítulos, domingo y miércoles</h2>
-      <p>Al final de cada capítulo sale un código. Escríbelo en Joinder y se abre algo: un chat, una flor en la Villa, un fondo de pantalla.</p>
-      <span class="nota">tú no te vayas</span>
+      <p>Quince capítulos, del 14 de febrero al 4 de abril. Uno cada domingo y cada miércoles.</p>
+      <span class="nota">domingo y miércoles</span>
     </div>
     <ol class="lista" id="lista"></ol>
   </div>
@@ -347,7 +346,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
   <div class="wrap g12">
     <div class="izq2">
     <h2 id="t-musica">Suena solo para ti</h2>
-    <p class="intro">La música es de AFA. En la serie nadie la conoce: cada canción se escucha desde tu lado de la pantalla.</p>
+    <p class="intro">La música de la serie es de AFA. Cada canción se suma el día que sale.</p>
     <div class="redes">
       <a href="https://open.spotify.com/artist/7IZSq1liD2rYnYZt2BcF9q" target="_blank" rel="noopener">Spotify</a>
       <a href="https://music.apple.com/mx/artist/afa/6835287080" target="_blank" rel="noopener">Apple Music</a>
@@ -366,30 +365,30 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
       <p>El Multiverso Arcoíris tiene más series, más colores y un lugar donde todas se cruzan.</p>
     </div>
     <div class="series">
-      <a class="serie azul" href="#elenco">
+      <article class="serie azul">
         <img src="fotos/elenco/nando.jpg" alt="">
         <span class="est">Se estrena el 14 feb</span>
         <h3>Al final del arcoíris</h3>
         <p>La Temporada Azul. Nando cuenta la historia y la lluvia no perdona a nadie.</p>
-      </a>
-      <a class="serie otra" href="./">
+      </article>
+      <article class="serie otra">
         <img src="fotos/mane.jpg" alt="">
         <span class="est">Primavera-verano 2027</span>
         <h3>Mi sapo azul</h3>
         <p>Mané busca a su sapo azul. Si eres tú, croa dos veces.</p>
-      </a>
-      <a class="serie otra" href="./">
+      </article>
+      <article class="serie otra">
         <img src="fotos/santi.jpg" alt="">
         <span class="est">Primavera-verano 2027</span>
         <h3>Los chicos del cole</h3>
         <p>Santi narra su vida como si fuera serie. Spoiler: le va bien.</p>
-      </a>
-      <a class="serie otra ancha" href="./">
+      </article>
+      <article class="serie otra ancha">
         <img src="fotos/wendy.jpg" alt="" style="object-position:50% 25%">
         <span class="est">Cuando salga el Amarillo de AFA</span>
         <h3>Devuélveme el corazón</h3>
         <p>Tacos sudados en Chapultepec, periódicos, congeladas y la redacción de HOMOS.</p>
-      </a>
+      </article>
       <div class="dragon">
         <span class="d" aria-hidden="true">🐉</span>
         <h3>El Dragón</h3><p>El lugar donde se cruzan todas las series. Todavía no abre sus puertas. Ya saben dónde.</p>
@@ -406,13 +405,12 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
     <div class="g12">
       <h2>Nos vemos en la esquina</h2>
       <div class="cta">
-        <a class="btn sol" href="./">Abrir Joinder</a>
-        <small>Gratis. Solo para mayores de 18 años.</small>
+        <a class="btn sol" href="#elenco">Volver al elenco</a>
+        <small>Estreno: domingo 14 de febrero.</small>
       </div>
     </div>
     <div class="legal">
-      <span>Es ficción: los perfiles son personajes de la serie.</span>
-      <a href="legal.html">Términos y privacidad</a>
+      <span>Al final del arcoíris es una serie de ficción.</span>
       <span>@appjoinder</span>
     </div>
   </div>
@@ -420,7 +418,6 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
 
 <script>
 (function(){
-  const PREVIEW = /[?&]preview\b/.test(location.search);
   const T = s => new Date(s + "T00:00:00-06:00");
   const hoy = new Date();
   const MES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
@@ -432,35 +429,26 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
   const est = T("2027-02-14"), dias = Math.ceil((est-hoy)/864e5);
   document.getElementById("faltan").textContent = dias>1 ? "Faltan "+dias+" días." : dias===1 ? "Es mañana." : "Ya empezó.";
 
-  /* elenco: misma regla que la app (cada quien aparece el día que llega) */
+  /* elenco */
   const E=[
-   ["nando","Nando","#2456C8","en el 406","Cuento historias. Esta app me la instaló Beto, que conste.","Sale en el cap. 1. Cuenta la historia de Azul.","2027-01-10","fotos/elenco/nando.jpg"],
-   ["pepe","Pepe","#C0272D","en tu calle","No soy de muchas palabras. Pero las que digo, van en serio.","Sale en el cap. 1","2027-02-07","fotos/elenco/pepe.jpg"],
-   ["beto","Beto","#FF2E93","en la Sede","El que te arma la fiesta. Y el outfit.","Sale en el cap. 1","2027-01-13","fotos/elenco/beto.jpg"],
-   ["rodrigo","Rodrigo","#7A5A34","en la mesa de enfrente","Si buscas drama, aquí no es. (Sí es.)","Sale en el cap. 1","2027-01-20","fotos/elenco/rodrigo.jpg"],
-   ["adrian","Adrián","#F2C21B","en la cancha","Voy a mi ritmo. Si eso no te espanta, platícame.","Sale en todos los capítulos","2027-01-27","fotos/elenco/adrian.jpg"],
-   ["ana","Ana","#2B2F36","en el depa de enfrente","Tengo novio. Vive en Canadá. Sí existe. (Pregúntale a Kevin.)","Sale en el cap. 1","2027-01-17","fotos/elenco/ana.jpg"],
-   ["karla","Karla","#A066C8","del otro lado del vidrio","Pregúntame lo que quieras. Igual no te contesto.","Sale en el cap. 1","2027-01-24","fotos/elenco/karla.jpg"],
-   ["pako","Pako","#F2711C","en algún lugar del mundo","Vivo lejos, pero contesto rápido. Y sí, coqueteo en tres idiomas.","Sale en el cap. 2","2027-01-31","fotos/elenco/pako.jpg"],
-   ["joaquin","Joaquín","#1E4D3B","a 2 salones","5° de prepa. Fut los sábados. Si me das like, te doy el mío.","Sale en el cap. 3","2027-02-03","fotos/elenco/joaquin.jpg"]
+   ["Nando","#2456C8","Cuento historias.","Sale en el cap. 1. Cuenta la historia de Azul.","fotos/elenco/nando.jpg"],
+   ["Pepe","#C0272D","No soy de muchas palabras. Pero las que digo, van en serio.","Sale en el cap. 1","fotos/elenco/pepe.jpg"],
+   ["Beto","#FF2E93","El que te arma la fiesta. Y el outfit.","Sale en el cap. 1","fotos/elenco/beto.jpg"],
+   ["Rodrigo","#7A5A34","Si buscas drama, aquí no es. (Sí es.)","Sale en el cap. 1","fotos/elenco/rodrigo.jpg"],
+   ["Adrián","#F2C21B","Voy a mi ritmo. Si eso no te espanta, platícame.","Sale en todos los capítulos","fotos/elenco/adrian.jpg"],
+   ["Ana","#2B2F36","Tengo novio. Vive en Canadá. Sí existe.","Sale en el cap. 1","fotos/elenco/ana.jpg"],
+   ["Karla","#A066C8","Pregúntame lo que quieras. Igual no te contesto.","Sale en el cap. 1","fotos/elenco/karla.jpg"],
+   ["Pako","#F2711C","Vivo lejos, pero contesto rápido. Y sí, coqueteo en tres idiomas.","Sale en el cap. 2","fotos/elenco/pako.jpg"],
+   ["Joaquín","#1E4D3B","5° de prepa. Fut los sábados.","Sale en el cap. 3","fotos/elenco/joaquin.jpg"]
   ];
-  const cont=document.getElementById("reparto");
-  let cerrados=0;
-  cont.innerHTML=E.map((p,i)=>{
-    const abierto = PREVIEW || hoy>=T(p[6]);
-    if(!abierto) cerrados++;
-    return `<article class="per${i===0?" grande":""}${abierto?"":" cerrado"}" style="--c:${p[2]}">
-      <div class="foto"><img src="${p[7]}" alt="${abierto?"Retrato de "+p[1]:""}" loading="${i<3?"eager":"lazy"}" width="720" height="900"></div>
-      ${i===0?"<div>":""}
-      <h3>${abierto?p[1]:"???"}</h3>
-      <span class="donde">${abierto?p[3]:"Llega a Joinder el "+fmtC(p[6])}</span>
-      <p class="bio">${abierto?p[4]:"Todavía no le quitamos el desenfoque."}</p>
-      ${abierto?`<span class="cap">${p[5]}</span>`:""}
-      ${i===0?"</div>":""}
-    </article>`;
-  }).join("");
-  const av=document.getElementById("aviso");
-  if(cerrados&&!PREVIEW) av.innerHTML="Quien aún no llega a Joinder se ve borroso. <a href='?preview'>Ver todo el elenco</a>.";
+  document.getElementById("reparto").innerHTML=E.map((p,i)=>`<article class="per${i===0?" grande":""}" style="--c:${p[1]}">
+    <div class="foto"><img src="${p[4]}" alt="Retrato de ${p[0]}, con chamarra de color sobre una calle en blanco y negro" width="720" height="900"${i<3?"":' loading="lazy"'}></div>
+    ${i===0?"<div>":""}
+    <h3>${p[0]}</h3>
+    <p class="bio">«${p[2]}»</p>
+    <span class="cap">${p[3]}</span>
+    ${i===0?"</div>":""}
+  </article>`).join("");
 
   /* capítulos */
   const EPS=[["Corona",1,"2027-02-14","¿Quién eres tú?","👑"],["Camioneta",2,"2027-02-17","A quién le importa","🚙"],["Lola",3,"2027-02-21","Tú de qué vas","🐶"],["Grita",4,"2027-02-24","Grita","📣"],["Boleto",5,"2027-02-28","Hasta que llegaste tú","🎟️"],["Fantasma",6,"2027-03-03","Una confusión","👻"],["Estrellas",7,"2027-03-07","Amor a colores","✨"],["Farol",8,"2027-03-10","Mío","🏮"],["Ciervos",9,"2027-03-14","Escondidos","🦌"],["Paleta",10,"2027-03-17","Se te olvidó","🍭"],["Todavía",11,"2027-03-21","No me hables del ayer","☕"],["Auditorio",12,"2027-03-24","Invisible","🤍"],["Canasta",13,"2027-03-28","Como si fuera la primera vez","🧺"],["Pacto",14,"2027-03-31","Tatuado en mi piel","🌈"],["Soy Azul",15,"2027-04-04","Soy Azul","💙"]];
