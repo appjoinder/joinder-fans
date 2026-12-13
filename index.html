@@ -514,6 +514,41 @@ const isM=id=>S.matches.includes(id);
 // La portada (fotos/album-azul.jpg) se sube al repo hasta el 5 feb, para que no se filtre antes.
 function albumHtml(){const now=new Date();if(now<atD("2027-02-05"))return "";const out=now>=atD("2027-02-12");
  return `<div class="cd" style="background:linear-gradient(135deg,#0B1B4A,#1E4FD8);align-items:center"><img src="fotos/album-azul.jpg" alt="Portada del álbum Azul de AFA" onerror="this.remove()" style="width:72px;height:72px;border-radius:10px;object-fit:cover;flex:none"><span style="flex:1"><b style="font-size:16px">${out?"Ya salió «Azul», el álbum de AFA 💙":"«Azul», el álbum de AFA"}</b><br>${out?"Escúchalo en todas las plataformas.":"Sale el viernes 12 de febrero. 12 canciones y una balada."}${out?`<span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${[["Spotify",AFA_SP],["Apple Music",AFA_AM],["Deezer",AFA_DZ],["YouTube",AFA_YT]].map(([n,u])=>`<a class="chip" style="text-decoration:none;color:#fff;background:rgba(255,255,255,.18);padding:6px 10px" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")}</span>`:""}</span></div>`}
+// ---------- Avisos diarios de AFA (opcionales; solo si la persona los activa)
+const PUSH_START=atD("2026-12-14"),PUSH_END=atD("2027-02-06");
+const pushOk=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),isStandalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+let PUSHMSG="";
+const pushIsOn=()=>{try{return localStorage.getItem("joinder_push")==="1"}catch(_){return false}};
+function pushCard(){const now=new Date();if(now<PUSH_START||now>=PUSH_END)return "";
+ const card=x=>`<div class="cd" style="display:block;background:linear-gradient(135deg,#0B1B4A,#1E4FD8)">${x}</div>`;
+ const btn=(m,t)=>`<button class="chip" data-push="${m}" style="margin-top:10px;border:0;font-family:inherit;font-weight:800;cursor:pointer;padding:9px 14px;background:rgba(255,255,255,.2);color:#fff">${t}</button>`;
+ if(isIOS&&!isStandalone)return card(`<b style="font-size:16px">🔔 ¿Quieres que te avisemos cada día?</b><br><small style="font-weight:700">En iPhone: toca Compartir, «Agregar a pantalla de inicio», y abre Joinder desde ahí para activar los avisos.</small>`);
+ if(!pushOk())return "";
+ if(pushIsOn())return card(`<b style="font-size:16px">🔔 Avisos de AFA activados</b><br><small style="font-weight:700">Te avisamos cada día cuando hay una pieza nueva de la sorpresa.</small><br>${btn("off","Desactivar")}`);
+ if(typeof Notification!=="undefined"&&Notification.permission==="denied")return "";
+ return card(`<b style="font-size:16px">🔔 AFA te guarda una sorpresa</b><br><small style="font-weight:700">Cada día se destapa una pieza. ¿Te avisamos?</small><br>${btn("on","Avísame cada día")}${PUSHMSG?`<br><small style="font-weight:700">${esc(PUSHMSG)}</small>`:""}<br><small style="opacity:.8;font-weight:700">Solo guardamos un código técnico de tu navegador, nada de ti. Lo borramos al terminar. <a href="legal.html#avisos" style="color:#fff">Más info</a></small>`)}
+const b64u8=b=>{const s=atob((b+"=".repeat((4-b.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(s,c=>c.charCodeAt(0))};
+const jpost=(m,body)=>fetch("/api/push",{method:m,headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+async function pushToggle(m){
+ try{
+  if(m==="on"){
+   const perm=await Notification.requestPermission();
+   if(perm!=="granted"){PUSHMSG=perm==="denied"?"Los avisos están bloqueados en tu navegador.":"";render();return}
+   const k=await fetch("/api/push?key").then(r=>r.ok?r.json():Promise.reject(new Error("off")));
+   const reg=await navigator.serviceWorker.register("sw.js");await navigator.serviceWorker.ready;
+   const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u8(k.key)});
+   const r=await jpost("POST",sub.toJSON());
+   if(!r.ok){await sub.unsubscribe().catch(()=>{});throw new Error("post")}
+   try{localStorage.setItem("joinder_push","1")}catch(_){}
+   PUSHMSG="";
+  }else{
+   const reg=await navigator.serviceWorker.getRegistration(),sub=reg&&await reg.pushManager.getSubscription();
+   if(sub){await jpost("DELETE",{endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe().catch(()=>{})}
+   try{localStorage.removeItem("joinder_push")}catch(_){}
+  }
+ }catch(_){PUSHMSG="Todavía no se pudo activar. Intenta de nuevo más tarde."}
+ render()}
 function cdHtml(){if(isVday())return `<div class="cd" style="background:linear-gradient(90deg,#7A1F3D,#C0272D)"><span style="font-size:22px">💘</span><span><b style="font-size:16px">¡Hoy se estrena Azul! Feliz San Valentín 💘</b><br>Hoy tu tarjeta sale especial. Ve a Mi perfil.</span></div>`;const t=new Date(),d0=new Date(t.getFullYear(),t.getMonth(),t.getDate()),d=Math.round((new Date(2027,1,14)-d0)/864e5);
  const na=nextArr(),nx=na?`<br><small style="color:var(--mute)">Próximo en llegar a Joinder: <b style="font-size:14px;color:#fff">???</b> · ${fmtD(na[1])}</small>`:"";
  if(d>1)return `<div class="cd"><span style="font-size:22px">🎬</span><span>Faltan <b>${d}</b> días · Azul se estrena el 14 de febrero 💘${nx}</span></div>`;
@@ -539,7 +574,7 @@ function render(){
  if(S.tab==="explorar"){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
-  ${cdHtml()}${superHtml()}${apoyoCard()}${albumHtml()}${topHtml()}
+  ${cdHtml()}${pushCard()}${superHtml()}${apoyoCard()}${albumHtml()}${topHtml()}
   <h2 class="sec">🎮 Juega</h2>
   <div class="g2">
    ${(()=>{const fp=P.filter(p=>!p.anon&&!p.noFoto&&here(p.id)).map(p=>p.id);const pick=(n,o=0)=>Array.from({length:n},(_,i)=>fp[(i*7+o)%fp.length]);const q=pick(4,dayKey().charCodeAt(9)),pr=pick(2,3+dayKey().charCodeAt(8));
@@ -1319,7 +1354,8 @@ function showMatch(id){
 app.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t)return;
  const d=t.dataset;
- if(d.f){S.f=d.f;render()}
+ if(d.push){pushToggle(d.push)}
+ else if(d.f){S.f=d.f;render()}
  else if(d.t){closeSheet();S.tab=d.t;render()}
  else if(d.open){document.getElementById("toast")?.remove();openProfile(d.open)}
  else if(d.soon){openSoon(d.soon)}

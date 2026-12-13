@@ -1,0 +1,8 @@
+{
+  "name": "joinder-fans",
+  "private": true,
+  "description": "Página de fans de Joinder. Sitio estático; la única dependencia es para los avisos push diarios.",
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}
