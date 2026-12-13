@@ -551,7 +551,7 @@ function render(){
   <h2 class="sec">🎬 Conoce al elenco de Azul</h2>
   <div class="hs">
    <div class="pc el" style="--img:url(fotos/elenco/titulo.jpg)"><span class="tag">Se estrena el 14 feb</span><b>Al final del arcoíris · Temporada Azul</b></div>
-   ${GRUPO_OK&&new Date()>=atD("2027-02-10")?`<div class="pc el" style="--img:url(fotos/elenco/grupo.jpg)"><span class="tag">🌈 Todos juntos</span><b>El elenco completo</b></div>`:""}
+   ${GRUPO_OK&&new Date()>=new Date("2027-02-10T19:20:00-06:00")?`<div class="pc el" style="--img:url(fotos/elenco/grupo.jpg)"><span class="tag">🌈 Todos juntos</span><b>El elenco completo</b></div>`:""}
    ${ELENCO.map(id=>{const q=by[id];if(!q)return "";const ok=here(id);return ok?`<button class="pc el" data-open="${id}" style="--img:url(${elImg(id)})"><span class="tag" style="background:${q.c};color:#fff">${esc(q.n)}</span><b>${esc(q.bio||"")}</b></button>`:`<button class="pc el soon" data-soon="${id}" style="--img:url(${elImg(id)})"><span class="tag">???</span><b>Llega el ${fmtD(ARR[id])}</b></button>`}).join("")}
    <div class="pc el" style="--img:url(fotos/elenco/carlos.jpg)"><span class="tag">Carlos</span><b>Del Prólogo «Nueve colores»</b></div>
   </div>
