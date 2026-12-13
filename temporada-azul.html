@@ -188,13 +188,13 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
 .reparto{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,2.4vw,32px) var(--gut)}
 .per{grid-column:span 3;position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit}
 .per .foto{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--niebla);border-bottom:8px solid var(--c)}
-.per .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(.92) contrast(1.05);transition:filter .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
-.per:hover .foto img,.per:focus-within .foto img{filter:none;transform:scale(1.045)}
+.per .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.per:hover .foto img,.per:focus-within .foto img{transform:scale(1.045)}
 .per h3{font-size:clamp(22px,2vw,28px);margin-top:14px;display:flex;align-items:center;gap:10px;letter-spacing:-.03em}
 .per h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
 .per .donde{font-weight:800;font-size:14px;color:#5A616D}
 .per .bio{margin-top:6px;font-size:15px;line-height:1.45;color:#2A2F37}
-.per .cap{margin-top:auto;padding-top:10px;font-weight:800;font-size:14px;color:var(--c);filter:brightness(.8)}
+.per .cap{margin-top:auto;padding-top:10px;font-weight:800;font-size:14px;color:#2A2F37}
 .per.grande{grid-column:span 6;grid-row:span 2}
 .per.grande h3{font-size:clamp(34px,4.4vw,60px)}
 .per.grande .bio{font-size:clamp(17px,1.2vw + 11px,21px);max-width:34ch;margin-top:8px}
@@ -262,6 +262,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
 .serie p{margin-top:8px;font-size:15px;line-height:1.4}
 .serie .est{align-self:flex-start;background:var(--c);color:#fff;font:700 13px var(--display);padding:5px 11px;border-radius:999px;margin-bottom:12px}
 .serie.azul{grid-column:span 6;--c:#2456C8}
+.serie.azul img{filter:none}
 .serie.otra{--c:#323840}
 .serie.ancha{grid-column:span 8;min-height:clamp(300px,32vw,400px)}
 @media(max-width:1000px){.serie,.serie.ancha,.dragon{grid-column:span 6}.serie.azul{grid-column:span 12}}
@@ -324,7 +325,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
   <div class="wrap">
     <div class="cab">
       <h2 id="t-elenco">El elenco de Azul</h2>
-      <p>Cada quien llega a Joinder el día que entra a la historia. Ese día se le quita el desenfoque, y ya puedes darle match y platicar.</p>
+      <p>Cada quien llega a Joinder el día que entra a la historia. Ese día se le quita el desenfoque, y ya puedes darle match y platicar. La barra de cada foto es el color de su chamarra.</p>
     </div>
     <div class="reparto" id="reparto"></div>
     <p class="aviso-preview" id="aviso"></p>
@@ -435,12 +436,12 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-
   const E=[
    ["nando","Nando","#2456C8","en el 406","Cuento historias. Esta app me la instaló Beto, que conste.","Sale en el cap. 1. Cuenta la historia de Azul.","2027-01-10","fotos/elenco/nando.jpg"],
    ["pepe","Pepe","#C0272D","en tu calle","No soy de muchas palabras. Pero las que digo, van en serio.","Sale en el cap. 1","2027-02-07","fotos/elenco/pepe.jpg"],
-   ["beto","Beto","#FF2E93","en la Sede","El que te arma la fiesta. Y el outfit.","Sale en el cap. 1","2027-01-13","fotos/beto.jpg"],
-   ["rodrigo","Rodrigo","#7A1F3D","en la mesa de enfrente","Si buscas drama, aquí no es. (Sí es.)","Sale en el cap. 1","2027-01-20","fotos/elenco/rodrigo.jpg"],
-   ["adrian","Adrián","#8FA98F","en la cancha","Voy a mi ritmo. Si eso no te espanta, platícame.","Sale en todos los capítulos","2027-01-27","fotos/elenco/adrian.jpg"],
-   ["ana","Ana","#A066C8","en el depa de enfrente","Tengo novio. Vive en Canadá. Sí existe. (Pregúntale a Kevin.)","Sale en el cap. 1","2027-01-17","fotos/elenco/ana.jpg"],
-   ["karla","Karla","#F06A4F","del otro lado del vidrio","Pregúntame lo que quieras. Igual no te contesto.","Sale en el cap. 1","2027-01-24","fotos/elenco/karla.jpg"],
-   ["pako","Pako","#F2A93B","en algún lugar del mundo","Vivo lejos, pero contesto rápido. Y sí, coqueteo en tres idiomas.","Sale en el cap. 2","2027-01-31","fotos/elenco/pako.jpg"],
+   ["beto","Beto","#FF2E93","en la Sede","El que te arma la fiesta. Y el outfit.","Sale en el cap. 1","2027-01-13","fotos/elenco/beto.jpg"],
+   ["rodrigo","Rodrigo","#7A5A34","en la mesa de enfrente","Si buscas drama, aquí no es. (Sí es.)","Sale en el cap. 1","2027-01-20","fotos/elenco/rodrigo.jpg"],
+   ["adrian","Adrián","#F2C21B","en la cancha","Voy a mi ritmo. Si eso no te espanta, platícame.","Sale en todos los capítulos","2027-01-27","fotos/elenco/adrian.jpg"],
+   ["ana","Ana","#2B2F36","en el depa de enfrente","Tengo novio. Vive en Canadá. Sí existe. (Pregúntale a Kevin.)","Sale en el cap. 1","2027-01-17","fotos/elenco/ana.jpg"],
+   ["karla","Karla","#A066C8","del otro lado del vidrio","Pregúntame lo que quieras. Igual no te contesto.","Sale en el cap. 1","2027-01-24","fotos/elenco/karla.jpg"],
+   ["pako","Pako","#F2711C","en algún lugar del mundo","Vivo lejos, pero contesto rápido. Y sí, coqueteo en tres idiomas.","Sale en el cap. 2","2027-01-31","fotos/elenco/pako.jpg"],
    ["joaquin","Joaquín","#1E4D3B","a 2 salones","5° de prepa. Fut los sábados. Si me das like, te doy el mío.","Sale en el cap. 3","2027-02-03","fotos/elenco/joaquin.jpg"]
   ];
   const cont=document.getElementById("reparto");
