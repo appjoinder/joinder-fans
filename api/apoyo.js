@@ -19,10 +19,22 @@ async function mp(path, opt = {}) {
   return j;
 }
 
+// Si la clave es de PRUEBA (cuenta de prueba de Mercado Pago), no la usamos: la app se queda con los links mpago.la.
+let REAL = null;
+async function esReal() {
+  if (!TOKEN) return false;
+  if (TOKEN.startsWith("TEST-")) return false;
+  if (REAL !== null) return REAL;
+  try { const u = await mp("/users/me"); REAL = !((u.tags || []).includes("test_user")); } catch (e) { return false; }
+  return REAL;
+}
+
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   const q = req.query || {};
-  if ("estado" in q) return res.status(200).json({ listo: !!TOKEN });
+  const real = await esReal();
+  if ("estado" in q) return res.status(200).json({ listo: real, prueba: !!TOKEN && !real });
+  if (!real && !q.pago) return res.status(503).json({ error: TOKEN ? "clave de prueba" : "sin clave" });
   if (!TOKEN) return res.status(503).json({ error: "sin clave" });
   try {
     if (q.monto) {
