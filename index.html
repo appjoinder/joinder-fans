@@ -283,6 +283,18 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .fans{margin:10px 0 0;font-weight:800;font-size:14px}
 .cd{display:flex;align-items:center;gap:10px;background:var(--bg2);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:800;font-size:14px}
 .cd b{font-size:20px;font-weight:900}
+.sec{font-size:19px;margin:20px 2px 10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
+.tile2{position:relative;text-align:left;border:0;border-radius:20px;padding:14px;min-height:118px;color:#fff;font:inherit;cursor:pointer;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 8px 20px rgba(0,0,0,.25);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.tile2 .e{position:absolute;top:10px;right:10px;font-size:40px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.tile2 b{font-size:16px;font-weight:900;line-height:1.15}
+.tile2 small{font-size:12px;font-weight:800;opacity:.9;margin-top:3px}
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 6px;padding:0 16px 6px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.pc{position:relative;flex:none;width:68%;height:220px;scroll-snap-align:start;border:0;border-radius:22px;overflow:hidden;color:#fff;font:inherit;cursor:pointer;text-align:left;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(11,14,34,0) 35%,rgba(11,14,34,.92)),var(--img) var(--pos,center 25%)/cover;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.g2 .pc{width:auto}
+.pc b{font-size:17px;font-weight:900;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.pc .tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:#141836;font-weight:900;font-size:12px;border-radius:999px;padding:4px 10px}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
 .feat button{text-align:left;background:var(--bg2);border:2px solid var(--line);border-radius:18px;padding:12px;color:inherit;font:inherit;cursor:pointer}
 .feat button .e{font-size:26px;line-height:1}
@@ -511,7 +523,26 @@ function render(){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
   ${cdHtml()}${superHtml()}${apoyoCard()}${albumHtml()}${topHtml()}
-  <div class="feat"><button data-go="quiz"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button><button data-go="menu"><span class="e">☕</span><b>Café gratis en la Sede</b><small>Pide en línea · te atiende Jano</small></button><button class="wide" data-go="codes"><span class="e">🔑</span><span><b>¿Ya viste el capítulo? Mete el código</b><small>${EPS.filter(e=>unl(e[0])).length} de 15 insignias de Azul</small></span></button><button class="wide" data-go="nota"><span class="e">📰</span><span><b>La nota de La J · HOMOS</b><small>El chisme de la semana en Joinder</small></span></button><button class="wide" data-go="songs"><span class="e">🎧</span><span><b>El soundtrack de Azul</b><small>Las canciones de AFA</small></span></button><button class="wide" data-go="lugares"><span class="e">🗺️</span><span><b>Lugares del multiverso</b><small>La Sede, la Villa, los tacos de la Wendy y más</small></span></button><button class="wide" data-go="villa"><span class="e">🌷</span><span><b>Planta una flor en la Villa Arcoíris</b><small>El jardín donde empezó todo</small></span></button><button class="wide" data-go="ship"><span class="e">💞</span><span><b>Arma tu pareja</b><small>Junta a quien quieras · y los teams de Azul</small></span></button><button class="wide" data-go="ads"><span class="e">📌</span><span><b>El tablero de anuncios</b><small>Lo que buscan los de Joinder</small></span></button><button class="wide" data-go="eventos"><span class="e">📅</span><span><b>Eventos del multiverso</b><small>Apúntate a lo que viene</small></span></button></div>
+  <h2 class="sec">🎮 Juega</h2>
+  <div class="g2">
+   <button class="tile2" data-go="quiz" style="--g1:#FF4D7A;--g2:#8B5CFF"><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button>
+   <button class="tile2" data-go="ship" style="--g1:#C0272D;--g2:#FF2E93"><span class="e">💞</span><b>Arma tu pareja</b><small>Junta a quien quieras</small></button>
+   <button class="tile2" data-go="codes" style="--g1:#B7791F;--g2:#F2A93B"><span class="e">🔑</span><b>Mete el código</b><small>${EPS.filter(e=>unl(e[0])).length} de 15 insignias</small></button>
+   <button class="tile2" data-go="menu" style="--g1:#6B3E26;--g2:#B5763A"><span class="e">☕</span><b>Café gratis</b><small>Te atiende Jano</small></button>
+  </div>
+  <h2 class="sec">🌈 Vive el multiverso</h2>
+  <div class="hs">
+   <button class="pc" data-go="lugares" style="--img:url(fotos/wendy.jpg)"><span class="tag">Lugares</span><b>La Sede, la Villa y los tacos de la Wendy</b></button>
+   <button class="pc" data-go="villa" style="--img:linear-gradient(135deg,#1F7A4D,#2BCB6E 45%,#FF8FB1)"><span class="tag">🌷 Hoy</span><span style="position:absolute;top:34px;right:16px;font-size:64px;line-height:1">🌷🌻</span><b>Planta tu flor en la Villa Arcoíris</b></button>
+   <button class="pc" data-go="ads" style="--img:url(fotos/jano.jpg)"><span class="tag">📌 Tablero</span><b>Lo que buscan los de Joinder</b></button>
+   <button class="pc" data-go="eventos" style="--img:url(fotos/beto.jpg)"><span class="tag">📅 Eventos</span><b>Apúntate a lo que viene</b></button>
+  </div>
+  <h2 class="sec">🎧 Lee y escucha</h2>
+  <div class="g2">
+   <button class="pc" data-go="nota" style="--img:url(fotos/laj.jpg);height:190px"><span class="tag">HOMOS</span><b>La nota de La J</b></button>
+   <button class="pc" data-go="songs" style="--img:linear-gradient(135deg,#1E4FD8,#8B5CFF);height:190px"><span class="tag">AFA</span><span class="e" style="font-size:44px;position:absolute;top:40px;right:12px">🎧</span><b>El soundtrack de Azul</b></button>
+  </div>
+  <h2 class="sec">💘 Los de Joinder</h2>
   <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
   <div class="grid">${P.filter(keep).map(p=>!here(p.id)?`<button class="tile" style="--c:#3A4280" data-soon="${p.id}" aria-label="Personaje misterioso"><svg class="ph" viewBox="0 0 108 135" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="108" height="135" fill="#272D5A"/><circle cx="54" cy="52" r="20" fill="#3A4280"/><path d="M20 135c0-24 15-40 34-40s34 16 34 40z" fill="#3A4280"/><text x="54" y="60" text-anchor="middle" font-size="22" font-weight="900" fill="#B9BEDF" font-family="Nunito">?</text></svg><span class="cap"><b>???</b><small>Llega el ${fmtD(ARR[p.id])}</small></span></button>`:`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
   <p class="note" style="margin-top:22px">Joinder es parte de la serie «Al final del arcoíris». Todos los perfiles son personajes de ficción, mayores de 18. No es una app de citas real: no te pide datos y lo tuyo se queda en tu celular. Solo contamos cuántos matches tiene cada personaje, sin saber quién los da.</p>`;
