@@ -553,6 +553,7 @@ function render(){
    <div class="pc el" style="--img:url(fotos/elenco/titulo.jpg)"><span class="tag">Se estrena el 14 feb</span><b>Al final del arcoíris · Temporada Azul</b></div>
    ${GRUPO_OK&&new Date()>=atD("2027-02-10")?`<div class="pc el" style="--img:url(fotos/elenco/grupo.jpg)"><span class="tag">🌈 Todos juntos</span><b>El elenco completo</b></div>`:""}
    ${ELENCO.map(id=>{const q=by[id];if(!q)return "";const ok=here(id);return ok?`<button class="pc el" data-open="${id}" style="--img:url(${elImg(id)})"><span class="tag" style="background:${q.c};color:#fff">${esc(q.n)}</span><b>${esc(q.bio||"")}</b></button>`:`<button class="pc el soon" data-soon="${id}" style="--img:url(${elImg(id)})"><span class="tag">???</span><b>Llega el ${fmtD(ARR[id])}</b></button>`}).join("")}
+   <div class="pc el" style="--img:url(fotos/elenco/carlos.jpg)"><span class="tag">Carlos</span><b>Del Prólogo «Nueve colores»</b></div>
   </div>
   <h2 class="sec">🌈 Vive el multiverso</h2>
   <div class="hs">
@@ -943,8 +944,8 @@ function apoyoHtml(){const l=APOYO.filter(x=>x[1]);if(!l.length)return "";
 // ---------- Arma tu pareja (libre) y teams oficiales (los manda el servidor cuando ya salió su capítulo).
 // Beto: su foto del elenco lleva el abrigo abierto sin playera; en Joinder siempre con ropa, así que usa su retrato.
 const elImg=id=>id==="beto"?"fotos/beto.jpg":`fotos/elenco/${id}.jpg`;
-// La foto grupal incluye a Carlos, que no sale en Azul (T3). Apagada hasta que Armando decida.
-const GRUPO_OK=false;
+// La foto grupal incluye a Carlos (del Prólogo «Nueve colores»). Armando (13 dic): sí se usa, porque ya salió en el prólogo.
+const GRUPO_OK=true;
 const ELENCO=["nando","beto","ana","rodrigo","karla","adrian","pako","joaquin","pepe"];
 let SHIP=[],TEAMD=null;
 // Chat de la serie (12 dic): solo personajes que ya salieron en Azul; Danny y los del Verde nunca.
