@@ -32,7 +32,7 @@ function mensaje(n) {
   return {
     title: "AFA te guarda una sorpresa 💙",
     body: `Día ${n} de ${TOTAL}: ${CUERPOS[n % CUERPOS.length]}`,
-    url: "./",
+    url: "./?sorpresa",
   };
 }
 

@@ -161,6 +161,14 @@ nav button[aria-current=page]{color:#fff}
 nav button[aria-current=page]::after{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:3px;background:var(--rb)}
 nav .badge[hidden]{display:none}
 nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#FF3B5C;color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+.sorg{position:relative;display:grid;border-radius:14px;overflow:hidden;background:#070B1E;margin:14px 0 12px;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+.sorg i{display:block;position:relative;overflow:hidden;min-width:0;min-height:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.sorg img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.sorg i.lock{background:linear-gradient(135deg,#0E1536,#1A2457)}
+.sorg i.lock b{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;color:rgba(255,255,255,.18)}
+.sorg i.hoy{z-index:1;animation:sorhoy 1.6s ease-in-out infinite}
+@keyframes sorhoy{0%,100%{box-shadow:inset 0 0 0 3px #7fd0ff,0 0 0 rgba(127,208,255,0)}50%{box-shadow:inset 0 0 0 3px #fff,0 0 22px rgba(127,208,255,.9)}}
+@media (prefers-reduced-motion:reduce){.sorg i.hoy{animation:none;box-shadow:inset 0 0 0 3px #7fd0ff}}
 .sheet{position:absolute;inset:0;background:var(--bg);z-index:5;display:flex;flex-direction:column;overflow-y:auto}
 .sheet .top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 0;pointer-events:none}
 .round{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:rgba(15,18,45,.7);display:grid;place-items:center;font-size:22px;font-weight:900}
@@ -514,6 +522,31 @@ const isM=id=>S.matches.includes(id);
 // La portada (fotos/album-azul.jpg) se sube al repo hasta el 5 feb, para que no se filtre antes.
 function albumHtml(){const now=new Date();if(now<atD("2027-02-05"))return "";const out=now>=atD("2027-02-12");
  return `<div class="cd" style="background:linear-gradient(135deg,#0B1B4A,#1E4FD8);align-items:center"><img src="fotos/album-azul.jpg" alt="Portada del álbum Azul de AFA" onerror="this.remove()" style="width:72px;height:72px;border-radius:10px;object-fit:cover;flex:none"><span style="flex:1"><b style="font-size:16px">${out?"Ya salió «Azul», el álbum de AFA 💙":"«Azul», el álbum de AFA"}</b><br>${out?"Escúchalo en todas las plataformas.":"Sale el viernes 12 de febrero. 12 canciones y una balada."}${out?`<span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${[["Spotify",AFA_SP],["Apple Music",AFA_AM],["Deezer",AFA_DZ],["YouTube",AFA_YT]].map(([n,u])=>`<a class="chip" style="text-decoration:none;color:#fff;background:rgba(255,255,255,.18);padding:6px 10px" href="${u||"#"}" target="_blank" rel="noopener">${n}</a>`).join("")}</span>`:""}</span></div>`}
+// ---------- La sorpresa de AFA: el póster se destapa una pieza por día (las piezas viven cifradas en el servidor)
+const SOR_START=atD("2026-12-14");
+let SOR=null;
+const sorOn=()=>new Date()>=SOR_START;
+const sorSeen=()=>{try{return +localStorage.getItem("joinder_sor")||0}catch(_){return 0}};
+function loadSor(redraw){return fetch("/api/pieza?estado").then(r=>r.ok?r.json():null).then(j=>{if(j&&j.reveladas){SOR=j;if(redraw)drawSor();else if(S.tab==="explorar"&&!document.getElementById("sheet"))render()}}).catch(()=>{})}
+function sorpresaCard(){if(!sorOn())return "";
+ const nueva=SOR&&sorSeen()<Math.min(SOR.dia,SOR.total)&&!SOR.completo;
+ const sub=SOR?(SOR.completo?"¡Ya está completa! Ven a verla":`Día ${Math.min(SOR.dia,SOR.total)} de ${SOR.total} · ${SOR.reveladas.length} piezas destapadas`):"Cada día se destapa una pieza nueva";
+ return `<button class="cd" data-go="sorpresa" style="width:100%;text-align:left;border:0;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(135deg,#0B1B4A,#1E4FD8 60%,#8B5CFF)"><span style="font-size:26px">🧩</span><span style="flex:1"><b style="font-size:16px">La sorpresa de AFA${nueva?" · ¡pieza nueva!":""}</b><br>${esc(sub)}</span><span style="font-size:20px;opacity:.8">›</span></button>`}
+function openSorpresa(){closeSheet();const el=document.createElement("div");el.className="sheet";el.id="sheet";el.dataset.sor="1";app.appendChild(el);drawSor();loadSor(true)}
+function drawSor(){const el=document.getElementById("sheet");if(!el||!el.dataset.sor)return;
+ const s=SOR,top=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div>`;
+ if(!s){el.innerHTML=top+`<div class="qz"><h2>🧩 La sorpresa de AFA</h2><p style="color:var(--mute);font-weight:700">Cargando las piezas…</p></div>`;return}
+ const set=new Set(s.reveladas),n=s.cols*s.rows,d=Math.min(s.dia,s.total);
+ try{localStorage.setItem("joinder_sor",String(d))}catch(_){}
+ const cells=Array.from({length:n},(_,k)=>set.has(k)?`<i class="${k===s.hoy&&!s.completo?"hoy":""}"><img src="/api/pieza?t=${k}" alt="" draggable="false" decoding="async"></i>`:`<i class="lock"><b>?</b></i>`).join("");
+ el.innerHTML=top+`<div class="qz"><h2 style="margin-bottom:6px">🧩 La sorpresa de AFA</h2>
+ <p style="margin:0;color:var(--mute);font-weight:700;line-height:1.4">AFA nos guardó una sorpresa. Cada día se destapa una pieza y el <b style="color:#fff">5 de febrero</b> se completa.</p>
+ <div class="sorg" role="img" aria-label="Póster de AFA con ${s.reveladas.length} de ${s.total} piezas destapadas" style="grid-template-columns:repeat(${s.cols},minmax(0,1fr));grid-template-rows:repeat(${s.rows},minmax(0,1fr));aspect-ratio:${s.w}/${s.h}">${cells}</div>
+ <p style="text-align:center;font-weight:800;margin:0 0 14px">${s.completo?"¡Está completa! 💙":`Día <b style="font-size:20px">${d}</b> de ${s.total} · vuelve mañana por otra pieza`}</p>
+ ${s.completo?`<button class="btn" data-sor="anim" style="width:100%">▶ Ver la animación</button>`:""}</div>`}
+function sorAnim(){const el=document.getElementById("sheet");if(!el)return;
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><iframe title="Azul de AFA, animación" src="/api/pieza?final" sandbox="allow-scripts" style="flex:1;width:100%;min-height:70vh;border:0;background:#000"></iframe>`}
+if(sorOn()){loadSor();if(/[?&]sorpresa\b/.test(location.search))setTimeout(()=>{if(S.me)openSorpresa()},1500)}
 // ---------- Avisos diarios de AFA (opcionales; solo si la persona los activa)
 const PUSH_START=atD("2026-12-14"),PUSH_END=atD("2027-02-06");
 const pushOk=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
@@ -574,7 +607,7 @@ function render(){
  if(S.tab==="explorar"){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
-  ${cdHtml()}${pushCard()}${superHtml()}${apoyoCard()}${albumHtml()}${topHtml()}
+  ${cdHtml()}${sorpresaCard()}${pushCard()}${superHtml()}${apoyoCard()}${albumHtml()}${topHtml()}
   <h2 class="sec">🎮 Juega</h2>
   <div class="g2">
    ${(()=>{const fp=P.filter(p=>!p.anon&&!p.noFoto&&here(p.id)).map(p=>p.id);const pick=(n,o=0)=>Array.from({length:n},(_,i)=>fp[(i*7+o)%fp.length]);const q=pick(4,dayKey().charCodeAt(9)),pr=pick(2,3+dayKey().charCodeAt(8));
@@ -1449,6 +1482,8 @@ app.addEventListener("click",e=>{
  else if(d.go==="fullcard"){const id=S.pick||S.matches[0]||"nando";shareBlob(t,()=>storyPNG(by[id],{title:"Temporada Azul completa 🏆",stars:true}),"joinder-azul-completa.png")}
  else if(d.go==="theme"){const on=!app.classList.contains("stars");try{localStorage.setItem("joinder_theme",on?"stars":"")}catch(e){}applyTheme();drawCodes()}
  else if(d.go==="villa"){openVilla()}
+ else if(d.go==="sorpresa"){openSorpresa()}
+ else if(d.sor==="anim"){sorAnim()}
  else if(d.flor){VL.sel=d.flor;drawVilla()}
  else if(d.go==="plantar"){plant()}
  else if(d.qa){quizAns(+d.qa)}

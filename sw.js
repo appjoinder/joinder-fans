@@ -11,7 +11,7 @@ self.addEventListener("push", (e) => {
     badge: "favicon.png",
     tag: "afa-sorpresa",          // un aviso nuevo reemplaza al anterior
     renotify: true,
-    data: { url: d.url || "./" },
+    data: { url: d.url || "./?sorpresa" },
   }));
 });
 
