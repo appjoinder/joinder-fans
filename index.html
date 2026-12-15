@@ -622,6 +622,7 @@ function render(){
    ${GRUPO_OK&&new Date()>=new Date("2027-02-10T19:20:00-06:00")?`<div class="pc el" style="--img:url(fotos/elenco/grupo.jpg)"><span class="tag">🌈 Todos juntos</span><b>El elenco completo</b></div>`:""}
    ${ELENCO.map(id=>{const q=by[id];if(!q)return "";const ok=here(id);return ok?`<button class="pc el" data-open="${id}" style="--img:url(${elImg(id)})"><span class="tag" style="background:${q.c};color:#fff">${esc(q.n)}</span><b>${esc(q.bio||"")}</b></button>`:`<button class="pc el soon" data-soon="${id}" style="--img:url(${elImg(id)})"><span class="tag">???</span><b>Llega el ${fmtD(ARR[id])}</b></button>`}).join("")}
    <div class="pc el" style="--img:url(fotos/elenco/carlos.jpg)"><span class="tag">Carlos</span><b>Del Prólogo «Nueve colores»</b></div>
+   <button class="pc el" data-go="galeria" style="--img:url(fotos/elenco/${here("pepe")?"pepe":"nando"}.jpg)"><span class="tag">📸 Galería</span><b>Los rostros del arcoíris · ver todas las fotos</b></button>
   </div>
   <h2 class="sec">🌈 Vive el multiverso</h2>
   <div class="hs">
@@ -633,7 +634,7 @@ function render(){
   <h2 class="sec">🎧 Lee y escucha</h2>
   <div class="g2">
    <button class="pc" data-go="nota" style="--img:url(fotos/laj.jpg);height:190px"><span class="tag">HOMOS</span><b>La nota de La J</b></button>
-   <button class="pc" data-go="songs" style="--img:linear-gradient(135deg,#1E4FD8,#8B5CFF);height:190px"><span class="tag">AFA</span><span class="e" style="font-size:44px;position:absolute;top:40px;right:12px">🎧</span><b>El soundtrack de Azul</b></button>
+   <button class="pc" data-go="songs" style="--img:url(fotos/elenco/titulo.jpg);--pos:center 30%;height:190px"><span class="tag">🎧 AFA</span><b>El soundtrack de Azul</b></button>
   </div>
   <h2 class="sec">💘 Los de Joinder</h2>
   <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
@@ -1048,7 +1049,21 @@ function openInst(){closeSheet();const el=document.createElement("div");el.class
  <p class="note" style="margin-top:14px">¿Ya la instalaste? Ábrela desde el ícono de tu pantalla y este aviso desaparece.</p></div>`;app.appendChild(el)}
 // ---------- Arma tu pareja (libre) y teams oficiales (los manda el servidor cuando ya salió su capítulo).
 // Beto: su foto del elenco lleva el abrigo abierto sin playera; en Joinder siempre con ropa, así que usa su retrato.
-const elImg=id=>id==="beto"?"fotos/beto.jpg":`fotos/elenco/${id}.jpg`;
+const elImg=id=>`fotos/elenco/${id}.jpg`;
+// 📸 Los rostros del arcoíris: fotos del elenco y de los perfiles que ya llegaron (nada del Verde, nada antes de tiempo).
+function galFotos(){const L=[["fotos/elenco/titulo.jpg","Al final del arcoíris","Temporada Azul"]];
+ if(GRUPO_OK&&new Date()>=new Date("2027-02-10T19:20:00-06:00"))L.push(["fotos/elenco/grupo.jpg","El elenco completo","Todos juntos"]);
+ ELENCO.forEach(id=>{if(by[id]&&here(id))L.push([elImg(id),by[id].n,"Elenco de Azul"])});
+ L.push(["fotos/elenco/carlos.jpg","Carlos","Del Prólogo «Nueve colores»"]);
+ P.forEach(p=>{if(!p.anon&&!p.noFoto&&!p.soon&&p.id!=="danny"&&here(p.id))L.push([`fotos/${p.id}.jpg`,p.n,"En Joinder"])});return L}
+function openGaleria(){closeSheet();const L=galFotos();const el=document.createElement("div");el.className="sheet";el.id="sheet";
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz mn"><h2 style="margin-bottom:6px">📸 Los rostros del arcoíris</h2><p style="margin:0 0 14px;color:var(--mute);font-weight:700;line-height:1.4">Las caras de Azul y de los que ya llegaron a Joinder. Cada que llega alguien nuevo, aparece aquí.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${L.map(([u,n,t],i)=>`<a href="#" data-gal="${i}" style="display:block;position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#272D5A url(${u}) center 20%/cover"><span style="position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(180deg,transparent,rgba(11,14,34,.9));color:#fff;font-weight:900;font-size:14px;line-height:1.15">${esc(n)}<br><small style="font-weight:700;opacity:.8;font-size:11px">${esc(t)}</small></span></a>`).join("")}</div></div>`;app.appendChild(el)}
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-gal]");if(!a)return;e.preventDefault();const L=galFotos();let i=+a.dataset.gal;
+ const v=document.createElement("div");v.id="galv";v.setAttribute("role","dialog");v.style.cssText="position:fixed;inset:0;z-index:80;background:rgba(5,7,20,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px";
+ const show=()=>{const [u,n,t]=L[i];v.innerHTML=`<button aria-label="Cerrar" data-x style="position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;border:0;background:rgba(255,255,255,.15);color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer">✕</button><img src="${u}" alt="${esc(n)}" style="max-width:100%;max-height:78vh;border-radius:18px;object-fit:contain"><p style="color:#fff;font-weight:900;margin:12px 0 0;text-align:center">${esc(n)} <small style="opacity:.7;font-weight:700">· ${esc(t)}</small></p><div style="display:flex;gap:12px;margin-top:10px"><button data-p style="border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:8px 18px;font:inherit;font-weight:900;cursor:pointer">‹</button><span style="color:#fff;opacity:.7;font-weight:800;align-self:center">${i+1} / ${L.length}</span><button data-n style="border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:8px 18px;font:inherit;font-weight:900;cursor:pointer">›</button></div>`};
+ show();v.addEventListener("click",ev=>{if(ev.target.closest("[data-x]")||ev.target===v)return v.remove();if(ev.target.closest("[data-p]")){i=(i-1+L.length)%L.length;show()}if(ev.target.closest("[data-n]")){i=(i+1)%L.length;show()}});
+ let x0=null;v.addEventListener("touchstart",ev=>{x0=ev.touches[0].clientX},{passive:true});v.addEventListener("touchend",ev=>{if(x0===null)return;const dx=ev.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){i=(i+(dx<0?1:-1)+L.length)%L.length;show()}x0=null});
+ document.body.appendChild(v)});
 // La foto grupal incluye a Carlos (del Prólogo «Nueve colores»). Armando (13 dic): sí se usa, porque ya salió en el prólogo.
 const GRUPO_OK=true;
 const ELENCO=["nando","beto","ana","rodrigo","karla","adrian","pako","joaquin","pepe"];
@@ -1454,6 +1469,7 @@ app.addEventListener("click",e=>{
  else if(d.go==="super"){openSuper()}
  else if(d.wall){shareBlob(t,()=>wallPNG(+d.wall),`joinder-fondo-cap${d.wall}.png`)}
  else if(d.go==="eventos"){openEventos()}
+ else if(d.go==="galeria"){openGaleria()}
  else if(d.ev){const a=evGet();a[d.ev]=!a[d.ev];try{localStorage.setItem("joinder_ev",JSON.stringify(a))}catch(_){}const sh=document.getElementById("sheet");if(sh)drawEventos(sh)}
  else if(d.go==="lugares"){openLugares()}
  else if(d.conc){const w=document.getElementById("concw");if(w)w.innerHTML=conciencia(by[d.conc])+`<button class="btn ghost" data-conc="${d.conc}" style="margin-top:10px">Preguntarles otra vez</button>`}
