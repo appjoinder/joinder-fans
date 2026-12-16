@@ -634,7 +634,7 @@ function render(){
   <h2 class="sec">🎧 Lee y escucha</h2>
   <div class="g2">
    <button class="pc" data-go="nota" style="--img:url(fotos/laj.jpg);height:190px"><span class="tag">HOMOS</span><b>La nota de La J</b></button>
-   <button class="pc" data-go="songs" style="--img:url(fotos/elenco/titulo.jpg);--pos:center 30%;height:190px"><span class="tag">🎧 AFA</span><b>El soundtrack de Azul</b></button>
+   ${estOk()?`<button class="pc" data-go="estelar" style="--img:linear-gradient(160deg,#0B0B12 10%,#2A1E05 60%,#C9A227);height:190px"><span class="tag" style="background:#F5C542;color:#0B0B12">⭐ ESTELAR</span><span style="position:absolute;top:44px;right:14px;font-size:46px">⭐</span><b>Lo último de Estelar</b></button>`:""}<button class="pc" data-go="songs" style="--img:url(fotos/elenco/titulo.jpg);--pos:center 30%;height:190px"><span class="tag">🎧 AFA</span><b>El soundtrack de Azul</b></button>
   </div>
   <h2 class="sec">💘 Los de Joinder</h2>
   <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
@@ -1050,6 +1050,15 @@ function openInst(){closeSheet();const el=document.createElement("div");el.class
 // ---------- Arma tu pareja (libre) y teams oficiales (los manda el servidor cuando ya salió su capítulo).
 // Beto: su foto del elenco lleva el abrigo abierto sin playera; en Joinder siempre con ropa, así que usa su retrato.
 const elImg=id=>`fotos/elenco/${id}.jpg`;
+// ⭐ ESTELAR: la cuenta de chismes de la prepa (guiones aprobados). Cada post sale hasta las 7:20 p. m. del día de su capítulo.
+const ESTELAR=[
+ {at:"2027-03-14T19:20:00-06:00",cap:9,t:"¿Qué pasó en el cumple de la Michoacana? 👀 Se dice que la princesita del 402 salió corriendo…",lk:"1.2 mil",cm:"348"},
+ {at:"2027-04-04T19:20:00-06:00",cap:15,t:"Nos confirman: la pareja del farol ya no se esconde 💙",lk:"9.8 mil",cm:"cientos de 💙"},
+];
+const estList=()=>ESTELAR.filter(x=>TEST()||new Date()>=new Date(x.at));
+const estOk=()=>estList().length>0;
+function openEstelar(){closeSheet();const L=estList().slice().reverse();const el=document.createElement("div");el.className="sheet";el.id="sheet";
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz mn"><div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><span style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#0B0B12,#C9A227);display:grid;place-items:center;font-size:28px;border:2px solid #F5C542">⭐</span><div><h2 style="margin:0">ESTELAR</h2><p style="margin:2px 0 0;color:var(--mute);font-weight:700">La cuenta de chismes de la prepa. Todos la ven, nadie admite que la sigue.</p></div></div>${L.map(x=>`<div class="cd" style="display:block;margin-bottom:12px;background:#0F1024;border:1px solid rgba(245,197,66,.35)"><div style="display:flex;justify-content:space-between;font-weight:900;font-size:13px;color:#F5C542">⭐ estelar <span style="color:var(--mute);font-weight:700">Cap. ${x.cap}</span></div><p style="margin:8px 0 10px;font-weight:800;font-size:17px;line-height:1.4">«${esc(x.t)}»</p><div style="display:flex;gap:16px;color:var(--mute);font-weight:800;font-size:13px"><span>♥ ${x.lk}</span><span>💬 ${x.cm}</span></div></div>`).join("")}<p class="note">Estelar es parte de la ficción de «Al final del arcoíris». Aparecen sus posts conforme salen en la serie.</p></div>`;app.appendChild(el)}
 // 📸 Los rostros del arcoíris: fotos del elenco y de los perfiles que ya llegaron (nada del Verde, nada antes de tiempo).
 function galFotos(){const L=[["fotos/elenco/titulo.jpg","Al final del arcoíris","Temporada Azul"]];
  if(GRUPO_OK&&new Date()>=new Date("2027-02-10T19:20:00-06:00"))L.push(["fotos/elenco/grupo.jpg","El elenco completo","Todos juntos"]);
@@ -1483,6 +1492,7 @@ app.addEventListener("click",e=>{
  else if(d.go==="chicle"){drawEusebio(1+Math.floor(Math.random()*4))}
  else if(d.go==="dragon"){lugarSheet(`<div style="text-align:center"><div style="font-size:90px;margin-top:30px">🐉</div><h2>El Dragón</h2><p style="color:var(--mute);font-weight:700;line-height:1.45">El lugar donde se cruzan todas las series.<br>Todavía no abre sus puertas. Ya saben dónde.</p><button class="btn ghost" data-go="lugares">Ver otros lugares</button></div>`)}
  else if(d.go==="nota"){openNota()}
+ else if(d.go==="estelar"){openEstelar()}
  else if(d.go==="menu"){openMenu()}
  else if(d.mb){ORD.d=d.mb;drawMenu()}
  else if(d.ms){ORD.size=+d.ms;drawMenu()}
