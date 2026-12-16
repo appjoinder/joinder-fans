@@ -1,16 +1,16 @@
 // «Una sorpresa de AFA»: el póster se destapa una pieza por día (la pieza n el día n; ver _campana.js).
-// Las piezas están CIFRADAS en api/_piezas.json (el repo es público); la llave está solo en Vercel (PIEZAS_SECRET).
+// Las piezas están CIFRADAS en api/_piezas.json (el repo es público); la llave maestra está solo en Vercel (PIEZAS_SECRET, o derivada de VAPID_PRIVATE_KEY).
 //   GET /api/pieza?estado → { dia, total, reveladas:[idx…], hoy, completo, cols, rows, w, h }
 //   GET /api/pieza?t=<idx> → la imagen de esa pieza (solo si su día ya llegó)
 //   GET /api/pieza?final   → la animación completa (solo cuando el póster ya está completo)
 // No guarda nada de quien mira.
-const { dec } = require("./_cripto");
+const { dec, maestra } = require("./_cripto");
 const { dia, TOTAL } = require("./_campana");
 let P = null;
 try { P = require("./_piezas.json"); } catch (e) { /* aún no se empacan las piezas */ }
 
 module.exports = (req, res) => {
-  const secret = process.env.PIEZAS_SECRET;
+  const secret = maestra();
   if (!secret || !P) return res.status(503).json({ off: true });
   const q = req.query || {};
   const n = Math.min(dia(), TOTAL);              // piezas ya reveladas hoy

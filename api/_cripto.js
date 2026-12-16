@@ -14,4 +14,9 @@ function dec(secret, etiqueta, b64) {
   d.setAuthTag(b.subarray(12, 28));
   return Buffer.concat([d.update(b.subarray(28)), d.final()]);
 }
-module.exports = { enc, dec };
+// Llave maestra: PIEZAS_SECRET si existe; si no, se deriva de VAPID_PRIVATE_KEY (así no hace falta otra variable).
+const maestra = () =>
+  process.env.PIEZAS_SECRET ||
+  (process.env.VAPID_PRIVATE_KEY ? crypto.createHmac("sha256", process.env.VAPID_PRIVATE_KEY).update("piezas-v1").digest("hex") : null);
+
+module.exports = { enc, dec, maestra };

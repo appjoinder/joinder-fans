@@ -10,7 +10,6 @@ El cron de `vercel.json` llama a `/api/push-send` a diario (16:00 UTC = 10:00 CD
 
 ## La sorpresa de AFA (póster en 54 piezas)
 El póster de «Azul» se destapa una pieza por día (la pieza *n* el día *n*, del 14 dic 2026 al 5 feb 2027) y el 5 feb se desbloquea la animación final.
-El repo es público, así que las piezas están **cifradas** en `api/_piezas.json` (AES-256-GCM, una llave por pieza). La llave maestra es la variable
-`PIEZAS_SECRET` de Vercel (*sensitive*). `api/pieza.js` solo descifra las piezas cuyo día ya llegó (hora de México).
+El repo es público, así que las piezas están **cifradas** en `api/_piezas.json` (AES-256-GCM, una llave por pieza). La llave maestra es `PIEZAS_SECRET` de Vercel (*sensitive*) o, si no existe, se deriva de `VAPID_PRIVATE_KEY` (HMAC-SHA256 con «piezas-v1»; hoy se usa esta). `api/pieza.js` solo descifra las piezas cuyo día ya llegó (hora de México).
 Para volver a empacar: `PIEZAS_SECRET=… node scripts/empacar-piezas.js <carpeta-de-piezas> <animacion.html>` (el póster original no vive en el repo).
-Si cambias `PIEZAS_SECRET` hay que volver a empacar. Sin la variable, la tarjeta simplemente no carga las piezas.
+Si cambias esa llave (o `VAPID_PRIVATE_KEY`) hay que volver a empacar. Sin la variable, la tarjeta simplemente no carga las piezas.

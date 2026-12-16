@@ -1,12 +1,12 @@
 // Cifra las piezas del póster (y la animación final) para poder guardarlas en un repo público.
-// Uso:  PIEZAS_SECRET=<llave> node scripts/empacar-piezas.js <carpeta-con-t00.jpg…t53.jpg+orden.json> <animacion.html>
+// Uso:  PIEZAS_SECRET=<llave> (o VAPID_PRIVATE_KEY=<llave>) node scripts/empacar-piezas.js <carpeta-con-t00.jpg…t53.jpg+orden.json> <animacion.html>
 // Resultado: api/_piezas.json (solo texto cifrado). La llave NO se guarda aquí: vive en Vercel (PIEZAS_SECRET).
 // Cada pieza tiene su propia llave derivada (HMAC): api/pieza.js solo descifra las piezas cuyo día ya llegó.
-const fs = require("fs"), path = require("path"), { enc } = require("../api/_cripto");
+const fs = require("fs"), path = require("path"), { enc, maestra } = require("../api/_cripto");
 
 const [dir, finale] = process.argv.slice(2);
-const secret = process.env.PIEZAS_SECRET;
-if (!dir || !finale || !secret) { console.error("Faltan argumentos o PIEZAS_SECRET"); process.exit(1); }
+const secret = maestra();
+if (!dir || !finale || !secret) { console.error("Faltan argumentos o la llave (PIEZAS_SECRET o VAPID_PRIVATE_KEY)"); process.exit(1); }
 const meta = JSON.parse(fs.readFileSync(path.join(dir, "orden.json"), "utf8"));
 const n = meta.cols * meta.rows;
 const tiles = [];
