@@ -276,6 +276,8 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .sp-j{display:inline-block;animation:spIn .45s ease 1.25s both}
 .sp-d{display:inline-block;animation:spD .45s ease 1.65s both}
 .sp-tag{animation:spIn .5s ease 2s both}
+.sp-go{margin-top:26px;border:0;border-radius:999px;padding:14px 26px;font:900 18px Nunito,sans-serif;color:#141836;background:#fff;cursor:pointer;animation:spIn .5s ease 2.4s both;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.sp-hint{margin-top:10px;font:700 13px Nunito,sans-serif;color:var(--mute);animation:spIn .5s ease 2.6s both}
 @keyframes spL{from{transform:translateX(-150px) rotate(-25deg);opacity:0}}
 @keyframes spR{from{transform:translateX(150px) rotate(25deg);opacity:0}}
 @keyframes spRb{from{opacity:0}}
@@ -416,6 +418,7 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
  </svg>
  <div class="sp-word"><span class="sp-j">Join</span><span class="sp-d">de<span class="rr">r</span></span></div>
  <div class="sp-tag">Únete. Conecta. Haz match.</div>
+ <button class="sp-go" hidden>Toca para entrar 🔊</button><div class="sp-hint" hidden>Sube el volumen y quita el modo silencio</div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs><g id="logo"><rect width="512" height="512" rx="114" fill="#1E2347"/><defs>
@@ -1297,7 +1300,7 @@ function onboard(){
    const b=new Date(y,mo-1,d);if(b.getMonth()!==mo-1){er.textContent="Esa fecha no existe. Revísala.";er.hidden=false;return}
    const t18=new Date(y+18,mo-1,d);if(new Date()<t18){try{localStorage.setItem("joinder_bloq",t18.toISOString())}catch(_){}el.remove();blocked();return}}
   const first=!S.me;S.me={n,c:el.dataset.c,f,photo};saveMe();el.remove();render();
-  if(first){try{const a=new Audio("audio/bienvenida.mp3");a.volume=.8;a.play().catch(()=>{})}catch(_){}}});
+  if(first)bienvenida();});
 }
 const SCRIPTS={
  pepe:{cta:"Ve a Pepe en Azul · desde el Cap. 1",n:{
@@ -1525,7 +1528,13 @@ app.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=document.getElementById("modal");if(m){m.remove();closeSheet();render()}else closeSheet()}});
 applyTheme();render();loadCnt();likeLater();
 if(isBlocked())blocked();else if(!S.me)onboard();
-{const sp=document.getElementById("splash");if(sp){const quick=matchMedia("(prefers-reduced-motion: reduce)").matches;let gone=false;const out=()=>{if(gone)return;gone=true;sp.classList.add("out");setTimeout(()=>sp.remove(),550)};sp.addEventListener("click",out);setTimeout(out,quick?900:3000)}}
+{const sp=document.getElementById("splash");if(sp){const quick=matchMedia("(prefers-reduced-motion: reduce)").matches;let gone=false;const out=()=>{if(gone)return;gone=true;sp.classList.add("out");setTimeout(()=>sp.remove(),550)};
+ // Primera vez: el navegador solo deja sonar audio después de un toque, así que esperamos a que toquen «Entrar» y ahí suena la bienvenida de Joinder.
+ let nuevo=false;try{nuevo=!localStorage.getItem("joinder_me")&&!localStorage.getItem("joinder_bv")}catch(_){}
+ if(nuevo&&!isBlocked()){sp.querySelector(".sp-go").hidden=false;sp.querySelector(".sp-hint").hidden=false;
+  sp.addEventListener("click",()=>{bienvenida();out()})}
+ else{sp.addEventListener("click",out);setTimeout(out,quick?900:3000)}}}
+function bienvenida(){try{if(localStorage.getItem("joinder_bv"))return;localStorage.setItem("joinder_bv","1")}catch(_){}try{const a=new Audio("audio/bienvenida.mp3");a.volume=.9;a.play().catch(()=>{try{localStorage.removeItem("joinder_bv")}catch(_){}})}catch(_){}}
 }
 </script>
 
