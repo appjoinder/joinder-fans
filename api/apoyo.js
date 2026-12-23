@@ -6,7 +6,9 @@
 // La clave vive SOLO en Vercel (MP_ACCESS_TOKEN). Nunca en el código ni en el chat.
 const TOKEN = process.env.MP_ACCESS_TOKEN;
 const MONTOS = [10, 20, 50, 100, 200, 500];
-const SITE = "https://joinder-fans.vercel.app";
+// Regresa a la misma dirección desde la que entró la persona (así no pierde lo guardado en su celular).
+const HOSTS = ["joinder.mx", "joinder-fans.vercel.app"];
+const siteFor = (req) => { const h = String((req.headers && (req.headers["x-forwarded-host"] || req.headers.host)) || "").split(",")[0].trim().toLowerCase(); return "https://" + (HOSTS.includes(h) ? h : "joinder.mx"); };
 const MP = "https://api.mercadopago.com";
 
 async function mp(path, opt = {}) {
@@ -40,6 +42,7 @@ module.exports = async (req, res) => {
     if (q.monto) {
       const m = parseInt(q.monto, 10);
       if (!MONTOS.includes(m)) return res.status(400).json({ error: "monto" });
+      const SITE = siteFor(req);
       const ref = "apoyo-" + m + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
       const pref = await mp("/checkout/preferences", {
         method: "POST",
