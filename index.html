@@ -330,6 +330,21 @@ body.glitch{animation:senalGlitch .7s steps(2) 1}
 .alb div.soon{display:grid;place-items:center;color:#B9BEDF;font-weight:900;font-size:24px}
 .alb small{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:11px;font-weight:900;background:linear-gradient(transparent,rgba(10,12,32,.9));text-align:center}
 .leg{border-radius:18px;padding:14px;margin:6px 0 12px;background:linear-gradient(135deg,#6B4E0E,#C9A227 55%,#F5D76E);color:#1A1405;font-weight:900;text-align:center}
+.jb{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px}
+.jb .av2{width:42px;height:42px;border-radius:50%;background:#141836;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+.jb .bu{position:relative;flex:1;background:#2E3570;border-radius:4px 18px 18px 18px;padding:11px 14px;font-size:15px;font-weight:700;line-height:1.4}
+.jb .bu b{color:#fff}.jb .bu small{display:block;color:var(--mute);font-size:12px;font-weight:900;letter-spacing:.06em;margin-bottom:2px}
+.jb .bu .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.jb .bu .acts button{border:0;border-radius:999px;padding:7px 13px;font:900 13px Nunito,sans-serif;color:#141836;background:#fff;cursor:pointer}
+.jb .bu .acts button.g{background:rgba(255,255,255,.14);color:#fff}
+.lqv{background:var(--bg2);border-radius:18px;padding:6px 14px;margin:0 0 6px}
+.lqv div{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-weight:800;font-size:14px}
+.lqv div:last-child{border:0}
+.lqv time{flex:none;width:58px;font-size:12px;font-weight:900;color:var(--mute);text-transform:uppercase}
+.etoast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-30px);opacity:0;z-index:9998;display:flex;align-items:center;gap:10px;background:#141836;border:2px solid #F5C542;border-radius:16px;padding:8px 14px 8px 8px;font-weight:900;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:.35s;width:max-content;max-width:90vw}
+.etoast.in{transform:translate(-50%,0);opacity:1}
+.etoast i{width:40px;height:52px;border-radius:8px;background:center 20%/cover;flex:none}
+.lyr p{margin:0 0 3px;font-size:17px;font-weight:700;line-height:1.45}
 .sp-go{margin-top:26px;border:0;border-radius:999px;padding:14px 26px;font:900 18px Nunito,sans-serif;color:#141836;background:#fff;cursor:pointer;animation:spIn .5s ease 2.4s both;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .sp-hint{margin-top:10px;font:700 13px Nunito,sans-serif;color:var(--mute);animation:spIn .5s ease 2.6s both}
 @keyframes spL{from{transform:translateX(-150px) rotate(-25deg);opacity:0}}
@@ -663,8 +678,8 @@ function render(){
  main.scrollTop=0;
  if(S.tab==="explorar"){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
-  main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
-  ${hoyHtml()}${paraTi()}${pushCard()}${albumHtml()}
+  main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.filter(p=>here(p.id)).length} personas por aquí. Todos mayores de 18.</p>
+  ${jbHtml()}${hoyHtml()}${paraTi()}${pushCard()}${albumHtml()}
   <h2 class="sec">Juega</h2>
   ${tempoHtml()}
   <div class="g2">
@@ -681,7 +696,7 @@ function render(){
   <div class="hs">
    <div class="pc el" style="--img:url(fotos/elenco/titulo.jpg)"><span class="tag">Se estrena el 14 feb</span><b>Al final del arcoíris · Temporada Azul</b></div>
    ${GRUPO_OK&&new Date()>=new Date("2027-02-10T19:20:00-06:00")?`<div class="pc el" style="--img:url(fotos/elenco/grupo.jpg)"><span class="tag">🌈 Todos juntos</span><b>El elenco completo</b></div>`:""}
-   ${ELENCO.map(id=>{const q=by[id];if(!q)return "";const ok=here(id);return ok?`<button class="pc el" data-open="${id}" style="--img:url(${elImg(id)})"><span class="tag" style="background:${q.c};color:#fff">${esc(q.n)}</span><b>${esc(q.bio||"")}</b></button>`:`<button class="pc el soon" data-soon="${id}" style="--img:url(${elImg(id)})"><span class="tag">???</span><b>Llega el ${fmtD(ARR[id])}</b></button>`}).join("")}
+   ${ELENCO.map(id=>{const q=by[id];if(!q)return "";const ok=here(id);return ok?`<button class="pc el" data-open="${id}" style="--img:url(${elImg(id)})"><span class="tag" style="background:${q.c};color:#fff">${esc(q.n)}</span><b>${esc(q.bio||"")}</b></button>`:""}).join("")}
    <div class="pc el" style="--img:url(fotos/elenco/carlos.jpg)"><span class="tag">Carlos</span><b>Del Prólogo «Nueve colores»</b></div>
    <button class="pc el" data-go="galeria" style="--img:url(fotos/elenco/${here("pepe")?"pepe":"nando"}.jpg)"><span class="tag">📸 Galería</span><b>Los rostros del arcoíris · ver todas las fotos</b></button>
   </div>
@@ -700,7 +715,7 @@ function render(){
   <h2 class="sec">Los de Joinder</h2>
   <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
   <div class="grid">${P.filter(keep).filter(p=>here(p.id)).map(p=>!here(p.id)?`<button class="tile" style="--c:#3A4280" data-soon="${p.id}" aria-label="Personaje misterioso"><svg class="ph" viewBox="0 0 108 135" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="108" height="135" fill="#272D5A"/><circle cx="54" cy="52" r="20" fill="#3A4280"/><path d="M20 135c0-24 15-40 34-40s34 16 34 40z" fill="#3A4280"/><text x="54" y="60" text-anchor="middle" font-size="22" font-weight="900" fill="#B9BEDF" font-family="Nunito">?</text></svg><span class="cap"><b>???</b><small>Llega el ${fmtD(ARR[p.id])}</small></span></button>`:`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
-  ${(()=>{const L=P.filter(keep).filter(p=>!here(p.id)).sort((a,b)=>ARR[a.id]<ARR[b.id]?-1:1);return L.length?`<h2 class="sec" style="font-size:16px">Próximos en llegar</h2><div class="prox">${L.map(p=>`<button data-soon="${p.id}" aria-label="Personaje misterioso"><i>?</i><b style="font-size:13px">???</b><small>${fmtD(ARR[p.id])}</small></button>`).join("")}</div>`:""})()}
+  ${lqvHtml()}
   ${apoyoCard()}
   <p class="note" style="margin-top:22px">Joinder es parte de la serie «Al final del arcoíris». Todos los perfiles son personajes de ficción, mayores de 18. No es una app de citas real: no te pide datos y lo tuyo se queda en tu celular. Solo contamos cuántos matches tiene cada personaje, sin saber quién los da.</p>`;
  }else if(S.tab==="matches"){
@@ -1052,7 +1067,8 @@ const ytQ=t=>{const x=SONGS.find(y=>y[0]===t);return x&&x[2]?x[2]:AFA_YT+"/searc
 function openSongs(){closeSheet();const el=document.createElement("div");el.className="sheet";el.id="sheet";
  el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz mn">
  <h2 style="margin-bottom:6px">🎧 El soundtrack de Azul</h2><p style="margin:0;color:var(--mute);font-weight:700;line-height:1.4">La música de «Al final del arcoíris» es de <b style="color:#fff">AFA</b>. Ojo: en la serie nadie la conoce, suena solo para ti 😉</p>
- ${SONGS.map((x,k)=>[x,k]).filter(([x])=>songOut(x)).map(([x,i])=>`<div class="mi" style="cursor:default;flex-wrap:wrap;row-gap:8px"><span class="e">${["🌈","💙","✨","💘","🔁","🦋","🤝","🌅","🌈","🎉","🔥","🍬","🏳️‍🌈","💪"][i]||"🎵"}</span><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span><span style="display:flex;gap:6px;width:100%;padding-left:46px;flex-wrap:wrap"><a class="chip" style="text-decoration:none;background:#1DB954;color:#0B2D17" href="${AFA_SP}" target="_blank" rel="noopener">Spotify</a><a class="chip" style="text-decoration:none;background:#FA2D48;color:#fff" href="${AFA_AM}" target="_blank" rel="noopener">Apple Music</a><a class="chip" style="text-decoration:none;background:#C4302B;color:#fff" href="${ytQ(x[0])}" target="_blank" rel="noopener">YouTube</a></span></div>`).join("")}
+ ${SONGS.map((x,k)=>[x,k]).filter(([x])=>songOut(x)).map(([x,i])=>`<div class="mi" style="cursor:default;flex-wrap:wrap;row-gap:8px"><span class="e">${["🌈","💙","✨","💘","🔁","🦋","🤝","🌅","🌈","🎉","🔥","🍬","🏳️‍🌈","💪"][i]||"🎵"}</span><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span><span style="display:flex;gap:6px;width:100%;padding-left:46px;flex-wrap:wrap"><a class="chip" style="text-decoration:none;background:#1DB954;color:#0B2D17" href="${AFA_SP}" target="_blank" rel="noopener">Spotify</a><a class="chip" style="text-decoration:none;background:#FA2D48;color:#fff" href="${AFA_AM}" target="_blank" rel="noopener">Apple Music</a><a class="chip" style="text-decoration:none;background:#C4302B;color:#fff" href="${ytQ(x[0])}" target="_blank" rel="noopener">YouTube</a>${LETRAS[x[0]]?`<button class="chip" data-lyr="${i}" style="border:0;background:#fff;color:#141836;font-family:inherit;cursor:pointer">Ver letra</button>`:""}</span></div>`).join("")}
+ <button class="btn rb" data-go="canta" style="margin-top:16px">Juega: ¿Cómo sigue la canción?</button>
  <h3 style="margin:22px 0 10px;font-size:18px">Sigue a AFA en tu plataforma</h3>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${[["Spotify",AFA_SP,"#1DB954","#0B2D17"],["Apple Music",AFA_AM,"#FA2D48","#fff"],["Deezer",AFA_DZ,"#A238FF","#fff"],["YouTube",AFA_YT,"#C4302B","#fff"]].map(([n,u,bg,fg])=>`<a class="chip" style="text-decoration:none;background:${bg};color:${fg};text-align:center;padding:12px 8px;font-size:15px" href="${u||"#"}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>
  <p class="note" style="margin-top:12px">Se abre la plataforma fuera de Joinder.</p></div>`;app.appendChild(el)}
@@ -1527,7 +1543,7 @@ app.addEventListener("click",e=>{
  else if(d.restart){TALK[d.restart]={node:"start",log:[],seen:true};saveTalk();openTalk(d.restart)}
  else if(d.gotalk){document.getElementById("modal")?.remove();S.tab="mensajes";render();openTalk(d.gotalk)}
  else if("close" in d)closeSheet();
- else if(d.match){if(!isM(d.match)){S.matches.push(d.match);ptAdd(20);buzz([30,40,30])}sendCnt(d.match);save();S.pick=d.match;openProfile(d.match);render();showMatch(d.match)}
+ else if(d.match){if(!isM(d.match)){S.matches.push(d.match);ptAdd(20);buzz([30,40,30]);if(estAdd(d.match))setTimeout(()=>estToast(d.match),900)}sendCnt(d.match);save();S.pick=d.match;openProfile(d.match);render();showMatch(d.match)}
  else if(d.unmatch){S.matches=S.matches.filter(x=>x!==d.unmatch);save();if(S.pick===d.unmatch)S.pick=null;openProfile(d.unmatch);render()}
  else if(d.mclose){document.getElementById("modal")?.remove();closeSheet();S.tab=d.mclose;render()}
  else if(d.go==="story"){S.tab="perfil";S.pick=pickOne();render()}
@@ -1578,6 +1594,8 @@ app.addEventListener("click",e=>{
  else if(d.go==="villa"){openVilla()}
  else if(d.go==="memo"){openMemo()}
  else if(d.go==="canta"){openCanta()}
+ else if(d.lyr!==undefined){openLyr(+d.lyr)}
+ else if(d.jb){jbAct(d.jb)}
  else if(d.cs!==undefined){csAnswer(+d.cs)}
  else if("csn" in d){csNext()}
  else if(d.go==="album"){openAlbum()}
@@ -1632,7 +1650,7 @@ function paraTi(){var out=[];
 // ---------- Álbum de estampas: una por personaje (match, memorama o código)
 function estGet(){try{return JSON.parse(localStorage.getItem("joinder_est"))||[]}catch(_){return[]}}
 function estAdd(id){var a=estGet();if(a.indexOf(id)<0){a.push(id);try{localStorage.setItem("joinder_est",JSON.stringify(a))}catch(_){}return true}return false}
-function estPool(){return P.filter(function(p){return !p.anon&&!p.noFoto&&!p.soon})}
+function estPool(){return P.filter(function(p){return !p.anon&&!p.noFoto&&!p.soon&&here(p.id)})}
 function estHas(id){return isM(id)||estGet().indexOf(id)>=0}
 function estCount(){var L=estPool().filter(function(p){return here(p.id)});return[L.filter(function(p){return estHas(p.id)}).length,estPool().length]}
 function openAlbum(){closeSheet();var o=ptGet(),l=lvOf(o.p),L=estPool(),ok=L.filter(function(p){return here(p.id)}),got=ok.filter(function(p){return estHas(p.id)}).length,all=got===L.length;
@@ -1641,7 +1659,7 @@ function openAlbum(){closeSheet();var o=ptGet(),l=lvOf(o.p),L=estPool(),ok=L.fil
  <h2 style="margin-bottom:4px">Temporada Azul</h2><p style="margin:0 0 12px;color:var(--mute);font-weight:700">Hasta el estreno del 14 de febrero.</p>
  ${tempoHtml().replace('data-go="album"','tabindex="-1"')}
  <p style="font-weight:800;color:var(--mute);font-size:14px;margin:4px 0 14px;line-height:1.5">Sumas puntos al entrar cada día, hacer match, hacer el quiz, regar tu flor y jugar al memorama.${o.b>1?` Tu mejor racha: ${o.b} días.`:""}</p>
- <h2 style="font-size:20px;margin:18px 0 2px">Álbum de estampas</h2><p style="margin:0;color:var(--mute);font-weight:700">${got} de ${L.length}. Las ganas haciendo match o encontrando la pareja en el memorama.</p>
+ <h2 style="font-size:20px;margin:18px 0 2px">Álbum de estampas</h2><p style="margin:0;color:var(--mute);font-weight:700;line-height:1.4">${got} de ${L.length}. Cada personaje tiene su estampa: la ganas cuando le das <b style="color:#fff">match</b> o cuando encuentras su pareja en el <b style="color:#fff">memorama</b>. Cuando llega alguien nuevo a Joinder, su estampa se suma al álbum.</p>
  ${all?`<div class="leg">Legendario del Arcoíris<br><small style="font-weight:800">Juntaste a todo el multiverso.</small></div>`:""}
  <div class="alb">${L.map(function(p){return !here(p.id)?`<div class="soon">?<small>${fmtD(ARR[p.id])}</small></div>`:`<div class="${estHas(p.id)?"":"no"}" style="background-image:url(fotos/${p.id}.jpg);--c:${p.c}"><small>${estHas(p.id)?esc(p.n):"???"}</small></div>`}).join("")}</div>
  <button class="btn rb" data-go="memo">Jugar Parejas del arcoíris</button></div>`;
@@ -1667,7 +1685,7 @@ function mmDraw(){var el=document.getElementById("sheet");if(!el||!el.dataset.me
 function mmFlip(i){if(!MM||MM.end||MM.lock)return;var k=MM.c[i];if(!k||k.up||k.ok)return;k.up=true;MM.msg="";
  if(MM.a<0){MM.a=i;mmDraw();return}
  var o=MM.c[MM.a];MM.a=-1;
- if(o.id===k.id&&k.id!=="*"){o.ok=k.ok=true;MM.pairs++;buzz(30);if(estAdd(k.id))MM.won.push(k.id);mmDraw();if(MM.pairs===MM.n)setTimeout(function(){mmEnd(true)},500);return}
+ if(o.id===k.id&&k.id!=="*"){o.ok=k.ok=true;MM.pairs++;buzz(30);if(estAdd(k.id)){MM.won.push(k.id);MM.msg="¡Ganaste la estampa de "+by[k.id].n+"!"}mmDraw();if(MM.pairs===MM.n)setTimeout(function(){mmEnd(true)},500);return}
  MM.lock=true;mmDraw();
  if(o.id==="*"&&k.id==="*"){buzz([40,60,40]);setTimeout(function(){var rest=MM.c.filter(function(x){return !x.ok});rest.forEach(function(x){x.up=false});var sh=mmShuffle(rest.slice()),j=0;MM.c=MM.c.map(function(x){return x.ok?x:sh[j++]});MM.msg="¡El arcoíris revolvió todo!";MM.lock=false;mmDraw()},700);return}
  setTimeout(function(){o.up=k.up=false;MM.lock=false;mmDraw()},750)}
@@ -1692,6 +1710,33 @@ function csDraw(){var el=document.getElementById("sheet");if(!el||!el.dataset.ca
 function csAnswer(k){if(!CS||CS.end||CS.pick>=0)return;var r=CS.r,ok=k>=0&&r.ops[k]===r.a;CS.pick=k<0?99:k;
  if(ok){CS.ok++;CS.ra++;CS.rmax=Math.max(CS.rmax,CS.ra);CS.sc+=100+CS.left*5+(CS.ra>1?(CS.ra-1)*20:0);buzz(30)}else{CS.ra=0;buzz([20,40,20])}csDraw()}
 function csNext(){if(!CS)return;CS.n++;if(CS.n>=CS.tot){CS.end=true;clearInterval(CS.tm);try{if(CS.sc>(+localStorage.getItem("joinder_cs")||0))localStorage.setItem("joinder_cs",String(CS.sc))}catch(_){}ptAdd(CS.sc/10)}else{CS.r=csRound();CS.left=20;CS.pick=-1}csDraw()}
+// ---------- Joinder te habla: burbuja de bienvenida, guía de la primera vez y lo de hoy
+function jbT(){return [["Así funciona Joinder","Aquí están los personajes de «Al final del arcoíris» y del grupo AFA. Entra a un perfil y dale <b>Match</b>: algunos hasta te escriben."],["Junta estampas","Cada personaje tiene su <b>estampa</b>. La ganas al darle match o al encontrar su pareja en el memorama. Llénale el álbum."],["Vuelve cada día","Entrar, regar tu flor y jugar suma puntos para tu <b>Temporada Azul</b>. Y cada tanto llega alguien nuevo… yo te aviso."]]}
+function jbTour(){try{return +(localStorage.getItem("joinder_tour")||0)}catch(_){return 9}}
+function jbToday(){var d=dayKey(),n=esc(meP().n||"");
+ var arr=Object.entries(ARR).find(function(x){return x[1]===d});if(arr)return `¡Hoy llegó <b>${esc(by[arr[0]].n)}</b> a Joinder! Búscalo en Los de Joinder y salúdalo.`;
+ var son=SONGS.find(function(x){return x[3]===d});if(son)return `Hoy salió <b>«${esc(son[0])}»</b> de AFA. Escúchala en el soundtrack… y a ver si te sabes cómo sigue.`;
+ if(SOR&&sorSeen()<Math.min(SOR.dia,SOR.total)&&!SOR.completo)return `Hay una pieza nueva de <b>la sorpresa de AFA</b>. ¿Ya adivinas qué es?`;
+ if(!superSeen()&&superPick())return `Alguien de Joinder te dejó un <b>súper mensaje</b>. Ábrelo antes de que se enfríe.`;
+ var na=nextArr();var tips=[na?`El <b>${fmtD(na[1])}</b> llega alguien nuevo a Joinder. Te aviso.`:"",`¿Ya jugaste <b>Parejas del arcoíris</b>? Cada pareja que encuentras es una estampa.`,`Jano te guarda un café en la Sede. Pide el tuyo.`,`Riega tu flor en la Villa: suma puntos y la Villa se llena de colores.`,`«Al final del arcoíris» se estrena el 14 de febrero. Ya casi.`].filter(Boolean);
+ var h=0;for(var c of d)h=(h*31+c.charCodeAt(0))>>>0;return tips[h%tips.length]}
+function jbHtml(){var t=jbTour(),n=esc((S.me&&S.me.n)||"");var av='<span class="av2"><svg width="26" height="26" viewBox="0 0 512 512" aria-hidden="true"><use href="#logo"/></svg></span>';
+ var JT=jbT();if(t<JT.length){var x=JT[t];return `<div class="jb">${av}<div class="bu"><small>JOINDER · ${t+1} DE ${JT.length}</small>${t===0?`Hola, ${n}. `:""}<b>${x[0]}.</b> ${x[1]}<div class="acts"><button data-jb="next">${t+1<JT.length?"Siguiente":"¡Listo!"}</button>${t===0?'<button class="g" data-jb="skip">Ya sé cómo</button>':""}</div></div></div>`}
+ var hr=new Date(Date.now()-6*36e5).getUTCHours(),sal=hr<12?"Buenos días":hr<19?"Buenas tardes":"Buenas noches";
+ return `<div class="jb">${av}<div class="bu"><small>JOINDER</small>${sal}, ${n}. ${jbToday()}</div></div>`}
+function jbAct(a){try{localStorage.setItem("joinder_tour",String(a==="skip"?9:jbTour()+1))}catch(_){}render()}
+// «Lo que viene»: canciones de AFA, llegadas a Joinder (sin nombres) y el estreno
+function lqvHtml(){var hoy=dayKey(),L=[];
+ SONGS.forEach(function(x){if(x[3]&&x[3]>hoy)L.push([x[3],`Sale «${esc(x[0])}» de AFA`])});
+ Object.entries(ARR).forEach(function(x){if(x[1]>hoy)L.push([x[1],"Alguien nuevo llega a Joinder"])});
+ L.push(["2027-02-14","Estreno de «Al final del arcoíris» · Temporada Azul"]);
+ L.sort(function(a,b){return a[0]<b[0]?-1:1});var seen={},M=[];L.forEach(function(x){var k=x[0]+x[1];if(!seen[k]){seen[k]=1;M.push(x)}});
+ return `<h2 class="sec">Lo que viene</h2><div class="lqv">${M.slice(0,6).map(function(x){return `<div><time>${fmtD(x[0])}</time><span>${x[1]}</span></div>`}).join("")}</div>`}
+function estToast(id){var p=by[id];if(!p)return;document.getElementById("etoast")?.remove();var t=document.createElement("div");t.className="etoast";t.id="etoast";t.innerHTML=`<i style="background-image:url(fotos/${id}.jpg)"></i><span>¡Ganaste la estampa de ${esc(p.n)}!<br><small style="color:var(--mute);font-weight:800">Ya está en tu álbum</small></span>`;document.body.appendChild(t);requestAnimationFrame(function(){requestAnimationFrame(function(){t.classList.add("in")})});setTimeout(function(){t.classList.remove("in");setTimeout(function(){t.remove()},400)},3200)}
+function openLyr(i){var x=SONGS[i];if(!x||!LETRAS[x[0]])return;closeSheet();var el=document.createElement("div");el.className="sheet";el.id="sheet";
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-go="songs" aria-label="Regresar">‹</button></div><div class="qz lyr"><small style="color:var(--mute);font-weight:900">AFA · El soundtrack de Azul</small><h2 style="margin:4px 0 16px">${esc(x[0])}</h2>${LETRAS[x[0]].map(function(l){return `<p>${esc(l)}</p>`}).join("")}
+ <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><a class="chip" style="text-decoration:none;background:#1DB954;color:#0B2D17;padding:9px 14px" href="${AFA_SP}" target="_blank" rel="noopener">Escuchar en Spotify</a><a class="chip" style="text-decoration:none;background:#C4302B;color:#fff;padding:9px 14px" href="${ytQ(x[0])}" target="_blank" rel="noopener">YouTube</a></div>
+ <button class="btn rb" data-go="canta" style="margin-top:16px">¿Te la sabes? Juega</button></div>`;app.appendChild(el)}
 // ---------- Barra fija «Instálala» (solo en el navegador; se puede cerrar y vuelve a los 3 días)
 function ibar(){var b=document.getElementById("ibar");var off=isInst()||!S.me;try{var t=+localStorage.getItem("joinder_ibar")||0;if(Date.now()-t<3*864e5)off=true}catch(_){}
  if(off){if(b)b.remove();return}if(b)return;b=document.createElement("div");b.className="ibar";b.id="ibar";
