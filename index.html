@@ -283,6 +283,53 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .senal small{display:block;margin-top:3px;opacity:.8;font-size:13px}
 @keyframes senalGlitch{0%,100%{filter:none;transform:none}20%{filter:contrast(1.6) hue-rotate(90deg);transform:translateX(-4px)}40%{filter:grayscale(1) brightness(.4)}60%{filter:contrast(1.4) hue-rotate(-60deg);transform:translateX(3px)}80%{filter:brightness(0)}}
 body.glitch{animation:senalGlitch .7s steps(2) 1}
+.hoy{position:relative;border-radius:24px;overflow:hidden;margin:0 0 14px;padding:16px 16px 14px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(14,17,40,.35) 0%,rgba(14,17,40,.82) 42%,rgba(14,17,40,.97)),url(fotos/elenco/titulo.jpg) center 25%/cover;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.hoy .k{position:absolute;top:14px;left:16px;font-size:11px;font-weight:900;letter-spacing:.14em;color:#fff;opacity:.85}
+.hoy h3{margin:0 0 8px;font-size:15px;font-weight:800;color:#E3E6FA}
+.hoy .dg{display:flex;gap:8px}
+.hoy .dg span{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 0 6px;text-align:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hoy .dg b{display:block;font-size:28px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.hoy .dg small{font-size:10px;font-weight:900;letter-spacing:.1em;color:var(--mute)}
+.hoy .nx{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;font-weight:800;color:var(--mute);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;font-family:inherit;cursor:pointer}
+.hoy .nx i{width:34px;height:34px;border-radius:50%;background:#3A4280;display:grid;place-items:center;font-style:normal;font-weight:900;color:#B9BEDF;flex:none}
+.hoy .nx b{color:#fff}
+.hoy .rb2{height:4px;position:absolute;left:0;right:0;top:0;background:var(--rb)}
+.pc.sm{width:44%;height:168px;padding:12px}
+.pc.sm b{font-size:15px}
+.pc.sm small{position:relative;font-size:12px;font-weight:800;color:#E3E6FA;margin-top:2px}
+.pc.blur{background:linear-gradient(180deg,rgba(11,14,34,0) 35%,rgba(11,14,34,.92)),var(--img) center 25%/cover}
+.pc.blur::before{content:"";position:absolute;inset:0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pc.blur>*{position:relative;z-index:1}.pc.blur .tag{position:absolute}
+.pc .dot2{position:absolute;top:12px;right:12px;width:10px;height:10px;border-radius:50%;background:#FF3B5C;box-shadow:0 0 0 3px rgba(255,59,92,.3);z-index:2}
+.tempo{display:flex;align-items:center;gap:12px;width:100%;background:var(--bg2);border:0;border-radius:16px;padding:12px 14px;margin:0 0 10px;color:#fff;font-family:inherit;text-align:left;cursor:pointer}
+.tempo .lv{width:44px;height:44px;border-radius:14px;background:var(--rb);display:grid;place-items:center;font-weight:900;font-size:20px;flex:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.tempo .bar{height:6px;border-radius:6px;background:var(--bg3);overflow:hidden;margin-top:6px}.tempo .bar i{display:block;height:100%;background:var(--rb)}
+.tempo small{color:var(--mute);font-weight:800;font-size:12px}
+.prox{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 6px;padding:0 16px 6px;scrollbar-width:none}.prox::-webkit-scrollbar{display:none}
+.prox button{flex:none;width:92px;background:var(--bg2);border:0;border-radius:16px;padding:10px 6px;color:#fff;font-family:inherit;text-align:center;cursor:pointer}
+.prox i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 6px;border-radius:50%;background:#3A4280;font-style:normal;font-weight:900;color:#B9BEDF;font-size:20px}
+.prox small{display:block;font-size:12px;font-weight:800;color:var(--mute)}
+.ibar{flex:none;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;background:#262C5C;border-top:1px solid var(--line);font-size:14px;font-weight:800}
+.ibar svg{flex:none}.ibar span{flex:1}
+.ibar .go{border:0;border-radius:999px;padding:8px 14px;font:900 14px Nunito,sans-serif;color:#fff;background:var(--rb);cursor:pointer}
+.ibar .x{border:0;background:none;color:var(--mute);font-size:20px;line-height:1;padding:4px 6px;cursor:pointer}
+.mm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.mm button{aspect-ratio:3/4;border:0;border-radius:12px;padding:0;position:relative;cursor:pointer;perspective:600px;background:none}
+.mm .in{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
+.mm button.up .in,.mm button.ok .in{transform:rotateY(180deg)}
+.mm .f,.mm .b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mm .f{background:#2E3570 radial-gradient(circle at 50% 50%,rgba(255,255,255,.08),transparent 60%);display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.1)}
+.mm .b{transform:rotateY(180deg);background-size:cover;background-position:center 20%}
+.mm .b.arco{background:var(--rb);display:grid;place-items:center;font-size:26px}
+.mm button.ok .b{box-shadow:0 0 0 3px #2ECC71}
+.mmh{display:flex;justify-content:space-between;align-items:center;font-weight:900}
+.mmh b{font-size:22px;font-variant-numeric:tabular-nums}
+.alb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.alb div{aspect-ratio:3/4;border-radius:12px;position:relative;overflow:hidden;background:#272D5A center 20%/cover;border:2px solid var(--c,#3A4280)}
+.alb div.no{filter:grayscale(1) brightness(.45);border-color:#3A4280}
+.alb div.soon{display:grid;place-items:center;color:#B9BEDF;font-weight:900;font-size:24px}
+.alb small{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:11px;font-weight:900;background:linear-gradient(transparent,rgba(10,12,32,.9));text-align:center}
+.leg{border-radius:18px;padding:14px;margin:6px 0 12px;background:linear-gradient(135deg,#6B4E0E,#C9A227 55%,#F5D76E);color:#1A1405;font-weight:900;text-align:center}
 .sp-go{margin-top:26px;border:0;border-radius:999px;padding:14px 26px;font:900 18px Nunito,sans-serif;color:#141836;background:#fff;cursor:pointer;animation:spIn .5s ease 2.4s both;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .sp-hint{margin-top:10px;font:700 13px Nunito,sans-serif;color:var(--mute);animation:spIn .5s ease 2.6s both}
 @keyframes spL{from{transform:translateX(-150px) rotate(-25deg);opacity:0}}
@@ -617,16 +664,19 @@ function render(){
  if(S.tab==="explorar"){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.length} personas por aquí. Todos mayores de 18.</p>
-  ${cdHtml()}${sorpresaCard()}${pushCard()}${superHtml()}${apoyoCard()}${albumHtml()}${topHtml()}
-  <h2 class="sec">🎮 Juega</h2>
+  ${hoyHtml()}${paraTi()}${pushCard()}${albumHtml()}
+  <h2 class="sec">Juega</h2>
+  ${tempoHtml()}
   <div class="g2">
    ${(()=>{const fp=P.filter(p=>!p.anon&&!p.noFoto&&here(p.id)).map(p=>p.id);const pick=(n,o=0)=>Array.from({length:n},(_,i)=>fp[(i*7+o)%fp.length]);const q=pick(4,dayKey().charCodeAt(9)),pr=pick(2,3+dayKey().charCodeAt(8));
-   return `<button class="tile2 tph" data-go="quiz" style="--g1:#FF4D7A;--g2:#8B5CFF"><span class="mosaic">${q.map(id=>`<i style="background-image:url(fotos/${id}.jpg)"></i>`).join("")}</span><span class="e">✨</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button>
+   return `<button class="tile2 tph" data-go="quiz" style="--g1:#FF4D7A;--g2:#8B5CFF"><span class="mosaic">${q.map(id=>`<i style="background-image:url(fotos/${id}.jpg)"></i>`).join("")}</span><b>¿Quién es tu match?</b><small>Haz el quiz</small></button>
    <button class="tile2 tph" data-go="ship" style="--g1:#C0272D;--g2:#FF2E93"><span class="duo"><i style="background-image:url(fotos/${pr[0]}.jpg)"></i><i style="background-image:url(fotos/${pr[1]}.jpg)"></i><em>💞</em></span><b>Arma tu pareja</b><small>Junta a quien quieras</small></button>`})()}
-   <button class="tile2 tph" data-go="codes" style="--g1:#B7791F;--g2:#F2A93B"><span class="tv"><i style="background-image:url(fotos/laj.jpg)"></i><em>CAP. ${Math.min(15,EPS.filter(e=>aired(e[2])).length+1)}</em></span><span class="e">🔑</span><b>Mete el código</b><small>${EPS.filter(e=>unl(e[0])).length} de 15 insignias</small></button>
+   <button class="tile2 tph" data-go="codes" style="--g1:#B7791F;--g2:#F2A93B"><span class="tv"><i style="background-image:url(fotos/laj.jpg)"></i><em>CAP. ${Math.min(15,EPS.filter(e=>aired(e[2])).length+1)}</em></span><b>Mete el código</b><small>${EPS.filter(e=>unl(e[0])).length} de 15 insignias</small></button>
    <button class="tile2 tph" data-go="menu" style="background:linear-gradient(180deg,rgba(20,22,51,0) 30%,rgba(20,22,51,.9)),url(fotos/vaso-caliente.jpg) center 40%/cover"><span class="tag2">Gratis</span><b>Café en la Sede</b><small>Te atiende Jano</small></button>
+   ${(()=>{const f=mmPool().slice(0,4);return `<button class="tile2 tph" data-go="memo" style="--g1:#1E4FD8;--g2:#8B5CFF"><span class="mosaic">${f.map(id=>`<i style="background-image:url(fotos/${id}.jpg)"></i>`).join("")}</span><b>Parejas del arcoíris</b><small>Memorama · 90 segundos</small></button>`})()}
+   <button class="tile2 tph" data-go="album" style="background:linear-gradient(180deg,rgba(20,22,51,0) 30%,rgba(20,22,51,.92)),url(fotos/elenco/${here("nando")?"nando":"carlos"}.jpg) center 25%/cover"><span class="tag2">${estCount()[0]} de ${estCount()[1]}</span><b>Álbum de estampas</b><small>Junta a todo el multiverso</small></button>
   </div>
-  <h2 class="sec">🎬 Conoce al elenco de Azul</h2>
+  <h2 class="sec">El elenco de Azul</h2>
   <div class="hs">
    <div class="pc el" style="--img:url(fotos/elenco/titulo.jpg)"><span class="tag">Se estrena el 14 feb</span><b>Al final del arcoíris · Temporada Azul</b></div>
    ${GRUPO_OK&&new Date()>=new Date("2027-02-10T19:20:00-06:00")?`<div class="pc el" style="--img:url(fotos/elenco/grupo.jpg)"><span class="tag">🌈 Todos juntos</span><b>El elenco completo</b></div>`:""}
@@ -634,22 +684,24 @@ function render(){
    <div class="pc el" style="--img:url(fotos/elenco/carlos.jpg)"><span class="tag">Carlos</span><b>Del Prólogo «Nueve colores»</b></div>
    <button class="pc el" data-go="galeria" style="--img:url(fotos/elenco/${here("pepe")?"pepe":"nando"}.jpg)"><span class="tag">📸 Galería</span><b>Los rostros del arcoíris · ver todas las fotos</b></button>
   </div>
-  <h2 class="sec">🌈 Vive el multiverso</h2>
+  <h2 class="sec">Vive el multiverso</h2>
   <div class="hs">
    <button class="pc" data-go="lugares" style="--img:url(fotos/wendy.jpg)"><span class="tag">Lugares</span><b>La Sede, la Villa y los tacos de la Wendy</b></button>
    <button class="pc" data-go="villa" style="--img:linear-gradient(135deg,#1F7A4D,#2BCB6E 45%,#FF8FB1)"><span class="tag">🌷 Hoy</span><span style="position:absolute;top:34px;right:16px;font-size:64px;line-height:1">🌷🌻</span><b>Planta tu flor en la Villa Arcoíris</b></button>
    <button class="pc" data-go="ads" style="--img:url(fotos/jano.jpg)"><span class="tag">📌 Tablero</span><b>Lo que buscan los de Joinder</b></button>
    <button class="pc" data-go="eventos" style="--img:url(fotos/beto.jpg)"><span class="tag">📅 Eventos</span><b>Apúntate a lo que viene</b></button>
   </div>
-  <h2 class="sec">🎧 Lee y escucha</h2>
+  <h2 class="sec">Lee y escucha</h2>
   <div class="g2">
    <button class="pc" data-go="nota" style="--img:url(fotos/laj.jpg);height:190px"><span class="tag">HOMOS</span><b>La nota de La J</b></button>
    ${estOk()?`<button class="pc" data-go="estelar" style="--img:linear-gradient(160deg,#0B0B12 10%,#2A1E05 60%,#C9A227);height:190px"><span class="tag" style="background:#F5C542;color:#0B0B12">⭐ ESTELAR</span><span style="position:absolute;top:44px;right:14px;font-size:46px">⭐</span><b>Lo último de Estelar</b></button>`:""}<button class="pc" data-go="songs" style="--img:url(fotos/elenco/titulo.jpg);--pos:center 30%;height:190px"><span class="tag">🎧 AFA</span><b>El soundtrack de Azul</b></button>
   </div>
-  <h2 class="sec">💘 Los de Joinder</h2>
+  <h2 class="sec">Los de Joinder</h2>
   <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
-  <div class="grid">${P.filter(keep).map(p=>!here(p.id)?`<button class="tile" style="--c:#3A4280" data-soon="${p.id}" aria-label="Personaje misterioso"><svg class="ph" viewBox="0 0 108 135" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="108" height="135" fill="#272D5A"/><circle cx="54" cy="52" r="20" fill="#3A4280"/><path d="M20 135c0-24 15-40 34-40s34 16 34 40z" fill="#3A4280"/><text x="54" y="60" text-anchor="middle" font-size="22" font-weight="900" fill="#B9BEDF" font-family="Nunito">?</text></svg><span class="cap"><b>???</b><small>Llega el ${fmtD(ARR[p.id])}</small></span></button>`:`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
-  <p class="note" style="margin-top:22px">Joinder es parte de la serie «Al final del arcoíris». Todos los perfiles son personajes de ficción, mayores de 18. No es una app de citas real: no te pide datos y lo tuyo se queda en tu celular. Solo contamos cuántos matches tiene cada personaje, sin saber quién los da.</p>${instCard()}`;
+  <div class="grid">${P.filter(keep).filter(p=>here(p.id)).map(p=>!here(p.id)?`<button class="tile" style="--c:#3A4280" data-soon="${p.id}" aria-label="Personaje misterioso"><svg class="ph" viewBox="0 0 108 135" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="108" height="135" fill="#272D5A"/><circle cx="54" cy="52" r="20" fill="#3A4280"/><path d="M20 135c0-24 15-40 34-40s34 16 34 40z" fill="#3A4280"/><text x="54" y="60" text-anchor="middle" font-size="22" font-weight="900" fill="#B9BEDF" font-family="Nunito">?</text></svg><span class="cap"><b>???</b><small>Llega el ${fmtD(ARR[p.id])}</small></span></button>`:`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
+  ${(()=>{const L=P.filter(keep).filter(p=>!here(p.id)).sort((a,b)=>ARR[a.id]<ARR[b.id]?-1:1);return L.length?`<h2 class="sec" style="font-size:16px">Próximos en llegar</h2><div class="prox">${L.map(p=>`<button data-soon="${p.id}" aria-label="Personaje misterioso"><i>?</i><b style="font-size:13px">???</b><small>${fmtD(ARR[p.id])}</small></button>`).join("")}</div>`:""})()}
+  ${apoyoCard()}
+  <p class="note" style="margin-top:22px">Joinder es parte de la serie «Al final del arcoíris». Todos los perfiles son personajes de ficción, mayores de 18. No es una app de citas real: no te pide datos y lo tuyo se queda en tu celular. Solo contamos cuántos matches tiene cada personaje, sin saber quién los da.</p>`;
  }else if(S.tab==="matches"){
   const L=S.matches.map(id=>by[id]);
   main.innerHTML=`<h1>Matches</h1><p class="sub">${L.length?`Llevas ${L.length} ${L.length===1?"match":"matches"}.`:"Todavía nada. Ve a Explorar y dale Match a alguien."}</p>
@@ -666,7 +718,7 @@ function render(){
  }else if(S.tab==="perfil"){
   if(!S.pick)S.pick=pickOne();
   const p=by[S.pick];
-  main.innerHTML=`<div class="me"><span class="av" style="--c:${meP().c}">${ph(meP())}</span><div><h1 style="font-size:28px;margin:0">${esc(meP().n)}</h1><p style="margin:4px 0 8px;font-weight:700">${S.me&&S.me.f?"«"+esc(S.me.f)+"»":"Sin frase todavía"}</p><button class="chip" data-go="edit" style="padding:8px 14px">Editar mi perfil</button></div></div><p class="note" style="text-align:left;margin:-6px 0 16px">Tu perfil y tu foto solo se guardan en este celular. A Joinder no le llega nada. ${apoyoHtml()?'<button data-go="apoyo" style="border:0;background:none;padding:0;color:#fff;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer">☕ Apóyanos</button> · ':""}<a href="legal.html" target="_blank" rel="noopener" style="color:#fff;font-weight:800">Términos y privacidad</a></p>${apoyoCard()}${instCard()}
+  main.innerHTML=`<div class="me"><span class="av" style="--c:${meP().c}">${ph(meP())}</span><div><h1 style="font-size:28px;margin:0">${esc(meP().n)}</h1><p style="margin:4px 0 8px;font-weight:700">${S.me&&S.me.f?"«"+esc(S.me.f)+"»":"Sin frase todavía"}</p><button class="chip" data-go="edit" style="padding:8px 14px">Editar mi perfil</button></div></div><p class="note" style="text-align:left;margin:-6px 0 16px">Tu perfil y tu foto solo se guardan en este celular. A Joinder no le llega nada. ${apoyoHtml()?'<button data-go="apoyo" style="border:0;background:none;padding:0;color:#fff;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer">☕ Apóyanos</button> · ':""}<a href="legal.html" target="_blank" rel="noopener" style="color:#fff;font-weight:800">Términos y privacidad</a></p>${tempoHtml()}${apoyoCard()}${instCard()}
   <div class="story" style="--c:${p.c}">
    <div class="lg"><svg width="26" height="26" viewBox="0 0 512 512"><use href="#logo"/></svg><span>Joinde<span class="rr">r</span></span></div>
    <div class="q">Tu match en Joinder es…</div>
@@ -826,6 +878,7 @@ function drawQuiz(){
   el.innerHTML=`${head}<div class="qz"><small style="color:var(--mute);font-weight:800">Pregunta ${QS.i+1} de ${QZ.length}</small><div class="pg"><i style="width:${QS.i/QZ.length*100}%"></i></div><h2>${esc(q)}</h2>${ops.map((o,k)=>`<button class="opt" data-qa="${k}">${esc(o[0])}</button>`).join("")}</div>`;
  }else{
   const ks=Object.keys(QS.sc).filter(here),best=Math.max(0,...ks.map(k=>QS.sc[k])),top0=ks.filter(k=>QS.sc[k]===best),top=top0.length?top0:P.filter(p=>here(p.id)&&!p.anon&&!p.soon&&!p.extra).map(p=>p.id),id=QS.res||(QS.res=top[Math.floor(Math.random()*top.length)]),p=by[id];
+  if(!QS.pt){QS.pt=1;ptAdd(40)}
   el.style.setProperty("--c",p.c);
   el.innerHTML=`${head}<div class="qz qres"><small style="color:var(--mute);font-weight:800">Según el quiz, tu match en Joinder es…</small><div class="photo">${ph(p)}</div><h2 style="font-size:34px;margin:0">${esc(p.n)}</h2><p style="font-weight:800;margin:8px 0 4px">${esc(QWHY[id]||p.bio)}</p><p class="note" style="margin-bottom:10px">${esc(capLine(p))}</p>${SONG_OF[id]!==undefined&&songOut(SONGS[SONG_OF[id]])?`<p style="font-weight:800;margin:0 0 16px">🎧 Su canción: <a href="${ytQ(SONGS[SONG_OF[id]][0])}" target="_blank" rel="noopener" style="color:#fff">${esc(SONGS[SONG_OF[id]][0])}</a> · AFA</p>`:""}
   ${isM(id)?"":`<button class="btn rb" data-match="${id}">Hacer match con ${esc(p.n)}</button>`}<button class="btn ${isM(id)?"rb":"ghost"}" data-go="qsave">Guardar tarjeta</button><button class="btn ghost" data-go="quiz">Hacer el quiz otra vez</button></div>`;
@@ -868,7 +921,7 @@ function drawVilla(done){
  <button class="btn rb" data-go="plantar" style="margin-top:16px">Plantar mi ${FLO[VL.sel][1].toLowerCase()}</button>`}
  <p class="note" style="margin-top:14px">Solo contamos cuántas flores hay. No sabemos quién las planta.</p></div>`;
 }
-function plant(){if(plantedToday())return;const f=VL.sel;MYF.push({f,d:today()});try{localStorage.setItem("joinder_villa",JSON.stringify(MYF))}catch(e){}
+function plant(){if(plantedToday())return;const f=VL.sel;MYF.push({f,d:today()});try{localStorage.setItem("joinder_villa",JSON.stringify(MYF))}catch(e){}ptAdd(15);
  fetch("/api/villa?f="+f,{method:"POST",keepalive:true}).then(r=>{if(r.ok&&VL.cnt){VL.cnt[f]=(VL.cnt[f]||0)+1;drawVilla(true)}}).catch(()=>{});drawVilla(true)}
 // ---------- Códigos e insignias
 const EPS=[["CORONA",1,"2027-02-14","¿Quién eres tú?","👑","Chat filtrado: «Festival de primavera»"],["CAMIONETA",2,"2027-02-17","A quién le importa","🚙","Chat filtrado: el DM de Pepe"],["LOLA",3,"2027-02-21","Tú de qué vas","🐶","Perfil secreto de Lola"],["GRITA",4,"2027-02-24","Me gustan los dos","📣","Joaquín te invita un café"],["BOLETO",5,"2027-02-28","Hasta que llegaste tú","🎟️","Tu boleto de «Miércoles de cine»"],["FANTASMA",6,"2027-03-03","Una confusión","👻","Lola fantasma y chat de Rodrigo"],["ESTRELLAS",7,"2027-03-07","Amor a colores","✨","Fondo «Azul con estrellas»"],["FAROL",8,"2027-03-10","Mío","🏮","Tarjeta «Bajo el farol»"],["CIERVOS",9,"2027-03-14","Mala fama","🦌","Chat filtrado: novios a escondidas"],["PALETA",10,"2027-03-17","Se te olvidó","🍭","Adrián y el secreto"],["TODAVIA",11,"2027-03-21","No me hables de amor","☕","Jano te cuenta lo que vio"],["AUDITORIO",12,"2027-03-24","Invisible","🤍","Flor blanca en la Villa"],["CANASTA",13,"2027-03-28","Como si fuera la primera vez","🧺","Pepe: «Perdóname, la regué»"],["PACTO",14,"2027-03-31","Tatuado en mi piel","🌈","Flor del pacto en la Villa"],["SOYAZUL",15,"2027-04-04","Soy Azul","💙","Danny te escribe"]];
@@ -956,7 +1009,7 @@ function drawMenu(){
   ${LAST&&bev(LAST.d)?`<button class="btn ghost" data-go="mrep" style="margin-top:8px">¿Lo mismo que la otra vez? ${bev(LAST.d)[1]} ${esc(bev(LAST.d)[2])}</button>`:""}
   <h3>Bebidas</h3>${MENU.beb.map(b=>`<button class="mi" data-mb="${b[0]}" aria-pressed="${ORD.d===b[0]}"><span class="e">${b[1]}</span><span><b>${esc(b[2])}</b><small>${esc(b[3])}</small></span><span class="pr">$0</span></button>`).join("")}
   ${ORD.d?`<h3>Tamaño</h3><div class="ch">${MENU.size.map((v,i)=>`<button data-ms="${i}" aria-pressed="${ORD.size===i}">${esc(v)}</button>`).join("")}</div>
-  ${["azul","refresher"].includes(ORD.d)?"":`<h3>Leche</h3><div class="ch">${MENU.milk.map((v,i)=>`<button data-mm="${i}" aria-pressed="${ORD.milk===i}">${esc(v)}</button>`).join("")}</div>`}
+  ${["azul","refresher"].includes(ORD.d)?"":`<h3>Leche</h3><div class="ch">${MENU.milk.map((v,i)=>`<button data-memo="${i}" aria-pressed="${ORD.milk===i}">${esc(v)}</button>`).join("")}</div>`}
   <h3>Extra</h3><div class="ch">${MENU.extra.map((v,i)=>`<button data-mx="${i}" aria-pressed="${ORD.extra===i}">${esc(v)}</button>`).join("")}</div>
   <h3>¿Algo de pan?</h3>${MENU.pan.map(b=>`<button class="mi" data-mp="${b[0]}" aria-pressed="${ORD.pan===b[0]}"><span class="e">${b[1]}</span><span><b>${esc(b[2])}</b>${b[3]?`<small>${esc(b[3])}</small>`:""}</span>${b[0]?'<span class="pr">$0</span>':""}</button>`).join("")}
   <button class="btn rb" data-go="mpedir" style="margin-top:18px">Hacer mi pedido · $0</button>`:`<p class="note" style="margin-top:14px">Escoge una bebida para seguir.</p>`}
@@ -1473,7 +1526,7 @@ app.addEventListener("click",e=>{
  else if(d.restart){TALK[d.restart]={node:"start",log:[],seen:true};saveTalk();openTalk(d.restart)}
  else if(d.gotalk){document.getElementById("modal")?.remove();S.tab="mensajes";render();openTalk(d.gotalk)}
  else if("close" in d)closeSheet();
- else if(d.match){if(!isM(d.match))S.matches.push(d.match);sendCnt(d.match);save();S.pick=d.match;openProfile(d.match);render();showMatch(d.match)}
+ else if(d.match){if(!isM(d.match)){S.matches.push(d.match);ptAdd(20);buzz([30,40,30])}sendCnt(d.match);save();S.pick=d.match;openProfile(d.match);render();showMatch(d.match)}
  else if(d.unmatch){S.matches=S.matches.filter(x=>x!==d.unmatch);save();if(S.pick===d.unmatch)S.pick=null;openProfile(d.unmatch);render()}
  else if(d.mclose){document.getElementById("modal")?.remove();closeSheet();S.tab=d.mclose;render()}
  else if(d.go==="story"){S.tab="perfil";S.pick=pickOne();render()}
@@ -1522,6 +1575,10 @@ app.addEventListener("click",e=>{
  else if(d.go==="fullcard"){const id=S.pick||S.matches[0]||"nando";shareBlob(t,()=>storyPNG(by[id],{title:"Temporada Azul completa 🏆",stars:true}),"joinder-azul-completa.png")}
  else if(d.go==="theme"){const on=!app.classList.contains("stars");try{localStorage.setItem("joinder_theme",on?"stars":"")}catch(e){}applyTheme();drawCodes()}
  else if(d.go==="villa"){openVilla()}
+ else if(d.go==="memo"){openMemo()}
+ else if(d.go==="album"){openAlbum()}
+ else if(d.memo!==undefined){mmFlip(+d.memo)}
+ else if("ibarx" in d){try{localStorage.setItem("joinder_ibar",String(Date.now()))}catch(_){}document.getElementById("ibar")?.remove()}
  else if(d.go==="sorpresa"){openSorpresa()}
  else if(d.sor==="anim"){sorAnim()}
  else if(d.flor){VL.sel=d.flor;drawVilla()}
@@ -1541,6 +1598,82 @@ if(isBlocked())blocked();else if(!S.me)onboard();
  if(nuevo&&!isBlocked()){sp.querySelector(".sp-go").hidden=false;sp.querySelector(".sp-hint").hidden=false;
   sp.addEventListener("click",()=>{bienvenida();out()})}
  else{sp.addEventListener("click",out);setTimeout(out,quick?900:3000)}}}
+// ---------- Temporada Azul: puntos, niveles y racha (todo se guarda solo en este celular)
+function ptGet(){try{var o=JSON.parse(localStorage.getItem("joinder_pts"));if(o&&typeof o.p==="number")return o}catch(_){}return{p:0,d:"",s:0,b:0}}
+function ptSet(o){try{localStorage.setItem("joinder_pts",JSON.stringify(o))}catch(_){}}
+function ptAdd(n){var o=ptGet();o.p+=Math.max(0,Math.round(n));ptSet(o);return o}
+function ptVisit(){var o=ptGet(),d=dayKey();if(o.d===d)return;var y=new Date(Date.now()-6*36e5-864e5).toISOString().slice(0,10);o.s=o.d===y?o.s+1:1;o.b=Math.max(o.b||0,o.s);o.d=d;o.p+=10+Math.min(o.s,7)*5;ptSet(o);if(S.tab==="explorar"&&!document.getElementById("sheet"))render()}
+function lvOf(p){return Math.floor(Math.sqrt(p/60))+1}
+function lvMin(l){return 60*(l-1)*(l-1)}
+function buzz(x){try{navigator.vibrate&&navigator.vibrate(x||25)}catch(_){}}
+function tempoHtml(){var o=ptGet(),l=lvOf(o.p),a=lvMin(l),b=lvMin(l+1),pc=Math.round((o.p-a)/(b-a)*100);
+ return `<button class="tempo" data-go="album"><span class="lv">${l}</span><span style="flex:1"><b style="font-size:15px">Temporada Azul · Nivel ${l}</b><span class="bar"><i style="width:${pc}%"></i></span><small>${o.p.toLocaleString("es-MX")} puntos · faltan ${(b-o.p).toLocaleString("es-MX")} para el nivel ${l+1}${o.s>1?` · ${o.s} días seguidos`:""}</small></span><span style="font-size:20px;opacity:.7">›</span></button>`}
+// ---------- Inicio: una sola tarjeta grande «Hoy en Joinder» con el reloj al estreno
+function estrenoT(){return new Date("2027-02-14T19:20:00-06:00")}
+function cdParts(t){var ms=Math.max(0,t-Date.now());return[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60]}
+function hoyHtml(){var ESTRENO=estrenoT();if(isVday()||Date.now()>=ESTRENO.getTime())return cdHtml();
+ var c=cdParts(ESTRENO),na=nextArr(),dd=na?Math.max(0,Math.round((atD(na[1])-atD(dayKey()))/864e5)):0;
+ return `<div class="hoy"><span class="rb2"></span><span class="k">HOY EN JOINDER</span><h3>«Al final del arcoíris» · Azul se estrena en</h3>
+ <div class="dg" data-cd="${ESTRENO.getTime()}">${["DÍAS","HORAS","MIN","SEG"].map((u,i)=>`<span><b>${String(c[i]).padStart(i?2:1,"0")}</b><small>${u}</small></span>`).join("")}</div>
+ ${na?`<button class="nx" data-soon="${na[0]}"><i>?</i><span>Alguien llega a Joinder el <b>${fmtD(na[1])}</b>${dd>0?` · en ${dd} ${dd===1?"día":"días"}`:" · hoy"}</span><span style="margin-left:auto;font-size:18px">›</span></button>`:""}</div>`}
+setInterval(function(){document.querySelectorAll("[data-cd]").forEach(function(el){var c=cdParts(+el.dataset.cd);el.querySelectorAll("b").forEach(function(b,i){var v=String(c[i]).padStart(i?2:1,"0");if(b.textContent!==v)b.textContent=v})})},1000);
+// «Para ti hoy»: lo del día en tarjetas con foto, en lugar de banners apilados
+function paraTi(){var out=[];
+ var sid=superPick();if(sid){var q=by[sid],seen=superSeen();out.push(`<button class="pc sm ${seen?"":"blur"}" data-go="super" style="--img:url(fotos/${sid}.jpg)${seen?`;background:linear-gradient(180deg,rgba(11,14,34,0) 35%,rgba(11,14,34,.92)),url(fotos/${sid}.jpg) center 25%/cover`:""}">${seen?"":'<span class="dot2"></span>'}<span class="tag">Súper mensaje</span><b>${seen?esc(q.n)+" te escribió":"Alguien te dejó algo"}</b><small>${seen?"Vuelve mañana":"Ábrelo"}</small></button>`)}
+ if(sorOn()){var nueva=SOR&&sorSeen()<Math.min(SOR.dia,SOR.total)&&!SOR.completo,img=SOR&&SOR.reveladas&&SOR.reveladas.length?`/api/pieza?t=${SOR.hoy!=null?SOR.hoy:SOR.reveladas[SOR.reveladas.length-1]}`:"";
+  out.push(`<button class="pc sm" data-go="sorpresa" style="background:linear-gradient(180deg,rgba(11,14,34,.1) 30%,rgba(11,14,34,.92)),${img?`url(${img}) center/cover,`:""}linear-gradient(135deg,#0B1B4A,#1E4FD8 60%,#8B5CFF)">${nueva?'<span class="dot2"></span>':""}<span class="tag">AFA</span><b>La sorpresa de AFA</b><small>${SOR?(SOR.completo?"¡Ya está completa!":`Día ${Math.min(SOR.dia,SOR.total)} de ${SOR.total}`):"Una pieza por día"}</small></button>`)}
+ if(CNT){var e=Object.entries(CNT.week).filter(function(x){return by[x[0]]&&x[1]>0}).sort(function(a,b){return b[1]-a[1]});if(e.length){var t=by[e[0][0]];out.push(`<button class="pc sm" data-open="${t.id}" style="--img:url(fotos/${t.id}.jpg);background:linear-gradient(180deg,rgba(11,14,34,0) 35%,rgba(11,14,34,.92)),url(fotos/${t.id}.jpg) center 25%/cover"><span class="tag">Top de la semana</span><b>${esc(t.n)}</b><small>${fans(e[0][1])}</small></button>`)}}
+ if(new Date()>=atD("2026-12-14"))out.push(`<button class="pc sm" data-go="villa" style="background:linear-gradient(180deg,rgba(11,14,34,0) 35%,rgba(11,14,34,.9)),linear-gradient(135deg,#1F7A4D,#2BCB6E 50%,#FF8FB1)"><span class="tag">${plantedToday()?"Ya regaste":"Hoy"}</span><span style="position:absolute;top:30px;right:12px;font-size:44px;line-height:1">🌷</span><b>Tu flor en la Villa</b><small>${plantedToday()?"Vuelve mañana":"+15 puntos"}</small></button>`);
+ return out.length?`<div class="hs" style="margin-bottom:12px">${out.join("")}</div>`:""}
+// ---------- Álbum de estampas: una por personaje (match, memorama o código)
+function estGet(){try{return JSON.parse(localStorage.getItem("joinder_est"))||[]}catch(_){return[]}}
+function estAdd(id){var a=estGet();if(a.indexOf(id)<0){a.push(id);try{localStorage.setItem("joinder_est",JSON.stringify(a))}catch(_){}return true}return false}
+function estPool(){return P.filter(function(p){return !p.anon&&!p.noFoto&&!p.soon})}
+function estHas(id){return isM(id)||estGet().indexOf(id)>=0}
+function estCount(){var L=estPool().filter(function(p){return here(p.id)});return[L.filter(function(p){return estHas(p.id)}).length,estPool().length]}
+function openAlbum(){closeSheet();var o=ptGet(),l=lvOf(o.p),L=estPool(),ok=L.filter(function(p){return here(p.id)}),got=ok.filter(function(p){return estHas(p.id)}).length,all=got===L.length;
+ var el=document.createElement("div");el.className="sheet";el.id="sheet";
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz" style="padding-top:4px">
+ <h2 style="margin-bottom:4px">Temporada Azul</h2><p style="margin:0 0 12px;color:var(--mute);font-weight:700">Hasta el estreno del 14 de febrero.</p>
+ ${tempoHtml().replace('data-go="album"','tabindex="-1"')}
+ <p style="font-weight:800;color:var(--mute);font-size:14px;margin:4px 0 14px;line-height:1.5">Sumas puntos al entrar cada día, hacer match, hacer el quiz, regar tu flor y jugar al memorama.${o.b>1?` Tu mejor racha: ${o.b} días.`:""}</p>
+ <h2 style="font-size:20px;margin:18px 0 2px">Álbum de estampas</h2><p style="margin:0;color:var(--mute);font-weight:700">${got} de ${L.length}. Las ganas haciendo match o encontrando la pareja en el memorama.</p>
+ ${all?`<div class="leg">Legendario del Arcoíris<br><small style="font-weight:800">Juntaste a todo el multiverso.</small></div>`:""}
+ <div class="alb">${L.map(function(p){return !here(p.id)?`<div class="soon">?<small>${fmtD(ARR[p.id])}</small></div>`:`<div class="${estHas(p.id)?"":"no"}" style="background-image:url(fotos/${p.id}.jpg);--c:${p.c}"><small>${estHas(p.id)?esc(p.n):"???"}</small></div>`}).join("")}</div>
+ <button class="btn rb" data-go="memo">Jugar Parejas del arcoíris</button></div>`;
+ app.appendChild(el)}
+// ---------- Parejas del arcoíris (memorama): 7 parejas en 90 s; las 2 cartas arcoíris revuelven el tablero
+var MM=null;
+function mmPool(){var L=estPool().filter(function(p){return here(p.id)}).map(function(p){return p.id});for(var i=L.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=L[i];L[i]=L[j];L[j]=t}return L}
+function mmShuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function openMemo(){closeSheet();if(MM&&MM.tm)clearInterval(MM.tm);var ids=mmPool().slice(0,7),c=[];ids.forEach(function(id){c.push({id:id},{id:id})});c.push({id:"*"},{id:"*"});
+ MM={c:mmShuffle(c),a:-1,lock:false,left:90,pairs:0,n:ids.length,msg:"",end:0,won:[]};
+ var el=document.createElement("div");el.className="sheet";el.id="sheet";el.dataset.memo="1";app.appendChild(el);mmDraw();
+ MM.tm=setInterval(function(){var s=document.getElementById("sheet");if(!s||!s.dataset.memo){clearInterval(MM.tm);return}if(MM.end)return;MM.left--;if(MM.left<=0){MM.left=0;mmEnd(false)}else{var t=s.querySelector("[data-t]");if(t)t.textContent=MM.left}},1000)}
+function mmDraw(){var el=document.getElementById("sheet");if(!el||!el.dataset.memo)return;
+ if(MM.end){var w=MM.end===1,sc=w?MM.pairs*100+MM.left*5:MM.pairs*100,best=+(localStorage.getItem("joinder_mm")||0);
+  el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz" style="text-align:center">
+  <h2 style="font-size:30px">${w?"¡Las encontraste todas!":"Se acabó el tiempo"}</h2><p style="font-weight:900;font-size:22px;margin:0">${sc} puntos</p><p style="color:var(--mute);font-weight:800">${sc>=best&&sc>0?"Tu mejor partida":"Tu mejor: "+best}</p>
+  ${MM.won.length?`<p style="font-weight:800">Estampas nuevas para tu álbum:</p><div class="alb" style="grid-template-columns:repeat(4,1fr)">${MM.won.map(function(id){return `<div style="background-image:url(fotos/${id}.jpg);--c:${by[id].c}"><small>${esc(by[id].n)}</small></div>`}).join("")}</div>`:""}
+  <button class="btn rb" data-go="memo">Otra vez</button><button class="btn ghost" data-go="album" style="margin-top:10px">Ver mi álbum</button></div>`;return}
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz" style="padding-top:2px">
+ <div class="mmh"><span>Parejas del arcoíris</span><span><b data-t>${MM.left}</b> s</span></div>
+ <p style="margin:6px 0 0;color:var(--mute);font-weight:800;font-size:14px">${MM.msg||`${MM.pairs} de ${MM.n} parejas · cuidado con el arcoíris`}</p>
+ <div class="mm">${MM.c.map(function(k,i){return `<button data-memo="${i}" class="${k.ok?"ok":k.up?"up":""}" aria-label="${k.up||k.ok?(k.id==="*"?"Carta arcoíris":esc(by[k.id].n)):"Carta "+(i+1)}"><span class="in"><span class="f"><svg width="26" height="26" viewBox="0 0 512 512" aria-hidden="true"><use href="#logo"/></svg></span><span class="b ${k.id==="*"?"arco":""}" ${k.id==="*"?"":`style="background-image:url(fotos/${k.id}.jpg)"`}>${k.id==="*"?"🌈":""}</span></span></button>`}).join("")}</div></div>`}
+function mmFlip(i){if(!MM||MM.end||MM.lock)return;var k=MM.c[i];if(!k||k.up||k.ok)return;k.up=true;MM.msg="";
+ if(MM.a<0){MM.a=i;mmDraw();return}
+ var o=MM.c[MM.a];MM.a=-1;
+ if(o.id===k.id&&k.id!=="*"){o.ok=k.ok=true;MM.pairs++;buzz(30);if(estAdd(k.id))MM.won.push(k.id);mmDraw();if(MM.pairs===MM.n)setTimeout(function(){mmEnd(true)},500);return}
+ MM.lock=true;mmDraw();
+ if(o.id==="*"&&k.id==="*"){buzz([40,60,40]);setTimeout(function(){var rest=MM.c.filter(function(x){return !x.ok});rest.forEach(function(x){x.up=false});var sh=mmShuffle(rest.slice()),j=0;MM.c=MM.c.map(function(x){return x.ok?x:sh[j++]});MM.msg="¡El arcoíris revolvió todo!";MM.lock=false;mmDraw()},700);return}
+ setTimeout(function(){o.up=k.up=false;MM.lock=false;mmDraw()},750)}
+function mmEnd(w){if(!MM||MM.end)return;MM.end=w?1:2;clearInterval(MM.tm);var sc=w?MM.pairs*100+MM.left*5:MM.pairs*100;try{if(sc>(+localStorage.getItem("joinder_mm")||0))localStorage.setItem("joinder_mm",String(sc))}catch(_){}ptAdd(sc/10);if(w)buzz([30,50,30,50,60]);mmDraw()}
+// ---------- Barra fija «Instálala» (solo en el navegador; se puede cerrar y vuelve a los 3 días)
+function ibar(){var b=document.getElementById("ibar");var off=isInst()||!S.me;try{var t=+localStorage.getItem("joinder_ibar")||0;if(Date.now()-t<3*864e5)off=true}catch(_){}
+ if(off){if(b)b.remove();return}if(b)return;b=document.createElement("div");b.className="ibar";b.id="ibar";
+ b.innerHTML='<svg width="26" height="26" viewBox="0 0 512 512" aria-hidden="true"><use href="#logo"/></svg><span>Joinder es mejor instalada</span><button class="go" data-go="instalar">Ver cómo</button><button class="x" data-ibarx aria-label="Cerrar">×</button>';
+ var nv=document.querySelector("nav");if(nv&&nv.parentNode)nv.parentNode.insertBefore(b,nv)}
+ptVisit();setTimeout(ibar,3600);
 // 1 de enero de 2027: la app «detecta» la señal nueva (arco de la cuenta de Nando). Una vez por aparato. Prueba: ?senal
 function senal(){let ver=new URLSearchParams(location.search).has("senal");try{if(!ver&&(dayKey()!=="2027-01-01"||localStorage.getItem("joinder_senal")))return;localStorage.setItem("joinder_senal","1")}catch(_){if(!ver)return}
  const calma=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calma){document.body.classList.add("glitch");setTimeout(()=>document.body.classList.remove("glitch"),750)}
