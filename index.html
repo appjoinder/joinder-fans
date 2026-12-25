@@ -382,6 +382,12 @@ body.glitch{animation:senalGlitch .7s steps(2) 1}
 .prol .vis{position:absolute;top:10px;right:10px;z-index:1;font-size:11px;font-weight:900;background:#2ECC71;color:#0B2D17;border-radius:999px;padding:2px 7px}
 .ytw{position:relative;width:min(100%,380px);margin:0 auto;aspect-ratio:9/16;max-height:66vh;border-radius:18px;overflow:hidden;background:#000}
 .ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sng{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 6px;padding:0 16px 6px;scrollbar-width:none}.sng::-webkit-scrollbar{display:none}
+.sng button{flex:none;width:132px;border:0;background:none;color:#fff;font-family:inherit;text-align:left;padding:0;cursor:pointer}
+.sng img{display:block;width:132px;height:132px;border-radius:14px;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.sng b{display:block;font-size:14px;font-weight:900;margin-top:7px;line-height:1.2}.sng small{display:block;font-size:12px;font-weight:800;color:var(--mute)}
+.sng .nw{display:inline-block;background:#fff;color:#141836;font-size:10px;font-weight:900;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:2px}
+.cov{display:block;width:min(100%,300px);aspect-ratio:1;margin:0 auto 14px;border-radius:20px;object-fit:cover;box-shadow:0 14px 36px rgba(0,0,0,.45)}
 .sp-go{margin-top:26px;border:0;border-radius:999px;padding:14px 26px;font:900 18px Nunito,sans-serif;color:#141836;background:#fff;cursor:pointer;animation:spIn .5s ease 2.4s both;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .sp-hint{margin-top:10px;font:700 13px Nunito,sans-serif;color:var(--mute);animation:spIn .5s ease 2.6s both}
 @keyframes spL{from{transform:translateX(-150px) rotate(-25deg);opacity:0}}
@@ -716,7 +722,7 @@ function render(){
  if(S.tab==="explorar"){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.filter(p=>here(p.id)).length} personas por aquí. Todos mayores de 18.</p>
-  ${jbHtml()}${hoyHtml()}${paraTi()}${prolHtml()}${pushCard()}${albumHtml()}
+  ${jbHtml()}${hoyHtml()}${paraTi()}${prolHtml()}${sngHtml()}${pushCard()}${albumHtml()}
   <h2 class="sec">Juega</h2>
   ${tempoHtml()}
   <div class="g2">
@@ -1104,7 +1110,7 @@ const ytQ=t=>{const x=SONGS.find(y=>y[0]===t);return x&&x[2]?x[2]:AFA_YT+"/searc
 function openSongs(){closeSheet();const el=document.createElement("div");el.className="sheet";el.id="sheet";
  el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz mn">
  <h2 style="margin-bottom:6px">🎧 El soundtrack de Azul</h2><p style="margin:0;color:var(--mute);font-weight:700;line-height:1.4">La música de «Al final del arcoíris» es de <b style="color:#fff">AFA</b>. Ojo: en la serie nadie la conoce, suena solo para ti 😉</p>
- ${SONGS.map((x,k)=>[x,k]).filter(([x])=>songOut(x)).map(([x,i])=>`<div class="mi" style="cursor:default;flex-wrap:wrap;row-gap:8px"><span class="e">${["🌈","💙","✨","💘","🔁","🦋","🤝","🌅","🌈","🎉","🔥","🍬","🏳️‍🌈","💪"][i]||"🎵"}</span><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span><span style="display:flex;gap:6px;width:100%;padding-left:46px;flex-wrap:wrap"><a class="chip" style="text-decoration:none;background:#1DB954;color:#0B2D17" href="${AFA_SP}" target="_blank" rel="noopener">Spotify</a><a class="chip" style="text-decoration:none;background:#FA2D48;color:#fff" href="${AFA_AM}" target="_blank" rel="noopener">Apple Music</a><a class="chip" style="text-decoration:none;background:#C4302B;color:#fff" href="${ytQ(x[0])}" target="_blank" rel="noopener">YouTube</a>${LETRAS[x[0]]?`<button class="chip" data-lyr="${i}" style="border:0;background:#fff;color:#141836;font-family:inherit;cursor:pointer">Ver letra</button>`:""}</span></div>`).join("")}
+ ${SONGS.map((x,k)=>[x,k]).filter(([x])=>songOut(x)).map(([x,i])=>`<div class="mi" style="cursor:default;flex-wrap:wrap;row-gap:8px"><img src="${covOf(x[0])}" alt="" loading="lazy" style="width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none"><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span><span style="display:flex;gap:6px;width:100%;padding-left:46px;flex-wrap:wrap"><a class="chip" style="text-decoration:none;background:#1DB954;color:#0B2D17" href="${AFA_SP}" target="_blank" rel="noopener">Spotify</a><a class="chip" style="text-decoration:none;background:#FA2D48;color:#fff" href="${AFA_AM}" target="_blank" rel="noopener">Apple Music</a><a class="chip" style="text-decoration:none;background:#C4302B;color:#fff" href="${ytQ(x[0])}" target="_blank" rel="noopener">YouTube</a>${LETRAS[x[0]]?`<button class="chip" data-lyr="${i}" style="border:0;background:#fff;color:#141836;font-family:inherit;cursor:pointer">Ver letra</button>`:""}</span></div>`).join("")}
  <button class="btn rb" data-go="canta" style="margin-top:16px">Juega: ¿Cómo sigue la canción?</button>
  <h3 style="margin:22px 0 10px;font-size:18px">Sigue a AFA en tu plataforma</h3>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${[["Spotify",AFA_SP,"#1DB954","#0B2D17"],["Apple Music",AFA_AM,"#FA2D48","#fff"],["Deezer",AFA_DZ,"#A238FF","#fff"],["YouTube",AFA_YT,"#C4302B","#fff"]].map(([n,u,bg,fg])=>`<a class="chip" style="text-decoration:none;background:${bg};color:${fg};text-align:center;padding:12px 8px;font-size:15px" href="${u||"#"}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>
@@ -1553,7 +1559,7 @@ function choose(id,i){
   setTimeout(()=>{st.log.push(["them",msgs.shift()]);if(document.getElementById("sheet")?.dataset.talk===id)drawTalk(id,!!msgs.length);step()},msgs.length===SCRIPTS[id].n[o[1]].m.length?900:700)};
  step();
 }
-function closeSheet(){if(typeof csStop==="function")csStop();document.getElementById("sheet")?.remove()}
+function closeSheet(){if(typeof csStop==="function")csStop();if(typeof snStop==="function")snStop();document.getElementById("sheet")?.remove()}
 function showMatch(id){
  const p=by[id];
  const el=document.createElement("div");el.className="modal";el.id="modal";
@@ -1631,6 +1637,8 @@ app.addEventListener("click",e=>{
  else if(d.go==="villa"){openVilla()}
  else if(d.go==="memo"){openMemo()}
  else if(d.go==="canta"){openCanta()}
+ else if(d.song!==undefined){openSong(+d.song)}
+ else if("snplay" in d){snPlay(+d.snplay)}
  else if(d.prol!==undefined){openProl(+d.prol)}
  else if(d.lyr!==undefined){openLyr(+d.lyr)}
  else if(d.jb){jbAct(d.jb)}
@@ -1797,7 +1805,7 @@ function jfabEnsure(){if(!S.me||isBlocked()){return}var hide=!!document.querySel
  f.style.display=hide?"none":"";jPos()}
 function jFace(e){var f=document.querySelector("#jfab .fc");if(f)f.textContent=e}
 function jReact(t,anim){jfabEnsure();var f=document.getElementById("jfab"),p=document.getElementById("jpop");if(!f||f.style.display==="none"||JF.open)return;
- p.innerHTML=t;p.classList.add("in");jFace(anim==="shake"?"😮":anim==="spin"?"🤩":jPick(["😊","😉","😏","🥰"]));f.classList.remove("idle","hop","spin","shake");void f.offsetWidth;f.classList.add(anim||"hop");jSnd("pop");
+ if(!document.getElementById("sheet")){p.innerHTML=t;p.classList.add("in")}jFace(anim==="shake"?"😮":anim==="spin"?"🤩":jPick(["😊","😉","😏","🥰"]));f.classList.remove("idle","hop","spin","shake");void f.offsetWidth;f.classList.add(anim||"hop");jSnd("pop");
  clearTimeout(JF.pt);JF.pt=setTimeout(function(){p.classList.remove("in");f.classList.remove("hop","spin","shake");f.classList.add("idle");jFace("😊")},5200)}
 function jSay(html,acts){JF.log.push({j:1,h:html,a:acts||[]})}
 function jIntro(){var hr=new Date(Date.now()-6*36e5).getUTCHours(),sal=hr<12?"¡Buenos días":hr<19?"¡Buenas tardes":"¡Buenas noches";return sal+", "+esc(meP().n||"")+"! Soy Joinder 👋 ¿Qué se te antoja?"}
@@ -1837,6 +1845,21 @@ function openProl(i){var L=prolL();if(i<0||i>=L.length)return;closeSheet();var v
  <div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/${L[i][0]}?playsinline=1&rel=0&modestbranding=1" title="Prólogo «Nueve colores», parte ${i+1}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
  <div style="display:flex;gap:10px;margin-top:14px">${i>0?`<button class="btn ghost" data-prol="${i-1}" style="flex:1">‹ Parte ${i}</button>`:""}${i+1<L.length?`<button class="btn rb" data-prol="${i+1}" style="flex:1">Parte ${i+2} ›</button>`:`<button class="btn rb" data-close style="flex:1">¡Listo! Ahora sí, Azul 💙</button>`}</div>
  <p class="note">El video se ve desde YouTube.</p></div>`;app.appendChild(el);if(v.length===L.length&&i===L.length-1)setTimeout(function(){jReact("¡Viste todo el prólogo! Ya estás listo para Azul 💙","spin")},1500)}
+// ---------- Las canciones de AFA con su portada (cada una aparece el día que sale)
+function covOf(t){var M={"Al Final del Arcoíris":"afa","Hasta El Fin":"afa","Luz en Movimiento":"luz","Otra Mitad":"otra-mitad","Cierra el Ciclo":"cierra-el-ciclo","Somos Quien Queremos Ser":"somos","Al Final Si Tú Quieres":"si-tu-quieres","Amanecer Suave":"amanecer","El Final del Arcoíris":"el-final","Todes Somos La Fiesta":"todes","Como Te Atreves":"como-te-atreves","Dulce Confusión":"dulce-confusion","Love is Love":"love-is-love","Sin Pedir Perdón":"sin-pedir-perdon"};return "fotos/afa/"+(M[t]||"afa")+".jpg"}
+function sngList(){return SONGS.map(function(x,i){return[x,i]}).filter(function(a){return songOut(a[0])}).sort(function(a,b){return (b[0][3]||"")<(a[0][3]||"")?-1:(b[0][3]||"")>(a[0][3]||"")?1:0})}
+function sngHtml(){var L=sngList(),hoy=dayKey();if(!L.length)return "";return `<h2 class="sec">Las canciones de AFA</h2><div class="sng">${L.map(function(a){var x=a[0],nw=x[3]&&(atD(hoy)-atD(x[3]))/864e5<7;return `<button data-song="${a[1]}"><img src="${covOf(x[0])}" alt="Portada de «${esc(x[0])}»" loading="lazy"><b>${esc(x[0])}${nw?'<span class="nw">NUEVA</span>':""}</b><small>AFA</small></button>`}).join("")}</div>`}
+var SNA=null;
+function snStop(){try{if(SNA){SNA.pause();SNA.ontimeupdate=null}}catch(_){}var b=document.querySelector("#sheet [data-snplay]");if(b)b.textContent="▶ Escuchar un pedacito"}
+function snPlay(i){var x=SONGS[i],D=x&&AFAUD[x[0]];if(!D)return;var b=document.querySelector("#sheet [data-snplay]");if(SNA&&!SNA.paused){snStop();return}
+ var st=(D.t.find(function(t){return t})||[0])[0],k=Math.floor(D.t.length*0.45),seg=D.t.slice(k).find(function(t){return t});if(seg)st=seg[0];
+ if(!SNA)SNA=new Audio();SNA.src=D.f;SNA.ontimeupdate=function(){if(SNA.currentTime>=st+25)snStop()};var go=function(){SNA.currentTime=st;SNA.play().catch(snStop)};if(SNA.readyState>=1)go();else{SNA.onloadedmetadata=function(){SNA.onloadedmetadata=null;go()};SNA.load()}if(b)b.textContent="⏸ Sonando… (toca para parar)"}
+function openSong(i){var x=SONGS[i];if(!x)return;closeSheet();var el=document.createElement("div");el.className="sheet";el.id="sheet";el.dataset.song="1";
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz" style="padding-top:0;text-align:center">
+ <img class="cov" src="${covOf(x[0])}" alt="Portada de «${esc(x[0])}»"><small style="color:var(--mute);font-weight:900">AFA · El soundtrack de «Al final del arcoíris»</small><h2 style="margin:4px 0 4px">${esc(x[0])}</h2><p style="margin:0 0 16px;color:var(--mute);font-weight:700">${esc(x[1])}</p>
+ ${AFAUD[x[0]]?`<button class="btn rb" data-snplay="${i}">▶ Escuchar un pedacito</button>`:""}
+ <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><a class="chip" style="text-decoration:none;background:#1DB954;color:#0B2D17;padding:9px 14px" href="${AFA_SP}" target="_blank" rel="noopener">Spotify</a><a class="chip" style="text-decoration:none;background:#FA2D48;color:#fff;padding:9px 14px" href="${AFA_AM}" target="_blank" rel="noopener">Apple Music</a><a class="chip" style="text-decoration:none;background:#C4302B;color:#fff;padding:9px 14px" href="${ytQ(x[0])}" target="_blank" rel="noopener">YouTube</a></div>
+ <div style="display:flex;gap:10px;margin-top:14px">${LETRAS[x[0]]?`<button class="btn ghost" data-lyr="${i}" style="flex:1">Ver letra</button>`:""}<button class="btn ghost" data-go="canta" style="flex:1">¿Te la sabes?</button></div></div>`;app.appendChild(el)}
 // ---------- Barra fija «Instálala» (solo en el navegador; se puede cerrar y vuelve a los 3 días)
 function ibar(){var b=document.getElementById("ibar");var off=isInst()||!S.me;try{var t=+localStorage.getItem("joinder_ibar")||0;if(Date.now()-t<3*864e5)off=true}catch(_){}
  if(off){if(b)b.remove();return}if(b)return;b=document.createElement("div");b.className="ibar";b.id="ibar";
