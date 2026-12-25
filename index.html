@@ -276,6 +276,13 @@ nav .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:18px;height:
 .sp-j{display:inline-block;animation:spIn .45s ease 1.25s both}
 .sp-d{display:inline-block;animation:spD .45s ease 1.65s both}
 .sp-tag{animation:spIn .5s ease 2s both}
+.senal{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:9999;width:min(94vw,420px);display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:20px;background:rgba(24,26,42,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font:600 14px/1.3 Nunito,sans-serif;box-shadow:0 12px 34px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}
+.senal.in{transform:translate(-50%,0)}
+.senal img{width:40px;height:40px;border-radius:10px;flex:none}
+.senal b{display:block;font-weight:900;font-size:13px;opacity:.75;letter-spacing:.02em}
+.senal small{display:block;margin-top:3px;opacity:.8;font-size:13px}
+@keyframes senalGlitch{0%,100%{filter:none;transform:none}20%{filter:contrast(1.6) hue-rotate(90deg);transform:translateX(-4px)}40%{filter:grayscale(1) brightness(.4)}60%{filter:contrast(1.4) hue-rotate(-60deg);transform:translateX(3px)}80%{filter:brightness(0)}}
+body.glitch{animation:senalGlitch .7s steps(2) 1}
 .sp-go{margin-top:26px;border:0;border-radius:999px;padding:14px 26px;font:900 18px Nunito,sans-serif;color:#141836;background:#fff;cursor:pointer;animation:spIn .5s ease 2.4s both;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .sp-hint{margin-top:10px;font:700 13px Nunito,sans-serif;color:var(--mute);animation:spIn .5s ease 2.6s both}
 @keyframes spL{from{transform:translateX(-150px) rotate(-25deg);opacity:0}}
@@ -1534,6 +1541,11 @@ if(isBlocked())blocked();else if(!S.me)onboard();
  if(nuevo&&!isBlocked()){sp.querySelector(".sp-go").hidden=false;sp.querySelector(".sp-hint").hidden=false;
   sp.addEventListener("click",()=>{bienvenida();out()})}
  else{sp.addEventListener("click",out);setTimeout(out,quick?900:3000)}}}
+// 1 de enero de 2027: la app «detecta» la señal nueva (arco de la cuenta de Nando). Una vez por aparato. Prueba: ?senal
+function senal(){let ver=new URLSearchParams(location.search).has("senal");try{if(!ver&&(dayKey()!=="2027-01-01"||localStorage.getItem("joinder_senal")))return;localStorage.setItem("joinder_senal","1")}catch(_){if(!ver)return}
+ const calma=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!calma){document.body.classList.add("glitch");setTimeout(()=>document.body.classList.remove("glitch"),750)}
+ setTimeout(()=>{const n=document.createElement("div");n.className="senal";n.setAttribute("role","status");n.innerHTML='<img src="icon-192.png" alt=""><div><b>JOINDER · ahora</b>📡 Detectamos una señal nueva… y no es la de siempre<small>¿Sentiste eso? Alguien nuevo acaba de llegar al Multiverso.</small></div>';document.body.appendChild(n);requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add("in")));const quita=()=>{n.classList.remove("in");setTimeout(()=>n.remove(),600)};n.addEventListener("click",quita);setTimeout(quita,9000)},calma?0:800)}
+setTimeout(senal,3800);
 function bienvenida(){try{if(localStorage.getItem("joinder_bv"))return;localStorage.setItem("joinder_bv","1")}catch(_){}try{const a=new Audio("audio/bienvenida.mp3");a.volume=.9;a.play().catch(()=>{try{localStorage.removeItem("joinder_bv")}catch(_){}})}catch(_){}}
 }
 </script>

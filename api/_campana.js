@@ -25,7 +25,13 @@ const CUERPOS = [
   "Ya se destapó otra pieza. Ven a verla.",
 ];
 
+// 1 ene 2027: la app «detecta» la señal nueva del arco de la cuenta de Nando.
+const SENAL = (toDay("2027-01-01") - toDay(START)) / MS_DAY + 1;
+
 function mensaje(n) {
+  if (n === SENAL) {
+    return { title: "Joinder 📡", body: "Detectamos una señal nueva… y no es la de siempre. ¿Sentiste eso?", url: "./?senal" };
+  }
   if (n === TOTAL) {
     return { title: "Hoy se completa la sorpresa de AFA 💙", body: "Entra a Joinder y descúbrela completa." };
   }
