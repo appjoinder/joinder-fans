@@ -5,7 +5,7 @@ export const PERFILES = {
   "age": 18,
   "d": "en el 406",
   "c": "#2456C8",
-  "llega": "2027-01-10"
+  "llega": "2027-01-05"
  },
  "joaquin": {
   "n": "Joaquín",

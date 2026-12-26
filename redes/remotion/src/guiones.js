@@ -14,7 +14,7 @@ export const GUIONES = [
     cierreSub: "Escríbelo en comentarios. Si eres los tres, te entiendo.",
   },
   {
-    id: "02-mejor-amigo", publica: "2026-12-28", cta: "Nando llega a Joinder el 10 de enero", ctaSub: "Únete. Conecta. Haz match.", pill: "💘 ¿Le das match?",
+    id: "02-mejor-amigo", publica: "2027-01-02", cta: "Nando llega a Joinder el 5 de enero", ctaSub: "Únete. Conecta. Haz match.", pill: "💘 ¿Le das match?",
     gancho: "Si te pasan estas 3 cosas con tu mejor amigo, ya valiste",
     gEmoji: "🫣",
     pasos: [

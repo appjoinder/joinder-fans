@@ -12,9 +12,9 @@ Instagram y TikTok dejan programar gratis desde la app, así que puedes dejar to
 ## Calendario
 
 ### Vie 2 ene · 02 · Mejor amigo
-Video: https://drive.google.com/file/d/195DFVbsaPqs8yHdknupF0uRu7T66OWE5/view
+Video: https://drive.google.com/file/d/1U6Z2iaP4mCEJsXsVpyu_Gvcpo5JdC0RC/view
 Colaboradores en Instagram: @appjoinder, @elnandobaena
-> Enamorarte de tu mejor amigo: 3 señales de que ya valiste 🫣 Nando llega a Joinder el 10 de enero. ¿Cuántas te pasaron: 1, 2 o 3? 👇 Link en bio. Ficción · +18 #Joinder #AlFinalDelArcoiris #seriesbl #hazmatch #parati
+> Enamorarte de tu mejor amigo: 3 señales de que ya valiste 🫣 Nando llega a Joinder el 5 de enero. ¿Cuántas te pasaron: 1, 2 o 3? 👇 Link en bio. Ficción · +18 #Joinder #AlFinalDelArcoiris #seriesbl #hazmatch #parati
 
 ### Dom 4 ene · 01 · Crush por mensajes
 Video: https://drive.google.com/file/d/15H0g9v2MeJdO9OC9cqODuX6fPD56f6k5/view
