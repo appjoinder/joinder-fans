@@ -752,6 +752,7 @@ function render(){
   </div>
   <h2 class="sec">Lee y escucha</h2>
   <div class="g2">
+   ${comicVis().length?`<button class="pc" data-go="comicl" style="--img:url(${comicVis()[0].portada||"fotos/elenco/nueve.jpg"});height:190px"><span class="tag">Cómic</span><b>El cómic de Azul</b></button>`:""}
    <button class="pc" data-go="nota" style="--img:url(fotos/laj.jpg);height:190px"><span class="tag">HOMOS</span><b>La nota de La J</b></button>
    ${estOk()?`<button class="pc" data-go="estelar" style="--img:linear-gradient(160deg,#0B0B12 10%,#2A1E05 60%,#C9A227);height:190px"><span class="tag" style="background:#F5C542;color:#0B0B12">⭐ ESTELAR</span><span style="position:absolute;top:44px;right:14px;font-size:46px">⭐</span><b>Lo último de Estelar</b></button>`:""}<button class="pc" data-go="songs" style="--img:url(fotos/afa/afa-azul.jpg);height:190px"><span class="tag">🎧 AFA</span><b>El soundtrack de Azul</b></button>
   </div>
@@ -1194,6 +1195,24 @@ function galFotos(){const L=[["fotos/elenco/poster.jpg","Al final del arcoíris"
  ELENCO.forEach(id=>{if(by[id]&&here(id)){L.push([elImg(id),by[id].n,"Elenco de Azul"]);galTipos().forEach((t,k)=>L.push([`fotos/galeria/${id}-${k+1}.jpg`,by[id].n,t]))}});
  L.push(["fotos/elenco/carlos.jpg","Carlos","Del Prólogo «Nueve colores»"]);
  P.forEach(p=>{if(!p.anon&&!p.noFoto&&!p.soon&&p.id!=="danny"&&here(p.id))L.push([`fotos/${p.id}.jpg`,p.n,"En Joinder"])});return L}
+// ---------- El cómic de Azul (lector vertical). Escondido hasta que haya capítulos aprobados por Armando.
+// Cada capítulo: n, t (título), abre (AAAA-MM-DD, se abre a las 7:20 p. m.), pags (número de páginas en fotos/comic/capNN/01.jpg…), cod (código de Joinder, opcional), portada (opcional).
+// Vista previa para Armando: joinder.mx/?vercomic (no se ve en ningún otro lado).
+function comicL(){return[]}
+function comicPrev(){try{return /[?&]vercomic\b/.test(location.search)||unl("JOINDERPRUEBA")}catch(e){return false}}
+function comicAbre(c){return new Date(c.abre+"T19:20:00-06:00")}
+function comicOk(c){return c.pags>0&&(comicPrev()||new Date()>=comicAbre(c))}
+function comicVis(){return comicL().filter(comicOk)}
+function comicPag(c,k){return `fotos/comic/cap${String(c.n).padStart(2,"0")}/${String(k).padStart(2,"0")}.jpg`}
+function openComicL(){closeSheet();var L=comicL().map(function(c,i){c.i=i;return c}).filter(function(c){return c.pags>0});var el=document.createElement("div");el.className="sheet";el.id="sheet";
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz mn"><h2 style="margin-bottom:6px">El cómic de Azul</h2><p style="margin:0 0 14px;color:var(--mute);font-weight:700;line-height:1.4">«Al final del arcoíris» en cómic. Cada capítulo se abre después de su episodio.${comicPrev()?" <b>(Vista previa)</b>":""}</p>
+ <div style="display:grid;gap:10px">${L.map(function(c,i){var ok=comicOk(c);return ok?`<button class="btn ghost" data-cmc="${c.i}" style="text-align:left;display:flex;justify-content:space-between;align-items:center"><span>Cap. ${c.n}${c.t?" · "+esc(c.t):""}</span><span>Leer ›</span></button>`:`<div class="btn ghost" style="text-align:left;opacity:.6">Cap. ${c.n} · se abre el ${fmtD(c.abre)}</div>`}).join("")}</div>
+ <p class="note" style="margin-top:14px">Hecho con IA. Ficción; todos los personajes son mayores de 18.</p></div>`;app.appendChild(el)}
+function openComic(i){var c=comicL()[i];if(!c||!comicOk(c))return;closeSheet();var el=document.createElement("div");el.className="sheet";el.id="sheet";var p=[];for(var k=1;k<=c.pags;k++)p.push(`<img src="${comicPag(c,k)}" alt="Cap. ${c.n}, página ${k}" loading="${k<3?"eager":"lazy"}" style="display:block;width:100%;height:auto">`);
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-go="comicl" aria-label="Regresar">‹</button></div><div style="padding:0 0 24px"><div style="padding:0 16px 10px"><small style="color:var(--mute);font-weight:900">EL CÓMIC DE AZUL · HECHO CON IA</small><h2 style="margin:2px 0 0">Cap. ${c.n}${c.t?" · "+esc(c.t):""}</h2></div>
+ <div style="background:#000">${p.join("")}</div>
+ <div class="qz">${c.cod?`<div style="background:var(--card,#272D5A);border-radius:16px;padding:16px;text-align:center"><small style="font-weight:900;color:var(--mute)">CÓDIGO DE ESTE CAPÍTULO</small><div style="font-size:26px;font-weight:900;letter-spacing:.08em;margin:4px 0 10px">${esc(c.cod)}</div><button class="btn rb" data-go="codes">Escríbelo en Códigos</button></div>`:""}
+ ${comicL()[i+1]&&comicOk(comicL()[i+1])?`<button class="btn ghost" data-cmc="${i+1}" style="margin-top:12px;width:100%">Cap. ${comicL()[i+1].n} ›</button>`:""}</div></div>`;app.appendChild(el);el.scrollTop=0}
 function openGaleria(){closeSheet();const L=galFotos();const el=document.createElement("div");el.className="sheet";el.id="sheet";
  el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz mn"><h2 style="margin-bottom:6px">Los rostros del arcoíris</h2><p style="margin:0 0 14px;color:var(--mute);font-weight:700;line-height:1.4">La serie, AFA, el prólogo y los que ya llegaron a Joinder. Cada que llega alguien nuevo, aparece aquí.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${L.map(([u,n,t],i)=>`<a href="#" data-gal="${i}" style="display:block;position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#272D5A url(${u}) center 20%/cover"><span style="position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(180deg,transparent,rgba(11,14,34,.9));color:#fff;font-weight:900;font-size:14px;line-height:1.15">${esc(n)}<br><small style="font-weight:700;opacity:.8;font-size:11px">${esc(t)}</small></span></a>`).join("")}</div></div>`;app.appendChild(el)}
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-gal]");if(!a)return;e.preventDefault();const L=galFotos();let i=+a.dataset.gal;
@@ -1608,6 +1627,8 @@ app.addEventListener("click",e=>{
  else if(d.wall){shareBlob(t,()=>wallPNG(+d.wall),`joinder-fondo-cap${d.wall}.png`)}
  else if(d.go==="eventos"){openEventos()}
  else if(d.go==="galeria"){openGaleria()}
+ else if(d.go==="comicl"){openComicL()}
+ else if(d.cmc!==undefined){openComic(+d.cmc)}
  else if(d.ev){const a=evGet();a[d.ev]=!a[d.ev];try{localStorage.setItem("joinder_ev",JSON.stringify(a))}catch(_){}const sh=document.getElementById("sheet");if(sh)drawEventos(sh)}
  else if(d.go==="lugares"){openLugares()}
  else if(d.conc){const w=document.getElementById("concw");if(w)w.innerHTML=conciencia(by[d.conc])+`<button class="btn ghost" data-conc="${d.conc}" style="margin-top:10px">Preguntarles otra vez</button>`}
