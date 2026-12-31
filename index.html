@@ -596,7 +596,9 @@ const unl=c=>UNL.includes(c);
 // Campaña de presentación: cada personaje llega a Joinder el día de su video
 const ARR={nando:"2027-01-05",beto:"2027-01-13",ana:"2027-01-17",kevin:"2027-01-17",rodrigo:"2027-01-20",karla:"2027-01-24",adrian:"2027-01-27",pako:"2027-01-31",joaquin:"2027-02-03",pepe:"2027-02-07"};
 const atD=d=>new Date(d+"T00:00:00-06:00");
-const here=id=>unl("JOINDERPRUEBA")||!ARR[id]||new Date()>=atD(ARR[id]);
+// Hora de llegada (CDMX): Nando a la 1:00 p. m. (su anuncio en @elnandobaena); los demás a las 7:20 p. m.
+const arrAt=id=>new Date(ARR[id]+"T"+(id==="nando"?"13:00":"19:20")+":00-06:00");
+const here=id=>unl("JOINDERPRUEBA")||!ARR[id]||new Date()>=arrAt(id);
 const fmtD=d=>["dom","lun","mar","mié","jue","vie","sáb"][new Date(d+"T12:00:00-06:00").getUTCDay()]+" "+(+d.slice(8))+" "+["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][+d.slice(5,7)-1];
 const nextArr=()=>Object.entries(ARR).filter(([id])=>!here(id)).sort((a,b)=>a[1]<b[1]?-1:1)[0];
 const LOLA={id:"lola",noFoto:1,n:"Lola",age:"3 (de perro)",c:"#C68B59",d:"jalando a Joaquín",bio:"Me le aviento a quien me cae bien. Si te ladro, es cariño.",busco:"Alguien que me rasque atrás de la oreja",gustos:["Pelotas","Ladrarle a todo el fraccionamiento","Joaquín"],cap:"2",capTxt:"La perrita de Joaquín. Llega con el camión de mudanzas en el Cap. 2."};
@@ -1805,7 +1807,7 @@ function csNext(){if(!CS)return;CS.n++;if(CS.n>=CS.tot){csStop();setTimeout(func
 function jbT(){return [["Así funciona Joinder","Aquí están los personajes de «Al final del arcoíris» y del grupo AFA. Entra a un perfil y dale <b>Match</b>: algunos hasta te escriben."],["Junta estampas","Cada personaje tiene su <b>estampa</b>. La ganas al darle match o al encontrar su pareja en el memorama. Llénale el álbum."],["Vuelve cada día","Entrar, regar tu flor y jugar suma puntos para tu <b>Temporada Azul</b>. Y cada tanto llega alguien nuevo… yo te aviso."]]}
 function jbTour(){try{return +(localStorage.getItem("joinder_tour")||0)}catch(_){return 9}}
 function jbToday(){var d=dayKey(),n=esc(meP().n||"");
- var arr=Object.entries(ARR).find(function(x){return x[1]===d});if(arr)return `¡Hoy llegó <b>${esc(by[arr[0]].n)}</b> a Joinder! Búscalo en Los de Joinder y salúdalo.`;
+ var arr=Object.entries(ARR).find(function(x){return x[1]===d&&here(x[0])});if(arr)return `¡Hoy llegó <b>${esc(by[arr[0]].n)}</b> a Joinder! Búscalo en Los de Joinder y salúdalo.`;
  var son=SONGS.find(function(x){return x[3]===d});if(son)return `Hoy salió <b>«${esc(son[0])}»</b> de AFA. Escúchala en el soundtrack… y a ver si te sabes cómo sigue.`;
  if(SOR&&sorSeen()<Math.min(SOR.dia,SOR.total)&&!SOR.completo)return `Hay una pieza nueva de <b>la sorpresa de AFA</b>. ¿Ya adivinas qué es?`;
  if(!superSeen()&&superPick())return `Alguien de Joinder te dejó un <b>súper mensaje</b>. Ábrelo antes de que se enfríe.`;
