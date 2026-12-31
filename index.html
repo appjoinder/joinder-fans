@@ -1721,7 +1721,7 @@ function hoyHtml(){var ESTRENO=estrenoT();if(isVday()||Date.now()>=ESTRENO.getTi
  var c=cdParts(ESTRENO),na=nextArr(),dd=na?Math.max(0,Math.round((atD(na[1])-atD(dayKey()))/864e5)):0;
  return `<div class="hoy"><span class="k">HOY EN JOINDER</span><h3>«Al final del arcoíris» · Azul se estrena en</h3>
  <div class="dg" data-cd="${ESTRENO.getTime()}">${["DÍAS","HORAS","MIN","SEG"].map((u,i)=>`<span><b>${String(c[i]).padStart(i?2:1,"0")}</b><small>${u}</small></span>`).join("")}</div>
- ${na?`<button class="nx" data-soon="${na[0]}"><i>?</i><span>Alguien llega a Joinder el <b>${fmtD(na[1])}</b>${dd>0?` · en ${dd} ${dd===1?"día":"días"}`:" · hoy"}</span><span style="margin-left:auto;font-size:18px">›</span></button>`:""}</div>`}
+ ${na?`<button class="nx" data-soon="${na[0]}"><i>?</i><span>Alguien llega a Joinder el <b>${fmtD(na[1])}</b>${dd>1?` · en ${dd} días`:dd===1?" · mañana":" · hoy"}</span><span style="margin-left:auto;font-size:18px">›</span></button>`:""}</div>`}
 setInterval(function(){document.querySelectorAll("[data-cd]").forEach(function(el){var c=cdParts(+el.dataset.cd);el.querySelectorAll("b").forEach(function(b,i){var v=String(c[i]).padStart(i?2:1,"0");if(b.textContent!==v)b.textContent=v})})},1000);
 // «Para ti hoy»: lo del día en tarjetas con foto, en lugar de banners apilados
 function paraTi(){var out=[];
