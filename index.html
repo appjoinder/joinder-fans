@@ -758,7 +758,7 @@ function render(){
   </div>
   <h2 class="sec">Lee y escucha</h2>
   <div class="g2">
-   ${comicVis().length?`<button class="pc" data-go="comicl" style="--img:url(${"fotos/comic/prologo/01.jpg"});height:190px"><span class="tag">Cómic</span><b>El cómic de Azul</b></button>`:""}
+   ${comicL().length?`<button class="pc" data-go="comicl" style="--img:url(${"fotos/comic/portada.jpg"});height:190px"><span class="tag">Cómic</span><b>El cómic de Azul</b></button>`:""}
    <button class="pc" data-go="nota" style="--img:url(fotos/laj.jpg);height:190px"><span class="tag">HOMOS</span><b>La nota de La J</b></button>
    ${estOk()?`<button class="pc" data-go="estelar" style="--img:linear-gradient(160deg,#0B0B12 10%,#2A1E05 60%,#C9A227);height:190px"><span class="tag" style="background:#F5C542;color:#0B0B12">⭐ ESTELAR</span><span style="position:absolute;top:44px;right:14px;font-size:46px">⭐</span><b>Lo último de Estelar</b></button>`:""}<button class="pc" data-go="songs" style="--img:url(fotos/afa/afa-azul.jpg);height:190px"><span class="tag">🎧 AFA</span><b>El soundtrack de Azul</b></button>
   </div>
@@ -1205,23 +1205,23 @@ function galFotos(){const L=[["fotos/elenco/poster.jpg","Al final del arcoíris"
 // Cada capítulo: n, t (título), abre (AAAA-MM-DD, se abre a las 7:20 p. m.), pags (número de páginas en fotos/comic/capNN/01.jpg…), cod (código de Joinder, opcional), portada (opcional).
 // Vista previa para Armando: joinder.mx/?vercomic (no se ve en ningún otro lado).
 // El cómic de Azul. Especiales: JPG normales (ya salieron). Capítulos: cifrados (fotos/comic/capNN/PP.bin); /api/comic da la llave solo cuando llega su fecha.
-const COMIC_ESP=[["prologo","Prólogo · Nueve colores",10]]; // Especiales (posada, navidad, dragon): en pausa hasta que Armando los apruebe (sale Carlos).
+const COMIC_ESP=[["prologo","Prólogo · Nueve colores",10,"2027-01-05"],["posada","Especial · Posada Drag",8,"2027-01-06"],["navidad","Especial · Cena Navidad Drag",10,"2027-01-07"],["dragon","Especial · Fin de año en El Dragón",8,"2027-01-08"]];
 const COMIC_ABRE=["2027-02-16","2027-02-19","2027-02-23","2027-02-26","2027-03-02","2027-03-05","2027-03-09","2027-03-12","2027-03-16","2027-03-19","2027-03-23","2027-03-26","2027-03-30","2027-04-02","2027-04-06"];
-function comicL(){return COMIC_ESP.map(function(x){return{slug:x[0],t:x[1],pags:x[2],abre:"2026-12-01",esp:1}}).concat(COMIC_ABRE.map(function(d,i){var e=EPS[i]||[];return{n:i+1,t:e[3]||"",abre:d,pags:8,cod:e[0]||"",enc:1}}))}
+function comicL(){return COMIC_ESP.map(function(x){return{id:x[0],t:x[1],pags:x[2],abre:x[3],esp:1,enc:1}}).concat(COMIC_ABRE.map(function(d,i){var e=EPS[i]||[];return{id:"cap"+String(i+1).padStart(2,"0"),n:i+1,t:e[3]||"",abre:d,pags:8,cod:e[0]||"",enc:1}}))}
 function comicPrev(){try{return /[?&]vercomic\b/.test(location.search)||unl("JOINDERPRUEBA")}catch(e){return false}}
 function comicAbre(c){return new Date(c.abre+"T19:20:00-06:00")}
-function comicOk(c){return c.pags>0&&(c.esp||new Date()>=comicAbre(c))}
+function comicOk(c){return c.pags>0&&new Date()>=comicAbre(c)}
 function comicVis(){return comicL().filter(comicOk)}
 function comicNom(c){return c.esp?c.t:"Cap. "+c.n+(c.t?" · "+c.t:"")}
-function comicPag(c,k){var p=String(k).padStart(2,"0");return c.enc?`fotos/comic/cap${String(c.n).padStart(2,"0")}/${p}.bin`:`fotos/comic/${c.slug}/${p}.jpg`}
-async function comicDescifra(c,box){try{var r=await fetch("/api/comic?c="+c.n);if(!r.ok)throw 0;var k=(await r.json()).k;var kb=new Uint8Array(k.match(/../g).map(function(h){return parseInt(h,16)}));var key=await crypto.subtle.importKey("raw",kb,"AES-GCM",false,["decrypt"]);
+function comicPag(c,k){return `fotos/comic/${c.id}/${String(k).padStart(2,"0")}.bin`}
+async function comicDescifra(c,box){try{var r=await fetch("/api/comic?c="+c.id);if(!r.ok)throw 0;var k=(await r.json()).k;var kb=new Uint8Array(k.match(/../g).map(function(h){return parseInt(h,16)}));var key=await crypto.subtle.importKey("raw",kb,"AES-GCM",false,["decrypt"]);
  for(var i=1;i<=c.pags;i++){var im=box.querySelector('[data-pg="'+i+'"]');if(!im)return;var b=new Uint8Array(await (await fetch(comicPag(c,i))).arrayBuffer());var d=await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},key,b.slice(12));im.src=URL.createObjectURL(new Blob([d],{type:"image/jpeg"}));im.style.minHeight=""}}
  catch(e){box.innerHTML='<p style="color:#fff;padding:24px;text-align:center;font-weight:700">No se pudo abrir el capítulo. Revisa tu conexión e inténtalo otra vez.</p>'}}
 function openComicL(){closeSheet();var L=comicL().map(function(c,i){c.i=i;return c});var el=document.createElement("div");el.className="sheet";el.id="sheet";
- var fila=function(c){return comicOk(c)?`<button class="btn ghost" data-cmc="${c.i}" style="text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${esc(comicNom(c))}</span><span>Leer ›</span></button>`:`<div class="btn ghost" style="text-align:left;opacity:.6">Cap. ${c.n} · se abre el ${fmtD(c.abre)}</div>`};
- el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz mn"><h2 style="margin-bottom:6px">El cómic de Azul</h2><p style="margin:0 0 14px;color:var(--mute);font-weight:700;line-height:1.4">«Al final del arcoíris» en cómic. El prólogo ya está aquí; cada capítulo se abre dos días después de su episodio.</p>
- <small style="font-weight:900;color:var(--mute)">PRÓLOGO</small><div style="display:grid;gap:10px;margin:6px 0 16px">${L.filter(function(c){return c.esp}).map(fila).join("")}</div>
- <small style="font-weight:900;color:var(--mute)">TEMPORADA AZUL</small><div style="display:grid;gap:10px;margin-top:6px">${L.filter(function(c){return c.enc}).map(fila).join("")}</div>
+ var fila=function(c){return comicOk(c)?`<button class="btn ghost" data-cmc="${c.i}" style="text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${esc(comicNom(c))}</span><span>Leer ›</span></button>`:`<div class="btn ghost" style="text-align:left;opacity:.6">${c.esp?esc(c.t.split(" · ")[1]):"Cap. "+c.n} · se abre el ${fmtD(c.abre)}</div>`};
+ el.innerHTML=`<div class="top" style="position:static"><button class="round" data-close aria-label="Regresar">‹</button></div><div class="qz mn"><h2 style="margin-bottom:6px">El cómic de Azul</h2><p style="margin:0 0 14px;color:var(--mute);font-weight:700;line-height:1.4">«Al final del arcoíris» en cómic. El prólogo y los especiales se estrenan del 5 al 8 de enero; cada capítulo se abre dos días después de su episodio.</p>
+ <small style="font-weight:900;color:var(--mute)">PRÓLOGO Y ESPECIALES</small><div style="display:grid;gap:10px;margin:6px 0 16px">${L.filter(function(c){return c.esp}).map(fila).join("")}</div>
+ <small style="font-weight:900;color:var(--mute)">TEMPORADA AZUL</small><div style="display:grid;gap:10px;margin-top:6px">${L.filter(function(c){return !c.esp}).map(fila).join("")}</div>
  <p class="note" style="margin-top:14px">Hecho con IA. Ficción; todos los personajes son mayores de 18.</p></div>`;app.appendChild(el)}
 function openComic(i){var L=comicL(),c=L[i];if(!c||!comicOk(c))return;closeSheet();var el=document.createElement("div");el.className="sheet";el.id="sheet";var p=[];for(var k=1;k<=c.pags;k++)p.push(c.enc?`<img data-pg="${k}" alt="${esc(comicNom(c))}, página ${k}" style="display:block;width:100%;height:auto;min-height:60vh">`:`<img src="${comicPag(c,k)}" alt="${esc(comicNom(c))}, página ${k}" loading="${k<3?"eager":"lazy"}" style="display:block;width:100%;height:auto">`);
  var sig=L[i+1]&&comicOk(L[i+1])?L[i+1]:null;
