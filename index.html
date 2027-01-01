@@ -728,7 +728,7 @@ function render(){
  if(S.tab==="explorar"){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.filter(p=>here(p.id)).length} personas por aquí. Todos mayores de 18.</p>
-  ${jbHtml()}${inocHtml()}${hoyHtml()}${paraTi()}${prolHtml()}${sngHtml()}${pushCard()}${albumHtml()}
+  ${jbHtml()}${inocHtml()}${hoyHtml()}${paraTi()}${prolHtml()}${comicHtml()}${sngHtml()}${pushCard()}${albumHtml()}
   <h2 class="sec">Juega</h2>
   ${tempoHtml()}
   <div class="g2">
@@ -1223,7 +1223,8 @@ function openComicL(){closeSheet();var L=comicL().map(function(c,i){c.i=i;return
  <small style="font-weight:900;color:var(--mute)">PRÓLOGO Y ESPECIALES</small><div style="display:grid;gap:10px;margin:6px 0 16px">${L.filter(function(c){return c.esp}).map(fila).join("")}</div>
  <small style="font-weight:900;color:var(--mute)">TEMPORADA AZUL</small><div style="display:grid;gap:10px;margin-top:6px">${L.filter(function(c){return !c.esp}).map(fila).join("")}</div>
  <p class="note" style="margin-top:14px">Hecho con IA. Ficción; todos los personajes son mayores de 18.</p></div>`;app.appendChild(el)}
-function openComic(i){var L=comicL(),c=L[i];if(!c||!comicOk(c))return;closeSheet();var el=document.createElement("div");el.className="sheet";el.id="sheet";var p=[];for(var k=1;k<=c.pags;k++)p.push(c.enc?`<img data-pg="${k}" alt="${esc(comicNom(c))}, página ${k}" style="display:block;width:100%;height:auto;min-height:60vh">`:`<img src="${comicPag(c,k)}" alt="${esc(comicNom(c))}, página ${k}" loading="${k<3?"eager":"lazy"}" style="display:block;width:100%;height:auto">`);
+function comicLeidos(){try{return JSON.parse(localStorage.getItem("joinder_comic"))||[]}catch(_){return[]}}
+function openComic(i){var L=comicL(),c=L[i];if(!c||!comicOk(c))return;var rd=comicLeidos();if(rd.indexOf(c.id)<0){rd.push(c.id);try{localStorage.setItem("joinder_comic",JSON.stringify(rd))}catch(_){}}closeSheet();var el=document.createElement("div");el.className="sheet";el.id="sheet";var p=[];for(var k=1;k<=c.pags;k++)p.push(c.enc?`<img data-pg="${k}" alt="${esc(comicNom(c))}, página ${k}" style="display:block;width:100%;height:auto;min-height:60vh">`:`<img src="${comicPag(c,k)}" alt="${esc(comicNom(c))}, página ${k}" loading="${k<3?"eager":"lazy"}" style="display:block;width:100%;height:auto">`);
  var sig=L[i+1]&&comicOk(L[i+1])?L[i+1]:null;
  el.innerHTML=`<div class="top" style="position:static"><button class="round" data-go="comicl" aria-label="Regresar">‹</button></div><div style="padding:0 0 24px"><div style="padding:0 16px 10px"><small style="color:var(--mute);font-weight:900">EL CÓMIC DE AZUL · HECHO CON IA</small><h2 style="margin:2px 0 0">${esc(comicNom(c))}</h2></div>
  <div class="cmbox" style="background:#000">${p.join("")}</div>
@@ -1738,6 +1739,7 @@ function paraTi(){var out=[];
  var sid=superPick();if(sid){var q=by[sid],seen=superSeen();out.push(`<button class="pc sm ${seen?"":"blur"}" data-go="super" style="--img:url(fotos/${sid}.jpg)${seen?`;background:linear-gradient(180deg,rgba(11,14,34,0) 35%,rgba(11,14,34,.92)),url(fotos/${sid}.jpg) center 25%/cover`:""}">${seen?"":'<span class="dot2"></span>'}<span class="tag">Súper mensaje</span><b>${seen?esc(q.n)+" te escribió":"Alguien te dejó algo"}</b><small>${seen?"Vuelve mañana":"Ábrelo"}</small></button>`)}
  if(sorOn()){var nueva=SOR&&sorSeen()<Math.min(SOR.dia,SOR.total)&&!SOR.completo,img=SOR&&SOR.reveladas&&SOR.reveladas.length?`/api/pieza?t=${SOR.hoy!=null?SOR.hoy:SOR.reveladas[SOR.reveladas.length-1]}`:"";
   var ei=sorEstreno();if(ei>=0)out.push(`<button class="pc sm" data-song="${ei}" style="background:linear-gradient(180deg,rgba(11,14,34,.05) 35%,rgba(11,14,34,.92)),url(${covOf(SONGS[ei][0])}) center/cover"><span class="dot2"></span><span class="tag">Estreno · AFA</span><b>«${esc(SONGS[ei][0])}»</b><small>La sorpresa de hoy</small></button>`);else out.push(`<button class="pc sm" data-go="sorpresa" style="background:linear-gradient(180deg,rgba(11,14,34,.1) 30%,rgba(11,14,34,.92)),${img?`url(${img}) center/cover,`:""}linear-gradient(135deg,#0B1B4A,#1E4FD8 60%,#8B5CFF)">${nueva?'<span class="dot2"></span>':""}<span class="tag">AFA</span><b>La sorpresa de AFA</b><small>${SOR?(SOR.completo?"¡Ya está completa!":`Día ${Math.min(SOR.dia,SOR.total)} de ${SOR.total}`):"Una pieza por día"}</small></button>`)}
+ (function(){var hoy=dayKey();comicL().forEach(function(c,i){if(c.abre===hoy){var ok=comicOk(c);out.unshift(`<button class="pc sm" ${ok?`data-cmc="${i}"`:'data-go="comicl"'} style="background:linear-gradient(180deg,rgba(11,14,34,.05) 35%,rgba(11,14,34,.92)),${c.esp?`url(fotos/comic/portadas/${c.id}.jpg) center/cover`:"linear-gradient(160deg,#2456C8,#141836)"}"><span class="dot2"></span><span class="tag">${ok?"🆕 Ya salió · cómic":"Hoy 7:20 p. m. · cómic"}</span><b>${esc(comicNom(c))}</b><small>${ok?"Léelo gratis aquí":"El cómic de Azul"}</small></button>`)}})})();
  if(CNT){var e=Object.entries(CNT.week).filter(function(x){return by[x[0]]&&x[1]>0}).sort(function(a,b){return b[1]-a[1]});if(e.length){var t=by[e[0][0]];out.push(`<button class="pc sm" data-open="${t.id}" style="--img:url(fotos/${t.id}.jpg);background:linear-gradient(180deg,rgba(11,14,34,0) 35%,rgba(11,14,34,.92)),url(fotos/${t.id}.jpg) center 25%/cover"><span class="tag">Top de la semana</span><b>${esc(t.n)}</b><small>${fans(e[0][1])}</small></button>`)}}
  if(new Date()>=atD("2026-12-14"))out.push(`<button class="pc sm" data-go="villa" style="background:linear-gradient(180deg,rgba(11,14,34,0) 35%,rgba(11,14,34,.9)),linear-gradient(135deg,#1F7A4D,#2BCB6E 50%,#FF8FB1)"><span class="tag">${plantedToday()?"Ya regaste":"Hoy"}</span><span style="position:absolute;top:30px;right:12px;font-size:44px;line-height:1">🌷</span><b>Tu flor en la Villa</b><small>${plantedToday()?"Vuelve mañana":"+15 puntos"}</small></button>`);
  out.push(`<button class="pc sm" data-go="canta" style="background:linear-gradient(180deg,rgba(11,14,34,.15) 30%,rgba(11,14,34,.92)),url(fotos/afa/afa-calle.jpg) center 40%/cover"><span class="tag">Juego · AFA</span><b>¿Cómo sigue la canción?</b><small>${(+(localStorage.getItem("joinder_cs")||0))?"Tu mejor: "+localStorage.getItem("joinder_cs"):"Escucha y adivina"}</small></button>`);
@@ -1831,6 +1833,7 @@ function jbAct(a){try{localStorage.setItem("joinder_tour",String(a==="skip"?9:jb
 function lqvHtml(){var hoy=dayKey(),L=[];
  SONGS.forEach(function(x){if(x[3]&&x[3]>hoy)L.push([x[3],`Sale «${esc(x[0])}» de AFA`])});
  Object.entries(ARR).forEach(function(x){if(x[1]>hoy)L.push([x[1],"Alguien nuevo llega a Joinder"])});
+ comicL().forEach(function(c){if(c.abre>hoy)L.push([c.abre,"Cómic: "+esc(comicNom(c))])});
  L.push(["2027-02-14","Estreno de «Al final del arcoíris» · Temporada Azul"]);
  L.sort(function(a,b){return a[0]<b[0]?-1:1});var seen={},M=[];L.forEach(function(x){var k=x[0]+x[1];if(!seen[k]){seen[k]=1;M.push(x)}});
  return `<h2 class="sec">Lo que viene</h2><div class="lqv">${M.slice(0,6).map(function(x){return `<div><time>${fmtD(x[0])}</time><span>${x[1]}</span></div>`}).join("")}</div>${canalHtml()}`}
@@ -1883,6 +1886,15 @@ app.addEventListener("click",function(e){var t=e.target.closest("[data-jf],[data
 new MutationObserver(function(){jfabEnsure()}).observe(app,{childList:true});
 setTimeout(function(){jfabEnsure();if(S.me&&jbTour()>=3)setTimeout(function(){var hr=new Date(Date.now()-6*36e5).getUTCHours();jReact((hr<12?"¡Buenos días":hr<19?"¡Buenas tardes":"¡Buenas noches")+", "+esc(meP().n||"")+"! "+jbToday().replace(/<[^>]+>/g,""),"hop",JRET?"extranaste":"pop")},1200)},3900);
 addEventListener("resize",jPos);
+// Sección del cómic en el inicio (como la del prólogo): lo ya abierto + las próximas 3 entregas con su fecha
+function comicHtml(){var L=comicL().map(function(c,i){c.i=i;return c}),rd=comicLeidos(),ab=L.filter(comicOk),pr=L.filter(function(c){return !comicOk(c)}).slice(0,3),now=Date.now();
+ var sub=ab.length?"Gratis y solo en Joinder · "+(pr.length?"lo que sigue: "+fmtD(pr[0].abre):"temporada completa"):"Se estrena el "+fmtD(L[0].abre)+" a las 7:20 p. m. · gratis y solo en Joinder";
+ var card=function(c){var ok=comicOk(c),nuevo=ok&&now-comicAbre(c).getTime()<3*864e5&&rd.indexOf(c.id)<0,e=c.esp?null:(EPS[c.n-1]||[]);
+  var bg=c.esp?`background-image:url(fotos/comic/portadas/${c.id}.jpg)`:`background:linear-gradient(160deg,#2456C8,#141836)`;
+  var tg=ok?(nuevo?'<span class="vis" style="background:#FF4D7A;color:#fff">Nuevo</span>':rd.indexOf(c.id)>=0?'<span class="vis">Leído</span>':""):`<span class="vis">🔒 ${fmtD(c.abre)}</span>`;
+  return `<button ${ok?`data-cmc="${c.i}"`:`data-go="comicl"`} style="${bg}${ok?"":";filter:saturate(.55)"}">${c.esp?"":`<span style="position:absolute;top:30px;left:0;right:0;text-align:center;font-size:44px;z-index:1">${e[4]||"💙"}</span>`}${tg}<b>${esc(c.esp?c.t.split(" · ")[1]:"Cap. "+c.n)}</b><small>${esc(c.esp?c.t.split(" · ")[0]:(c.t||""))}</small></button>`};
+ return `<h2 class="sec" style="margin-top:6px">El cómic de Azul</h2><p class="sub" style="margin:-4px 0 10px;font-size:14px">${sub}</p>
+ <div class="prol">${ab.concat(pr).map(card).join("")}<button data-go="comicl" style="background:#272D5A"><b>Ver todo ›</b><small>${L.length} entregas</small></button></div>`}
 // ---------- Prólogo «Nueve colores»: 5 partes en YouTube, se ven dentro de Joinder (el video lo carga YouTube solo al tocar)
 function prolL(){return[["_WFwcxybtRM","#3A4280","#1A1F45"],["U2oy1H70MTQ","#3A4280","#1A1F45"],["67tM5iRT_I0","#3A4280","#1A1F45"],["DxT_G-pjTis","#3A4280","#1A1F45"],["wd32Y13WpvM","#3A4280","#1A1F45"]]}
 function prolSeen(){try{return JSON.parse(localStorage.getItem("joinder_prol"))||[]}catch(_){return[]}}
