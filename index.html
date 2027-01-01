@@ -728,7 +728,7 @@ function render(){
  if(S.tab==="explorar"){
   const FL={todos:"Todos",azul:"Azul",multi:"Multiverso",cerca:"Cerca"},keep=p=>S.f==="todos"||(S.f==="azul"&&!p.uni&&!p.extra)||(S.f==="multi"&&p.uni)||(S.f==="cerca"&&p.extra);
   main.innerHTML=`<h1>Cerca de ti</h1><p class="sub">${P.filter(p=>here(p.id)).length} personas por aquí. Todos mayores de 18.</p>
-  ${jbHtml()}${inocHtml()}${hoyHtml()}${paraTi()}${prolHtml()}${comicHtml()}${sngHtml()}${pushCard()}${albumHtml()}
+  ${jbHtml()}${inocHtml()}${hoyHtml()}${paraTi()}${prolHtml()}${comicHtml()}${apoyoCard()}${sngHtml()}${pushCard()}${albumHtml()}
   <h2 class="sec">Juega</h2>
   ${tempoHtml()}
   <div class="g2">
@@ -766,7 +766,6 @@ function render(){
   <div class="tabs" role="group" aria-label="Filtrar">${Object.entries(FL).map(([k,v])=>`<button data-f="${k}" aria-pressed="${S.f===k}">${v}</button>`).join("")}</div>
   <div class="grid">${P.filter(keep).filter(p=>here(p.id)).map(p=>!here(p.id)?`<button class="tile" style="--c:#3A4280" data-soon="${p.id}" aria-label="Personaje misterioso"><svg class="ph" viewBox="0 0 108 135" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="108" height="135" fill="#272D5A"/><circle cx="54" cy="52" r="20" fill="#3A4280"/><path d="M20 135c0-24 15-40 34-40s34 16 34 40z" fill="#3A4280"/><text x="54" y="60" text-anchor="middle" font-size="22" font-weight="900" fill="#B9BEDF" font-family="Nunito">?</text></svg><span class="cap"><b>???</b><small>Llega el ${fmtD(ARR[p.id])}</small></span></button>`:`<button class="tile" style="--c:${p.c}" data-open="${p.id}" aria-label="Ver perfil de ${esc(p.n)}">${ph(p)}${isM(p.id)?`<span class="heart">${heart(1)}</span>`:""}<span class="cap">${p.uni?`<em class="uni">✦ ${esc(p.uni)}</em>`:""}<b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></button>`).join("")}</div>
   ${lqvHtml()}
-  ${apoyoCard()}
   <p class="note" style="margin-top:22px">Joinder es parte de la serie «Al final del arcoíris». Todos los perfiles son personajes de ficción, mayores de 18. No es una app de citas real: no te pide datos y lo tuyo se queda en tu celular. Solo contamos cuántos matches tiene cada personaje, sin saber quién los da.</p>`;
  }else if(S.tab==="matches"){
   const L=S.matches.map(id=>by[id]);
